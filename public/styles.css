@@ -16,3 +16,5 @@
 #toasts .toast.error{background:#552921;border:2px solid #efab91;color:#fff3e9}
 #toasts .toast span{flex:1;overflow-wrap:anywhere}#toasts .toast button{color:inherit;background:transparent;border:0;font-size:24px;line-height:1;min-width:28px;cursor:pointer}
 @media(max-width:650px){.buy-row{grid-template-columns:minmax(104px,1.5fr) minmax(68px,1fr) 52px 33px;gap:5px;font-size:12px}.ability-title{gap:5px;flex-wrap:wrap}.ability-card{padding:9px 5px}#toasts[popover]{bottom:88px;right:16px}.ability-pop{min-width:0}}
+
+.ability-title{flex-wrap:wrap}.ability-title .ability-pop{flex:0 0 100%}

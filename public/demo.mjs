@@ -2,6 +2,7 @@
 import * as E from './engine.mjs';
 let user={id:'DEMO-MASTER',name:'Мастер · демонстрация',role:'gm',login:'demo_master'};
 const settings={hpMode:'fixed',formURL:''};
+const undo=new Map();
 let rows=['fighter','ranger','rogue'].map((cls,i)=>({character:E.create(cls,['Роланд','Эйрин','Силь'][i]),owner:i===2?'DEMO-PLAYER':user.id,ownerName:i===2?'Игрок · пример':user.name,privateNotes:i===2,version:1,allowed:20,canUndo:false}));
 const response=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
 window.fetch=async(path,options={})=>{
@@ -17,7 +18,7 @@ window.fetch=async(path,options={})=>{
     if(path==='/api/gm/settings'){Object.assign(settings,b);return response(settings);}
     if(path==='/api/gm/level'){rows.find(r=>r.character.id===b.id).allowed=b.level;return response({ok:true});}
     const match=String(path).match(/^\/api\/characters\/([a-f0-9-]+)\/action$/);
-    if(match){const row=rows.find(r=>r.character.id===match[1]);if(!row)throw Error('Персонаж не найден');const copy=structuredClone(row.character);const result=E.apply(copy,b.kind,b.payload,settings);row.character=copy;row.version++;return response({...row,...result});}
+    if(match){const row=rows.find(r=>r.character.id===match[1]);if(!row)throw Error('Персонаж не найден');let copy=structuredClone(row.character),result;if(b.kind==='undoLevel'){if(!undo.has(row.character.id))throw Error('Повышение уже нельзя отменить');copy=undo.get(row.character.id);undo.delete(copy.id);row.canUndo=false;result={message:'Повышение отменено'};}else{const before=structuredClone(copy);result=E.apply(copy,b.kind,b.payload,settings);if(b.kind==='level'){undo.set(copy.id,before);row.canUndo=true;}else{undo.delete(copy.id);row.canUndo=false;}}row.character=copy;row.version++;return response({...row,...result});}
     throw Error('Эта операция доступна в тестовом приложении после входа. Демонстрация проверяет интерфейс на вымышленных персонажах.');
   }catch(e){return response({error:e.message},400);}
 };
