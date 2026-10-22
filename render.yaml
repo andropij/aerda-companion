@@ -1,27 +1,28 @@
-# Deploy only after the owner approves recurring hosting costs.
+# Free Render web service + external Neon Free PostgreSQL.
+# Existing service is managed in the Dashboard/API; this is a setup template.
 # Private Git repository required: seed/lore.json contains GM-only source notes.
 services:
   - type: web
     name: aerda-companion
     runtime: node
-    region: frankfurt
-    plan: 0.5c-512mb
-    buildCommand: npm test
+    region: virginia
+    plan: free
+    buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /health
-    autoDeployTrigger: "off"
+    autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
         value: 24.19.0
       - key: NODE_ENV
         value: production
-      - key: AERDA_DATA_DIR
-        value: /var/data/aerda
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: AERDA_REQUIRE_POSTGRES
+        value: "1"
       - key: AERDA_SECURE_COOKIE
         value: "1"
       - key: AERDA_SETUP_TOKEN
         generateValue: true
-    disk:
-      name: aerda-data
-      mountPath: /var/data
-      sizeGB: 1

@@ -1,4 +1,6 @@
 data/
 .env
+.env.*
+backups/
 node_modules/
 *.sqlite*

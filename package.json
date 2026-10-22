@@ -1,6 +1,6 @@
 {
   "name": "aerda-companion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,6 +9,12 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs --port 4173",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "postinstall": "npm test",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
   }
 }
