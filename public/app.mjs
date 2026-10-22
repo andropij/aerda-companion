@@ -91,7 +91,21 @@ case 'masteryInfo':modal('Мастерство: '+data.key,`<p class="prose">${e
 case 'masteries':modal('Освоенное оружие',`<form data-form="masteries"><p class="hint">Меняй выбор после долгого отдыха. Лимит проверяется по классу и уровню.</p><div class="check-grid section-gap">${Object.entries(IT).filter(([k,v])=>v.mastery).map(([k,v])=>check('keys',k,v.name+' · '+v.mastery,c.masteries.includes(k))).join('')}</div><button class="btn primary section-gap">Сохранить выбор</button></form>`);break;
 case 'journalTab':state.journal=data.value;render();break;case 'newNote':modal('Новая запись',`<form data-form="note" class="form-stack">${field('Заголовок','title')}${area('Что стоит запомнить','body','',9)}<button class="btn primary">Сохранить запись</button></form>`);break;case 'deleteNote':modal('Удалить запись?',`<p class="hint">Запись будет удалена из дневника.</p>${btn('Удалить','confirmDeleteNote',`data-id="${data.id}"`,'danger section-gap')}`);break;case 'confirmDeleteNote':await act('noteDelete',{id:data.id});close();break;
 case 'lore':loreModal(data.id);break;case 'editLore':if(!state.admin)state.admin=await api('/api/gm/dashboard');loreModal(data.id,true);break;
-case 'invite':{const r=await api('/api/gm/invite',{});modal('Приглашение игрока',`<p class="hint">Одноразовый код действует 7 дней. Передай его игроку вместе с адресом приложения.</p><div class="code section-gap">${esc(r.code)}</div><p class="hint section-gap">Игрок откроет вкладку «По приглашению», задаст пароль и получит свой ID.</p>`);break;}
+case 'invite':{
+  el.disabled=true;
+  try{
+    const r=await api('/api/gm/invite',{}),url=new URL(location.pathname,location.origin);
+    url.hash=new URLSearchParams({invite:r.code}).toString();
+    modal('Приглашение игрока',`<div class="form-stack"><p class="hint">Отправь эту ссылку одному игроку. Она действует 7 дней и используется один раз.</p>${field('Пригласительная ссылка','inviteURL',url.href,'url','readonly spellcheck="false" autocomplete="off"')}${btn('Скопировать ссылку','copyInvite','','primary wide')}<p class="hint">Ссылка откроет регистрацию с заполненным приглашением. Игрок укажет имя, придумает пароль и получит свой ID.</p><details><summary>Код для ручного ввода</summary><div class="code section-gap">${esc(r.code)}</div><p class="hint">На странице входа выбери «По приглашению» и вставь этот код.</p></details></div>`);
+  }finally{el.disabled=false;}
+  break;
+}
+case 'copyInvite':{
+  const input=$('#modal input[name="inviteURL"]');if(!input)break;
+  try{await navigator.clipboard.writeText(input.value);toast('Ссылка скопирована. Отправь её игроку.');}
+  catch{input.focus();input.select();input.setSelectionRange(0,input.value.length);toast('Скопируй выделенную ссылку вручную.');}
+  break;
+}
 case 'grantLevel':await api('/api/gm/level',{id:data.id,level:Number(data.level)});await navigate('gm');toast('Повышение разрешено');break;
 case 'access':await api('/api/gm/access',{id:data.id,active:data.on==='true'});await navigate('gm');break;
 case 'resetPassword':modal('Новый пароль игрока',`<form data-form="password" data-id="${data.id}" class="form-stack">${field('Новый пароль','password','','password','required minlength="10" autocomplete="new-password"')}<p class="hint">Предыдущие сессии игрока будут завершены.</p><button class="btn primary">Сменить пароль</button></form>`);break;
