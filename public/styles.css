@@ -18,3 +18,29 @@
 @media(max-width:650px){.buy-row{grid-template-columns:minmax(104px,1.5fr) minmax(68px,1fr) 52px 33px;gap:5px;font-size:12px}.ability-title{gap:5px;flex-wrap:wrap}.ability-card{padding:9px 5px}#toasts[popover]{bottom:88px;right:16px}.ability-pop{min-width:0}}
 
 .ability-title{flex-wrap:wrap}.ability-title .ability-pop{flex:0 0 100%}
+/* Character editor and cabinet: constrained columns and top-layer explanations. */
+.ability-title,.ability-label{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;min-width:0}
+.ability-label{justify-content:space-between;font-size:12px;color:var(--muted)}
+.ability-label label,.ability-label>span{min-width:0;overflow-wrap:anywhere}
+.stats .ability-title>span{border:0;padding:0;min-width:0;font-size:11px;overflow-wrap:anywhere}
+:root .ability-title .help-icon,:root .ability-label .help-icon{flex:0 0 22px;width:22px;min-width:22px;height:22px;min-height:22px;padding:0}
+.ability-popover[popover]{position:fixed;inset:auto;margin:0;width:min(330px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:17px;border:1px solid var(--gold);border-radius:12px;background:#243125;color:var(--text);box-shadow:0 15px 50px #0009;font:13px/1.65 system-ui;text-align:left}
+.ability-popover::backdrop{background:transparent}
+.popover-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px;color:var(--gold)}
+.popover-heading .btn{width:28px;min-height:28px;padding:0;font-size:22px}
+.edit-stat{display:flex;flex-direction:column;gap:8px;min-width:0}.edit-stat input{text-align:center;font-size:22px}
+.edit-stat>.hint{text-align:center}.stats-edit{grid-template-columns:repeat(3,minmax(0,1fr))}
+.buy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.buy-stat{min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#142018}
+.buy-stepper{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 5px}
+.buy-stepper .btn{width:40px;flex:0 0 40px;font-size:20px;padding:6px}
+.buy-stepper>div{text-align:center}.buy-stat small{display:block;color:var(--muted);font-size:10px}
+.buy-stat output{display:block;font:26px Georgia,serif;color:var(--text)}
+.buy-result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);text-align:center}
+.buy-result output{color:var(--gold)}.origin-options{margin:0}.origin-options summary{font-size:12px;color:var(--muted);cursor:pointer}
+.cabinet-count{color:var(--gold);margin-bottom:18px}.character-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.character-slot{display:flex;flex-direction:column;gap:10px}.character-slot .button-row{margin-top:auto;padding-top:15px}
+.slot-identity{display:flex;align-items:center;gap:18px;min-width:0}.slot-identity>div{min-width:0}.slot-identity h2{overflow-wrap:anywhere}.slot-identity .avatar{width:60px;height:74px;font-size:30px}
+.empty-slot{border-style:dashed;background:transparent}.empty-slot>.btn{align-self:flex-start}.empty-slot h2{font-size:25px}
+@media(max-width:650px){.character-cards{grid-template-columns:minmax(0,1fr)}.stats-edit{grid-template-columns:repeat(2,minmax(0,1fr))}.buy-grid{gap:8px}.buy-stat{padding:10px}.buy-stat .ability-label{font-size:11px}.buy-stepper{gap:3px}.buy-stepper .btn{width:34px;flex-basis:34px;min-height:38px}.buy-result{gap:4px}.buy-stat small{font-size:9px}.buy-budget{font-size:13px}.ability-title{gap:3px}.stats .ability-title>span{font-size:10px}}
+@media(max-width:360px){.buy-grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -5,6 +5,7 @@ import {resolve, dirname, extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {openDatabase, schema} from './db.mjs';
 import * as E from './public/engine.mjs';
+import {characterLimit,createCharacter} from './public/characters.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1]; };
@@ -98,8 +99,8 @@ async function owned(u,id) {
   if (!r) fail(404,'Персонаж не найден'); return r;
 }
 function present(r,u) {const character=E.normalize(JSON.parse(r.state)),foreign=!!u&&r.owner!==u.id;if(foreign)character.notes=[];return {character,owner:r.owner,ownerName:r.owner_name||'',privateNotes:foreign,version:r.version,allowed:r.allowed,canUndo:!foreign&&!!r.undo&&r.undo_version===r.version};}
-async function createFor(u,cls,name) {
-  const c=E.create(cls,name);
+async function createFor(u,input) {
+  const c=createCharacter(input);
   await db.run('INSERT INTO characters(id,owner,state) VALUES(?,?,?)',c.id,u.id,JSON.stringify(c));
   return present(await owned(u,c.id));
 }
@@ -120,7 +121,6 @@ async function api(req,path,method,b) {
       if (typeof b.token!=='string' || sha(b.token)!==sha(setup||random())) fail(403,'Нужен код первого запуска из AERDA_SETUP_TOKEN.');
       await db.run('INSERT INTO users(id,name,role,password) VALUES(?,?,?,?)',id,name,'gm',pw);
       const user={id,name,role:'gm'};
-      for (const [cl,n] of [['ranger','Эйрин'],['fighter','Роланд'],['rogue','Силь']]) await createFor(user,cl,n);
       return login(user,201);
     }
     const invite=await db.get('SELECT * FROM invites WHERE hash=? AND used=0 AND expires>?',sha(E.text(b.code,100)),Date.now());
@@ -148,19 +148,26 @@ async function api(req,path,method,b) {
   }
   if (path==='/api/characters' && method==='GET') {
     const rows=u.role==='gm'?await db.all('SELECT c.*,u.name owner_name FROM characters c JOIN users u ON u.id=c.owner'):await db.all('SELECT * FROM characters WHERE owner=?',u.id);
-    return reply({characters:rows.map(r=>present(r,u)),settings:await config()});
+    return reply({characters:rows.map(r=>present(r,u)),settings:await config(),characterLimit:characterLimit(u.role)});
   }
   if (path==='/api/characters' && method==='POST') {
-    if (Number((await db.get('SELECT count(*) n FROM characters WHERE owner=?',u.id)).n)>=10) fail(400,'Не более 10 персонажей');
-    return reply(await createFor(u,b.class,b.name),201);
+    if (Number((await db.get('SELECT count(*) n FROM characters WHERE owner=?',u.id)).n)>=characterLimit(u.role)) fail(409,`Все слоты заняты: лимит ${characterLimit(u.role)}. Удалите своего персонажа, чтобы освободить слот.`);
+    return reply(await createFor(u,b),201);
   }
-  const cm=path.match(/^\/api\/characters\/([a-f0-9-]+)(?:\/action)?$/);
+  const cm=path.match(/^\/api\/characters\/([a-f0-9-]+)(?:\/(action|delete))?$/);
   if (cm) {
     const row=await owned(u,cm[1]);
     if (method==='GET') return reply(present(row,u));
     if (method!=='POST') fail(405,'Метод не поддерживается');
     if (row.version!==b.version) fail(409,'Персонаж изменён на другом устройстве. Обновите страницу и повторите действие.');
     const foreign=row.owner!==u.id;
+    if(cm[2]==='delete') {
+      if(foreign)fail(403,'Удалять персонажа может только его владелец.');
+      if(b.confirmDelete!==true)fail(400,'Подтвердите безвозвратное удаление персонажа.');
+      const deleted=await db.run('DELETE FROM characters WHERE id=? AND owner=? AND version=?',row.id,u.id,b.version);
+      if(deleted.changes!==1)fail(409,'Персонаж изменился. Обновите список и повторите удаление.');
+      return reply({ok:true,id:row.id});
+    }
     if(foreign&&['noteAdd','noteDelete','undoLevel'].includes(b.kind))fail(403,'Личный дневник и отмена действий доступны только владельцу.');
     let c=E.normalize(JSON.parse(row.state)),result,undo=null,uv=null;
     if (b.kind==='undoLevel') {
