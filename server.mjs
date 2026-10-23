@@ -269,7 +269,7 @@ const server=http.createServer(async(req,res)=>{
     }
     if (!['GET','HEAD'].includes(method)) fail(405,'Метод не поддерживается');
     const decoded=decodeURIComponent(path==='/'?'/index.html':path);
-    if(['/demo.html','/demo.mjs'].includes(decoded)&&process.env.AERDA_PREVIEW!=='1')fail(404,'Не найдено');
+    if(['/demo.html','/demo.mjs','/review.html','/review.mjs'].includes(decoded)&&process.env.AERDA_PREVIEW!=='1')fail(404,'Не найдено');
     const file=resolve(ROOT,'public','.'+decoded);
     if (!file.startsWith(resolve(ROOT,'public')+'/') || !existsSync(file) || !statSync(file).isFile()) fail(404,'Не найдено');
     res.setHeader('Content-Type',MIME[extname(file)]||'application/octet-stream');res.setHeader('Cache-Control','no-cache');

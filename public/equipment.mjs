@@ -54,8 +54,8 @@ export const EQUIPMENT={
  splint:a('Пластинчатый доспех','heavy',17,60,200,{strength:15,stealth:true}),
  plate:a('Латы','heavy',18,65,1500,{strength:15,stealth:true}),
  shield:{name:'Щит',type:'shield',weight:6,cost:10},
- bolts:{name:'Болты',type:'consumable'},needles:{name:'Иглы',type:'consumable'},
- bullets:{name:'Пули для огнестрельного оружия',type:'consumable'},slingBullets:{name:'Снаряды для пращи',type:'consumable'}
+ bolts:{name:'Болты',type:'consumable',cost:.05,buyQty:20},needles:{name:'Иглы',type:'consumable',cost:.02,buyQty:50},
+ bullets:{name:'Пули для огнестрельного оружия',type:'consumable',cost:.3,buyQty:10},slingBullets:{name:'Снаряды для пращи',type:'consumable',cost:.002,buyQty:20}
 };
 export function equipmentDetails(i) {
   if(i.type==='weapon')return [i.category==='simple'?'Простое':'Воинское',i.ranged?'дальнобойное':'рукопашное',i.dice+' '+i.damage,i.ability==='finesse'?'Фехтовальное':'',i.light?'Лёгкое':'',i.heavy?'Тяжёлое':'',i.two?'Двуручное':'',i.reach?'Досягаемость 10 фт':'',i.versatile?'Универсальное '+i.versatile:'',i.thrown?'Метательное':'',i.range?i.range+' фт':'',i.ammo?'Нужны боеприпасы и свободная рука для заряжания':'',i.loading?'Перезарядка: один выстрел за действие/бонусное действие/реакцию':'',i.mountedOneHand?'Верхом допускается одна рука':'',i.mastery].filter(Boolean).join(' · ');

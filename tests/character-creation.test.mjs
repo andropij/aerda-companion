@@ -3,19 +3,17 @@ import assert from 'node:assert/strict';
 import {createCharacter,blankBuild,backgroundBonuses,characterLimit} from '../public/characters.mjs';
 import {defaultBuild,pointBuy,BACKGROUNDS,KEYS} from '../public/abilities.mjs';
 import {derive,mod} from '../public/engine.mjs';
-const input=(cls='fighter')=>({class:cls,name:'Мой герой',species:'Эльф',languages:'Общий, Эльфийский',speed:35,hpBonus:0,skills:['athletics','stealth'],expertise:['athletics','stealth'],style:'archery',abilityBuild:defaultBuild(cls)});
-test('creation requires explicit identity and point buy, not a premade character',()=>{
- const v=input(),c=createCharacter(v);
- assert.equal(c.name,'Мой герой');assert.equal(c.species,'Эльф');assert.equal(c.speed,35);assert.equal(c.style,'archery');
- assert.deepEqual(c.items,[]);assert.equal(c.coins,0);assert.deepEqual(c.masteries,[]);assert.deepEqual(c.skills,v.skills);assert.equal(c.hp,derive(c).maxHp);
- for(const change of [{name:''},{species:''},{class:'wizard'},{abilityBuild:undefined},{abilityBuild:blankBuild()},{style:''}])assert.throws(()=>createCharacter({...v,...change}));
+import {creation} from './creation-fixture.mjs';
+test('creation requires explicit identity and valid point buy',()=>{
+ const v=creation(),c=createCharacter(v);assert.equal(c.name,v.name);assert.deepEqual(c.items,[]);assert.equal(c.coins,205);assert.equal(c.hp,derive(c).maxHp);
+ for(const change of [{name:''},{species:''},{class:'wizard'},{creationVersion:1},{abilityBuild:undefined},{abilityBuild:blankBuild()},{style:''},{classSkills:[]},{masteries:['dagger','dagger','longbow']}])assert.throws(()=>createCharacter({...v,...change}));
  assert.throws(()=>createCharacter({...v,abilityBuild:{...v.abilityBuild,base:{str:15,dex:15,con:15,int:15,wis:15,cha:15}}}),/27/);
 });
-test('creation does not inherit sample spells or expertise',()=>{
- const r=createCharacter(input('ranger'));assert.deepEqual(r.spells,['hunters-mark']);assert.deepEqual(r.expertise,[]);
- const rogue=createCharacter(input('rogue'));assert.deepEqual(rogue.expertise,['athletics','stealth']);
- assert.throws(()=>createCharacter({...input('rogue'),expertise:['perception','stealth']}),/два освоенных/);
- assert.throws(()=>createCharacter({...input('rogue'),expertise:['stealth']}),/два освоенных/);
+test('class spell and expertise choices are explicit and bounded',()=>{
+ const r=createCharacter(creation('Рейнджер','ranger'));assert.deepEqual(r.spells,['hunters-mark','cure-wounds','goodberry']);assert.deepEqual(r.expertise,[]);
+ const v=creation('Плут','rogue'),rogue=createCharacter(v);assert.deepEqual(rogue.expertise,v.expertise);
+ assert.throws(()=>createCharacter({...v,expertise:['nature','nature']}));
+ assert.throws(()=>createCharacter({...creation('Рейнджер','ranger'),spells:['hunters-mark','goodberry']}));
 });
 test('background increases are legal and modifiers always follow the total score',()=>{
  for(const background of Object.keys(BACKGROUNDS)){

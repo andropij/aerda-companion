@@ -10,7 +10,7 @@ import {join} from 'node:path';
 import {once} from 'node:events';
 import {randomBytes} from 'node:crypto';
 import {defaultBuild} from '../public/abilities.mjs';
-const creation=(name='Test Fighter')=>({class:'fighter',name,species:'Человек',languages:'Общий',speed:30,hpBonus:0,skills:['athletics','perception'],style:'defense',abilityBuild:defaultBuild('fighter')});
+import {creation} from './creation-fixture.mjs';
 for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'] : [])]) test(`HTTP ${storage}: login, invitations, ownership, hidden lore, CSRF, concurrency, backup, persistence`, {timeout:120000}, async()=>{
  let dir=await mkdtemp(join(tmpdir(),'aerda-test-')); const dirs=[dir],token=randomBytes(24).toString('hex'),password=randomBytes(16).toString('hex');
  const env={...process.env,DATABASE_URL:'',DATABASE_URL_UNPOOLED:'',RENDER:'',AERDA_REQUIRE_POSTGRES:'0',AERDA_SECURE_COOKIE:'0',AERDA_PUBLIC_URL:'',AERDA_PREVIEW:'0',AERDA_SETUP_TOKEN:token};
@@ -59,12 +59,14 @@ for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'
  c=(await req('/api/characters/'+c.character.id,undefined,p)).json;assert.equal(c.character.name,'Edited by GM');assert.equal(c.character.notes[0].body,'PRIVATE_DIARY_QA');
  assert.equal((await req(path,{kind:'pointBuy',version:c.version,payload:{base:{str:30,dex:15,con:15,int:15,wis:15,cha:15},background:'soldier',bonuses:{str:1,dex:1,con:1,int:0,wis:0,cha:0}}},p)).status,400);
  assert.equal((await req(path,{kind:'edit',version:c.version,payload:{stats:{...c.character.stats,str:30}}},p)).status,400);
+ assert.equal((await req('/api/characters',{...creation(),cart:{plate:1}},p)).status,400);
+ assert.equal((await req('/api/characters',{...creation(),classSkills:[]},p)).status,400);
  // Creation is atomic, owner-scoped and bounded even across concurrent tabs.
  assert.equal((await req('/api/characters',{class:'fighter',name:'Incomplete'},p)).status,400);
  const slotRace=await Promise.all([req('/api/characters',creation('Slot A'),p),req('/api/characters',creation('Slot B'),p)]);
  assert.deepEqual(slotRace.map(x=>x.status).sort(),[201,409]);
  const extra=slotRace.find(x=>x.status===201).json;const deletion='/api/characters/'+extra.character.id+'/delete';
- assert.equal(extra.owner,p.json.user.id);assert.equal(extra.character.items.length,0);assert.equal(extra.character.coins,0);
+ assert.equal(extra.owner,p.json.user.id);assert.equal(extra.character.items.length,0);assert.equal(extra.character.coins,205);
  assert.equal((await req(deletion,{version:extra.version,confirmDelete:true},gm)).status,403);
  assert.equal((await req(deletion,{version:extra.version,confirmDelete:true},p,{'x-csrf-token':'bad'})).status,403);
  assert.equal((await req(deletion,{version:extra.version},p)).status,400);
