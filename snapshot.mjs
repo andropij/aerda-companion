@@ -6,6 +6,8 @@ export const tables = {
   sessions: ['hash','user_id','csrf','expires'],
   invites: ['hash','label','expires','used'],
   characters: ['id','owner','state','version','allowed','undo','undo_version'],
+  character_groups: ['id','gm_id','name','name_key','version'],
+  character_group_members: ['gm_id','character_id','group_id'],
   notes: ['id','title','category','source','path','body','shared'],
   grants: ['note_id','user_id'],
   feedback: ['id','user_id','kind','body','time'],
@@ -21,6 +23,8 @@ export async function snapshot(db) {
 }
 
 export async function restore(db, data) {
+  // Pre-group backups remain restorable into an empty database.
+  if(data?.format==='aerda-database-1'&&data.tables&&!('character_groups' in data.tables)&&!('character_group_members' in data.tables))data={...data,tables:{...data.tables,character_groups:[],character_group_members:[]}};
   if (data?.format !== 'aerda-database-1' || !data.tables ||
       Object.keys(data.tables).sort().join() !== Object.keys(tables).sort().join()) throw Error('Неверный формат полной копии.');
   for (const [table, columns] of Object.entries(tables)) {

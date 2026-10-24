@@ -4,7 +4,9 @@ import {readFileSync, writeFileSync, existsSync, statSync} from 'node:fs';
 import {resolve, dirname, extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {openDatabase, schema} from './db.mjs';
+import {groupData,changeGroup} from './groups.mjs';
 import * as E from './public/engine.mjs';
+import {characterLimit,createCharacter} from './public/characters.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1]; };
@@ -69,11 +71,15 @@ async function session(req) {
   if (!raw || raw.length > 100) return null;
   return db.get('SELECT s.hash,s.csrf,u.id,u.name,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE hash=? AND expires>? AND active=1',sha(raw),Date.now());
 }
+async function publicUser(u) {
+ const alias=await db.get("SELECT key FROM settings WHERE key LIKE 'login:%' AND value=?",JSON.stringify(u.id));
+ return {id:u.id,name:u.name,role:u.role,login:alias?.key.slice(6)||''};
+}
 async function login(u,status = 200) {
   const token = random(), csrf = random();
   await db.run('DELETE FROM sessions WHERE expires<=?',Date.now());
   await db.run('INSERT INTO sessions(hash,user_id,csrf,expires) VALUES(?,?,?,?)',sha(token),u.id,csrf,Date.now()+14*86400000);
-  return reply({user:{id:u.id,name:u.name,role:u.role},csrf},status,{'Set-Cookie':`aerda_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=1209600${secure?'; Secure':''}`});
+  return reply({user:await publicUser(u),csrf},status,{'Set-Cookie':`aerda_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=1209600${secure?'; Secure':''}`});
 }
 async function body(req) {
   if (!(req.headers['content-type'] || '').startsWith('application/json')) fail(415,'Ожидается JSON');
@@ -90,23 +96,24 @@ function rate(key,max=15) {
   if (limits.size>10000) for (const [k,v] of limits) if (v.end<now) limits.delete(k);
 }
 async function owned(u,id) {
-  const r=await db.get('SELECT * FROM characters WHERE id=? AND owner=?',id,u.id);
+  const r=u.role==='gm'?await db.get('SELECT * FROM characters WHERE id=?',id):await db.get('SELECT * FROM characters WHERE id=? AND owner=?',id,u.id);
   if (!r) fail(404,'Персонаж не найден'); return r;
 }
-const present = r => ({character:JSON.parse(r.state),version:r.version,allowed:r.allowed,canUndo:!!r.undo&&r.undo_version===r.version});
-async function createFor(u,cls,name) {
-  const c=E.create(cls,name);
+function present(r,u) {const character=E.normalize(JSON.parse(r.state)),foreign=!!u&&r.owner!==u.id;if(foreign)character.notes=[];return {character,owner:r.owner,ownerName:r.owner_name||'',privateNotes:foreign,version:r.version,allowed:r.allowed,canUndo:!foreign&&!!r.undo&&r.undo_version===r.version};}
+async function createFor(u,input) {
+  const c=createCharacter(input);
   await db.run('INSERT INTO characters(id,owner,state) VALUES(?,?,?)',c.id,u.id,JSON.stringify(c));
   return present(await owned(u,c.id));
 }
 async function api(req,path,method,b) {
   const u=await session(req);
-  if (path==='/api/session' && method==='GET') return reply({...(u?{user:{id:u.id,name:u.name,role:u.role},csrf:u.csrf}:{}),setupRequired:!await db.get('SELECT id FROM users LIMIT 1')});
+  if (path==='/api/session' && method==='GET') return reply({...(u?{user:await publicUser(u),csrf:u.csrf}:{}),preview:process.env.AERDA_PREVIEW==='1',setupRequired:!await db.get('SELECT id FROM users LIMIT 1')});
   if (['/api/login','/api/setup','/api/join'].includes(path) && method==='POST') {
     if (path==='/api/login') {
-      const user=await db.get('SELECT * FROM users WHERE id=? AND active=1',E.text(b.id,30).toUpperCase());
+      const entered=E.text(b.id,40),id=/^AR-[A-F0-9]{8}$/i.test(entered)?entered.toUpperCase():await get('login:'+entered.toLowerCase(),null);
+      const user=id?await db.get('SELECT * FROM users WHERE id=? AND active=1',id):null;
       const good=check(String(b.password||'').slice(0,200),user?.password||dummy);
-      if (!user || !good) fail(401,'ID или пароль не совпадают');
+      if (!user || !good) fail(401,'Логин / ID или пароль не совпадают');
       return login(user);
     }
     const name=E.text(b.name,60)||'Искатель', pw=hash(pwd(b.password)), id='AR-'+randomBytes(4).toString('hex').toUpperCase();
@@ -115,7 +122,6 @@ async function api(req,path,method,b) {
       if (typeof b.token!=='string' || sha(b.token)!==sha(setup||random())) fail(403,'Нужен код первого запуска из AERDA_SETUP_TOKEN.');
       await db.run('INSERT INTO users(id,name,role,password) VALUES(?,?,?,?)',id,name,'gm',pw);
       const user={id,name,role:'gm'};
-      for (const [cl,n] of [['ranger','Эйрин'],['fighter','Роланд'],['rogue','Силь']]) await createFor(user,cl,n);
       return login(user,201);
     }
     const invite=await db.get('SELECT * FROM invites WHERE hash=? AND used=0 AND expires>?',sha(E.text(b.code,100)),Date.now());
@@ -131,18 +137,40 @@ async function api(req,path,method,b) {
     await db.run('DELETE FROM sessions WHERE hash=?',u.hash);
     return reply({ok:true},200,{'Set-Cookie':`aerda_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure?'; Secure':''}`});
   }
-  if (path==='/api/characters' && method==='GET') return reply({characters:(await db.all('SELECT * FROM characters WHERE owner=?',u.id)).map(present),settings:await config()});
-  if (path==='/api/characters' && method==='POST') {
-    if (Number((await db.get('SELECT count(*) n FROM characters WHERE owner=?',u.id)).n)>=10) fail(400,'Не более 10 персонажей');
-    return reply(await createFor(u,b.class,b.name),201);
+  if (path==='/api/account' && method==='POST') {
+    const alias=String(b.login??'').trim().toLowerCase();
+    if(!/^[a-z0-9_]{3,32}$/.test(alias))fail(400,'Логин: 3–32 символа, латинские буквы, цифры и подчёркивание.');
+    const existing=await get('login:'+alias,null);
+    if(existing&&existing!==u.id)fail(409,'Этот логин уже занят.');
+    await db.run("DELETE FROM settings WHERE key LIKE 'login:%' AND value=?",JSON.stringify(u.id));
+    await set('login:'+alias,u.id);
+    const name=E.text(b.name,60)||u.name;await db.run('UPDATE users SET name=? WHERE id=?',name,u.id);
+    return reply({user:await publicUser({...u,name})});
   }
-  const cm=path.match(/^\/api\/characters\/([a-f0-9-]+)(?:\/action)?$/);
+  if (path==='/api/characters' && method==='GET') {
+    const rows=u.role==='gm'?await db.all('SELECT c.*,u.name owner_name FROM characters c JOIN users u ON u.id=c.owner'):await db.all('SELECT * FROM characters WHERE owner=?',u.id);
+    return reply({characters:rows.map(r=>present(r,u)),settings:await config(),characterLimit:characterLimit(u.role)});
+  }
+  if (path==='/api/characters' && method==='POST') {
+    if (Number((await db.get('SELECT count(*) n FROM characters WHERE owner=?',u.id)).n)>=characterLimit(u.role)) fail(409,`Все слоты заняты: лимит ${characterLimit(u.role)}. Удалите своего персонажа, чтобы освободить слот.`);
+    return reply(await createFor(u,b),201);
+  }
+  const cm=path.match(/^\/api\/characters\/([a-f0-9-]+)(?:\/(action|delete))?$/);
   if (cm) {
     const row=await owned(u,cm[1]);
-    if (method==='GET') return reply(present(row));
+    if (method==='GET') return reply(present(row,u));
     if (method!=='POST') fail(405,'Метод не поддерживается');
     if (row.version!==b.version) fail(409,'Персонаж изменён на другом устройстве. Обновите страницу и повторите действие.');
-    let c=JSON.parse(row.state),result,undo=null,uv=null;
+    const foreign=row.owner!==u.id;
+    if(cm[2]==='delete') {
+      if(foreign)fail(403,'Удалять персонажа может только его владелец.');
+      if(b.confirmDelete!==true)fail(400,'Подтвердите безвозвратное удаление персонажа.');
+      const deleted=await db.run('DELETE FROM characters WHERE id=? AND owner=? AND version=?',row.id,u.id,b.version);
+      if(deleted.changes!==1)fail(409,'Персонаж изменился. Обновите список и повторите удаление.');
+      return reply({ok:true,id:row.id});
+    }
+    if(foreign&&['noteAdd','noteDelete','undoLevel'].includes(b.kind))fail(403,'Личный дневник и отмена действий доступны только владельцу.');
+    let c=E.normalize(JSON.parse(row.state)),result,undo=null,uv=null;
     if (b.kind==='undoLevel') {
       if (!row.undo || row.undo_version!==row.version) fail(400,'Отмена доступна сразу после повышения');
       c=JSON.parse(row.undo); E.log(c,'Повышение отменено'); result={message:'Повышение отменено'};
@@ -155,7 +183,7 @@ async function api(req,path,method,b) {
     }
     const updated=await db.run('UPDATE characters SET state=?,version=version+1,undo=?,undo_version=? WHERE id=? AND version=?',JSON.stringify(c),undo,uv,row.id,row.version);
     if (updated.changes!==1) fail(409,'Персонаж изменён на другом устройстве. Обновите страницу.');
-    return reply({...present(await owned(u,row.id)),...result});
+    return reply({...present(await owned(u,row.id),u),...result});
   }
   if (path==='/api/knowledge' && method==='GET') {
     const rows=u.role==='gm'
@@ -172,10 +200,13 @@ async function api(req,path,method,b) {
   if (path.startsWith('/api/gm/')) {
     if (u.role!=='gm') fail(403,'Только для мастера');
     if (path==='/api/gm/dashboard' && method==='GET') return reply({
+      ...await groupData(db,u.id),
       players:await db.all('SELECT id,name,role,active FROM users'),
       characters:(await db.all('SELECT id,owner,state,allowed FROM characters')).map(r=>{const c=JSON.parse(r.state);return{id:r.id,owner:r.owner,name:c.name,class:c.class,level:c.level,allowed:r.allowed};}),
       feedback:await db.all('SELECT f.*,u.name FROM feedback f LEFT JOIN users u ON u.id=f.user_id ORDER BY time DESC LIMIT 100'),settings:await config()
     });
+    const groupAction=path.match(/^\/api\/gm\/groups\/(create|rename|delete|move)$/);
+    if(groupAction&&method==='POST')return reply(await changeGroup(db,u,groupAction[1],b),groupAction[1]==='create'?201:200);
     if (path==='/api/gm/invite' && method==='POST') {
       const code=random();
       await db.run('DELETE FROM invites WHERE expires<=?',Date.now());
@@ -213,7 +244,7 @@ async function api(req,path,method,b) {
       await db.run('UPDATE users SET password=? WHERE id=?',hash(pwd(b.password)),b.id);
       await db.run('DELETE FROM sessions WHERE user_id=?',b.id); return reply({ok:true});
     }
-    if (path==='/api/gm/export' && method==='GET') return reply({format:'aerda-campaign-1',created:new Date().toISOString(),notes:await db.all('SELECT * FROM notes'),
+    if (path==='/api/gm/export' && method==='GET') return reply({...await groupData(db,u.id),format:'aerda-campaign-1',created:new Date().toISOString(),notes:await db.all('SELECT * FROM notes'),
       characters:(await db.all('SELECT id,owner,state,version,allowed FROM characters')).map(r=>({...r,state:{...JSON.parse(r.state),notes:r.owner===u.id?JSON.parse(r.state).notes:[]}})),
       grants:await db.all('SELECT * FROM grants'),settings:await config()});
   }
@@ -223,10 +254,10 @@ const MIME={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=
 const server=http.createServer(async(req,res)=>{
   res.setHeader('X-Robots-Tag','noindex, nofollow'); res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','same-origin'); res.setHeader('X-Frame-Options','SAMEORIGIN');
-  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self' https://forms.yandex.ru https://forms.yandex.com https://cloud.yandex.ru; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
+  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self' https://forms.yandex.ru https://forms.yandex.com https://cloud.yandex.ru; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
   try {
     const path=new URL(req.url,'http://localhost').pathname,method=req.method;
-    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.2.0'})); return; }
+    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.3.0'})); return; }
     if (path.startsWith('/api/')) {
       if (!['GET','POST'].includes(method)) fail(405,'Метод не поддерживается');
       if (method!=='GET' && req.headers.origin) {
@@ -241,7 +272,9 @@ const server=http.createServer(async(req,res)=>{
       send(res,result); return;
     }
     if (!['GET','HEAD'].includes(method)) fail(405,'Метод не поддерживается');
-    const file=resolve(ROOT,'public','.'+decodeURIComponent(path==='/'?'/index.html':path));
+    const decoded=decodeURIComponent(path==='/'?'/index.html':path);
+    if(['/demo.html','/demo.mjs','/review.html','/review.mjs'].includes(decoded)&&process.env.AERDA_PREVIEW!=='1')fail(404,'Не найдено');
+    const file=resolve(ROOT,'public','.'+decoded);
     if (!file.startsWith(resolve(ROOT,'public')+'/') || !existsSync(file) || !statSync(file).isFile()) fail(404,'Не найдено');
     res.setHeader('Content-Type',MIME[extname(file)]||'application/octet-stream');res.setHeader('Cache-Control','no-cache');
     res.end(method==='HEAD'?'':readFileSync(file));
