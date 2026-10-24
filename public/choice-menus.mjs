@@ -11,6 +11,7 @@ function labelFor(control) {
   return control.getAttribute('aria-label') || (label && [...label.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim()) || control.name || 'Выбор';
 }
 function optionData(source, multiple) {
+  if (source.matches('input')) return [...document.getElementById(source.dataset.choiceList).options].map(option => ({value:option.value,label:option.label || option.value,reason:'',disabled:false,selected:option.value===source.value,native:option}));
   return multiple
     ? [...source.querySelectorAll('input[type="checkbox"]')].map(input => ({value:input.value, label:input.dataset.label || input.closest('label').textContent.trim(), reason:input.dataset.reason || '', disabled:input.disabled, selected:input.checked, native:input}))
     : [...source.options].map(option => ({value:option.value, label:option.textContent, reason:option.dataset.reason || '', disabled:option.disabled, selected:option.selected, native:option}));
@@ -33,6 +34,18 @@ function updateSingle(select, button) {
   button.setAttribute('aria-description', label);
 }
 export function enhanceChoices(root = document) {
+  for (const input of root.querySelectorAll('input[list]')) {
+    const list=document.getElementById(input.getAttribute('list'));
+    if(!list)continue;
+    input.dataset.choiceList=list.id;
+    input.removeAttribute('list');
+    const shell=document.createElement('span');shell.className='choice-suggestion';
+    input.before(shell);shell.append(input);
+    const button=makeTrigger('Выбрать: '+labelFor(input));
+    button.innerHTML='<span class="choice-chevron" aria-hidden="true">⌄</span>';
+    shell.append(button);singleButtons.set(input,button);
+    button.addEventListener('click',e=>{e.preventDefault();openMenu(input,button,false);});
+  }
   for (const select of root.querySelectorAll('select')) {
     let button = singleButtons.get(select);
     if (!button?.isConnected) {
@@ -49,7 +62,19 @@ export function enhanceChoices(root = document) {
   }
   for (const group of root.querySelectorAll('.choice-checks,.check-grid')) {
     const inputs = [...group.querySelectorAll('input[type="checkbox"]')];
-    if (!inputs.length || (inputs.length <= 10 && !group.matches('.choice-checks')) || groupButtons.get(group)?.isConnected) continue;
+    if (!inputs.length || (inputs.length <= 10 && !group.matches('.choice-checks'))) continue;
+    const existing=groupButtons.get(group), selectedNow=inputs.filter(i=>i.checked);
+    const selectionKey=JSON.stringify(selectedNow.map(i=>i.value));
+    if(existing?.isConnected){
+      if(group.dataset.choiceSelection!==selectionKey){
+        group.dataset.choiceSelection=selectionKey;
+        existing.previousElementSibling.innerHTML=selectedNow.map(i=>`<span>${escape(i.dataset.label || i.closest('label').textContent.trim())}</span>`).join('') || '<span class="choice-placeholder">Пока ничего не выбрано</span>';
+        existing.querySelector('.choice-value').textContent=selectedNow.length?'Изменить выбор':'Выбрать варианты';
+        existing.querySelector('.choice-count').textContent=selectedNow.length+(group.dataset.choiceLimit?'/'+group.dataset.choiceLimit:'');
+      }
+      continue;
+    }
+    group.dataset.choiceSelection=selectionKey;
     const name = inputs[0].name;
     if (!name || inputs.some(i => i.name !== name)) continue;
     group.dataset.choiceName = name;
@@ -86,6 +111,7 @@ function openMenu(source, button, multiple, previous = {}) {
   panel.setAttribute('aria-label', title);
   const entries = optionData(source, multiple);
   const searchable = entries.filter(e => e.value !== '').length > 10;
+  panel.classList.toggle('searchable',searchable);
   const ctx = {source, button, multiple, panel, query:previous.query || '', root:source.closest('dialog') || document, title};
   current = ctx;
   panel.innerHTML = `<div class="selection-heading"><div><small>${multiple?'Можно выбрать несколько':'Выбор персонажа'}</small><h3>${escape(title)}</h3></div><button type="button" class="btn icon ghost selection-close" aria-label="Закрыть меню">×</button></div>${searchable?`<label class="selection-search"><span class="sr-only">Поиск: ${escape(title)}</span><input type="search" placeholder="Начни вводить название…" autocomplete="off" value="${escape(ctx.query)}"></label>`:''}<div class="selection-status" aria-live="polite"></div><div class="selection-options"></div>${multiple?'<div class="selection-footer"><button type="button" class="btn primary selection-done">Готово</button></div>':''}`;
@@ -130,7 +156,7 @@ function openMenu(source, button, multiple, previous = {}) {
     (multiple?entry.native:source).dispatchEvent(new Event('change',{bubbles:true}));
     queueMicrotask(()=>{
       enhanceChoices(root);
-      const next=multiple?root.querySelector(`[data-choice-name="${CSS.escape(name)}"]`):source.isConnected?source:root.querySelector(sourceId?'#'+CSS.escape(sourceId):`select[name="${CSS.escape(name)}"]`);
+      const next=multiple?root.querySelector(`[data-choice-name="${CSS.escape(name)}"]`):source.isConnected?source:root.querySelector(sourceId?'#'+CSS.escape(sourceId):`[name="${CSS.escape(name)}"]`);
       const nextButton=next&&(multiple?groupButtons:singleButtons).get(next);
       if (!nextButton) return;
       if (multiple) openMenu(next,nextButton,true,{query,scroll,focusValue:entry.value});
