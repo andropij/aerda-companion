@@ -5,6 +5,32 @@ let current = null;
 let sequence = 0;
 const singleButtons = new WeakMap();
 const groupButtons = new WeakMap();
+const listSearches = new WeakMap();
+
+function enhanceLongLists(root) {
+  const rowSelector='.skill,.condition,.inventory-row,.journal-note,.activity,.feature,.fav';
+  const parents=new Set([...root.querySelectorAll(rowSelector)].map(row=>row.parentElement));
+  for(const parent of parents){
+    const rows=[...parent.children].filter(row=>row.matches(rowSelector));
+    if(rows.length<=10&&!listSearches.has(parent))continue;
+    let search=listSearches.get(parent);
+    if(!search?.label.isConnected){
+      const title=parent.querySelector(':scope > .card-head h2, :scope > h2')?.textContent || parent.closest('.card')?.querySelector('h2')?.textContent || parent.closest('dialog')?.querySelector('h2')?.textContent || (parent.matches('.conditions')?'Состояния':'Список');
+      const label=document.createElement('label');label.className='long-list-search';
+      label.innerHTML=`<span class="sr-only">Поиск: ${escape(title)}</span><input type="search" placeholder="Найти в списке…" autocomplete="off"><small aria-live="polite"></small>`;
+      parent.insertBefore(label,rows[0]);
+      search={label,input:label.querySelector('input'),status:label.querySelector('small'),rows};listSearches.set(parent,search);
+      search.input.addEventListener('input',()=>filterList(search));
+    }
+    search.rows=rows;filterList(search);
+  }
+}
+function filterList(search){
+  const query=normalize(search.input.value);let visible=0;
+  for(const row of search.rows){row.classList.add('filterable-row');row.hidden=!normalize(row.textContent).includes(query);if(!row.hidden)visible++;}
+  const text=query?(visible?`Найдено ${visible} из ${search.rows.length}`:'Ничего не найдено'):'';
+  if(search.status.textContent!==text)search.status.textContent=text;
+}
 
 function labelFor(control) {
   const label = control.labels?.[0];
@@ -34,6 +60,7 @@ function updateSingle(select, button) {
   button.setAttribute('aria-description', label);
 }
 export function enhanceChoices(root = document) {
+  enhanceLongLists(root);
   for (const input of root.querySelectorAll('input[list]')) {
     const list=document.getElementById(input.getAttribute('list'));
     if(!list)continue;
@@ -78,7 +105,8 @@ export function enhanceChoices(root = document) {
     const name = inputs[0].name;
     if (!name || inputs.some(i => i.name !== name)) continue;
     group.dataset.choiceName = name;
-    const title = group.dataset.choiceLabel || group.closest('section')?.querySelector('h3,h2')?.textContent || 'Варианты';
+    const title = group.dataset.choiceLabel || group.parentElement.querySelector(':scope > h3')?.textContent || group.closest('section')?.querySelector('h3,h2')?.textContent || group.closest('dialog')?.querySelector('h2')?.textContent || 'Варианты';
+    group.dataset.choiceLabel = title;
     const shell = document.createElement('div');
     shell.className = 'choice-multi';
     const selected = inputs.filter(i => i.checked);

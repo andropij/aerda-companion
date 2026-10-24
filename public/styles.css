@@ -60,6 +60,7 @@ html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){#modal.creator-dialog{inset:0;margin:0;width:100%;max-width:100%}.creator-stat-controls .btn,.shop-counter .btn{min-width:44px;min-height:44px}}
 
 /* Searchable choices, shared by creation and the rest of the character sheet. */
+.long-list-search{display:block;grid-column:1/-1;flex-basis:100%;width:100%;margin-bottom:12px}.long-list-search input{width:100%;min-height:44px;padding:10px 13px;border:1px solid #52624d;border-radius:10px;background:#15231b;color:#e4e7da;font:inherit}.long-list-search small{display:block;color:#a6b79e;margin-top:4px}.filterable-row[hidden]{display:none!important}
 .choice-suggestion{display:flex;position:relative;min-width:0}.choice-suggestion>input{min-width:0;width:100%;padding-right:56px}.choice-suggestion>.choice-trigger{position:absolute;right:4px;top:4px;bottom:4px;width:42px;min-height:0;padding:8px;justify-content:center;border:0;background:transparent}
 .selection-menu.searchable{height:min(730px,calc(100dvh - 48px))}.selection-menu.searchable .selection-options{flex:1;max-height:none}
 select[data-choice-native][hidden],.choice-checks[hidden],.check-grid[hidden]{display:none!important}
