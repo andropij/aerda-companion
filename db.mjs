@@ -87,6 +87,9 @@ CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,name TEXT NOT NULL,role TEX
 CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id),csrf TEXT,expires BIGINT);
 CREATE TABLE IF NOT EXISTS invites(hash TEXT PRIMARY KEY,label TEXT,expires BIGINT,used INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS characters(id TEXT PRIMARY KEY,owner TEXT REFERENCES users(id),state TEXT NOT NULL,version INTEGER DEFAULT 1,allowed INTEGER DEFAULT 1,undo TEXT,undo_version INTEGER);
+CREATE TABLE IF NOT EXISTS character_groups(id TEXT PRIMARY KEY,gm_id TEXT NOT NULL REFERENCES users(id),name TEXT NOT NULL,name_key TEXT NOT NULL,version INTEGER NOT NULL DEFAULT 1,UNIQUE(gm_id,name_key),UNIQUE(id,gm_id));
+CREATE TABLE IF NOT EXISTS character_group_members(gm_id TEXT NOT NULL REFERENCES users(id),character_id TEXT NOT NULL REFERENCES characters(id) ON DELETE CASCADE,group_id TEXT NOT NULL,PRIMARY KEY(gm_id,character_id),FOREIGN KEY(group_id,gm_id) REFERENCES character_groups(id,gm_id) ON DELETE CASCADE);
+CREATE INDEX IF NOT EXISTS group_members_group_idx ON character_group_members(group_id);
 CREATE TABLE IF NOT EXISTS notes(id TEXT PRIMARY KEY,title TEXT,category TEXT,source TEXT DEFAULT '',path TEXT DEFAULT '',body TEXT DEFAULT '',shared INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS grants(note_id TEXT REFERENCES notes(id),user_id TEXT REFERENCES users(id),PRIMARY KEY(note_id,user_id));
 CREATE TABLE IF NOT EXISTS feedback(id TEXT PRIMARY KEY,user_id TEXT,kind TEXT,body TEXT,time TEXT);

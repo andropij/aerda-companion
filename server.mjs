@@ -4,6 +4,7 @@ import {readFileSync, writeFileSync, existsSync, statSync} from 'node:fs';
 import {resolve, dirname, extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {openDatabase, schema} from './db.mjs';
+import {groupData,changeGroup} from './groups.mjs';
 import * as E from './public/engine.mjs';
 import {characterLimit,createCharacter} from './public/characters.mjs';
 
@@ -199,10 +200,13 @@ async function api(req,path,method,b) {
   if (path.startsWith('/api/gm/')) {
     if (u.role!=='gm') fail(403,'Только для мастера');
     if (path==='/api/gm/dashboard' && method==='GET') return reply({
+      ...await groupData(db,u.id),
       players:await db.all('SELECT id,name,role,active FROM users'),
       characters:(await db.all('SELECT id,owner,state,allowed FROM characters')).map(r=>{const c=JSON.parse(r.state);return{id:r.id,owner:r.owner,name:c.name,class:c.class,level:c.level,allowed:r.allowed};}),
       feedback:await db.all('SELECT f.*,u.name FROM feedback f LEFT JOIN users u ON u.id=f.user_id ORDER BY time DESC LIMIT 100'),settings:await config()
     });
+    const groupAction=path.match(/^\/api\/gm\/groups\/(create|rename|delete|move)$/);
+    if(groupAction&&method==='POST')return reply(await changeGroup(db,u,groupAction[1],b),groupAction[1]==='create'?201:200);
     if (path==='/api/gm/invite' && method==='POST') {
       const code=random();
       await db.run('DELETE FROM invites WHERE expires<=?',Date.now());
@@ -240,7 +244,7 @@ async function api(req,path,method,b) {
       await db.run('UPDATE users SET password=? WHERE id=?',hash(pwd(b.password)),b.id);
       await db.run('DELETE FROM sessions WHERE user_id=?',b.id); return reply({ok:true});
     }
-    if (path==='/api/gm/export' && method==='GET') return reply({format:'aerda-campaign-1',created:new Date().toISOString(),notes:await db.all('SELECT * FROM notes'),
+    if (path==='/api/gm/export' && method==='GET') return reply({...await groupData(db,u.id),format:'aerda-campaign-1',created:new Date().toISOString(),notes:await db.all('SELECT * FROM notes'),
       characters:(await db.all('SELECT id,owner,state,version,allowed FROM characters')).map(r=>({...r,state:{...JSON.parse(r.state),notes:r.owner===u.id?JSON.parse(r.state).notes:[]}})),
       grants:await db.all('SELECT * FROM grants'),settings:await config()});
   }
