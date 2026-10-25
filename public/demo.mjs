@@ -4,7 +4,7 @@ import {createCharacter,characterLimit} from './characters.mjs';
 let user={id:'DEMO-MASTER',name:'Мастер · демонстрация',role:'gm',login:'demo_master'};
 const settings={hpMode:'fixed',formURL:''};
 const undo=new Map();let groups=[],memberships=[];
-let rows=['fighter','ranger','rogue'].map((cls,i)=>({character:E.create(cls,['Роланд','Эйрин','Силь'][i]),owner:i===2?'DEMO-PLAYER':user.id,ownerName:i===2?'Игрок · пример':user.name,privateNotes:i===2,version:1,allowed:20,canUndo:false}));
+let rows=['fighter','ranger','rogue','barbarian'].map((cls,i)=>({character:E.create(cls,['Роланд','Эйрин','Силь','Торвен'][i]),owner:i===2?'DEMO-PLAYER':user.id,ownerName:i===2?'Игрок · пример':user.name,privateNotes:i===2,version:1,allowed:20,canUndo:false}));
 const response=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
 window.fetch=async(path,options={})=>{
   if(!String(path).startsWith('/api/'))throw Error('В демонстрации сетевые запросы отключены.');

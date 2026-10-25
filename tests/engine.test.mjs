@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as E from '../public/engine.mjs';
 import {RULES} from '../public/progression.mjs';
 const fixed=n=>()=>n;
-function next(c){const q=E.requirements(c);return {feat:'asi',asi:['str','str'],expertise:c.skills.filter(k=>!c.expertise.includes(k)).slice(0,q.expertise),style:'archery',secondStyle:'archery',hunterPrey:'colossusSlayer',hunterDefense:'multiattackDefense'};}
+function next(c){const q=E.requirements(c);return {subclass:c.level===2?{fighter:'champion',ranger:'hunter',rogue:'thief'}[c.class]:undefined,feat:'asi',asi:['str','str'],expertise:c.skills.filter(k=>!c.expertise.includes(k)).slice(0,q.expertise),style:'archery',secondStyle:'archery',hunterPrey:'colossusSlayer',hunterDefense:'multiattackDefense'};}
 function toLevel(c,l){while(c.level<l){const v=next(c);if(c.stats.str>=20)v.asi=['con','con'];if(c.stats.con>=20)v.asi=['dex','dex'];if(c.stats.dex>=20)v.asi=['wis','wis'];E.levelUp(c,v);}return c;}
 test('2024 level-one classes: HP, armor, spells and proficiency',()=>{const r=E.create('ranger'),f=E.create('fighter'),t=E.create('rogue');assert.equal(E.derive(r).maxHp,12);assert.equal(E.derive(f).ac,19);assert.equal(E.derive(t).skills.stealth,7);assert.deepEqual(E.derive(r).slots,[2,0,0,0,0]);assert.equal(E.derive(r).prepared,2);assert.equal(E.resources(f).secondWind,2);});
 test('all three classes can progress 1–20 with valid level choices',()=>{for(const cl of ['ranger','fighter','rogue']){const c=toLevel(E.create(cl),20);assert.equal(c.history.length,20);assert.equal(E.derive(c).p,6);assert.ok(E.derive(c).maxHp>100);assert.equal(E.requirements(c),null);}});

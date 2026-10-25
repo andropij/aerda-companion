@@ -78,9 +78,9 @@ export function validateCreationStep(input,step){
  E.num(input.speed,0,120,'Скорость');if(step===1)return;
  const t=originTraining(input);
  if(input.class==='fighter'&&!STYLES[input.style])throw Error('Выберите боевой стиль');
- const mastery=unique(input.masteries||[],'мастерства оружия');if(mastery.length!==(input.class==='fighter'?3:2)||mastery.some(k=>!IT[k]?.mastery||!E.weaponTrained({class:input.class},IT[k])))throw Error('Выберите мастерства оружия по лимиту класса');
+ const mastery=unique(input.masteries||[],'мастерства оружия');if(mastery.length!==(input.class==='fighter'?3:2)||mastery.some(k=>!IT[k]?.mastery||!E.masteryEligible({class:input.class},IT[k])))throw Error('Выберите мастерства оружия по лимиту класса');
  if(input.class==='rogue'){const expert=unique(input.expertise||[],'компетентности');if(expert.length!==2||expert.some(k=>!t.skills.includes(k)))throw Error('Плут: выберите два освоенных навыка для компетентности');}
- if(input.class==='ranger'){const spells=unique(input.spells||[],'заклинания');if(spells.length!==2||spells.some(k=>!SPELLS.some(s=>s.id===k&&s.level===1&&k!=='hunters-mark')))throw Error('Рейнджер: выберите два заклинания 1 круга. Метка охотника уже известна.');}
+ if(input.class==='ranger'){const spells=unique(input.spells||[],'заклинания');if(spells.length!==2||spells.some(k=>!SPELLS.some(s=>s.id===k&&s.level===1&&s.lists?.includes('ranger')&&k!=='hunters-mark')))throw Error('Рейнджер: выберите два заклинания 1 круга. Метка охотника уже известна.');}
  if(step===2)return;startingEquipment(input);if(step===3)return;pointBuy(input.abilityBuild);
 }
 function createFromSteps(input){

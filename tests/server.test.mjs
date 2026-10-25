@@ -99,7 +99,16 @@ for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'
  assert.equal((await req('/api/characters',creation('Sixth'),gm)).status,409);
  assert.equal((await req('/api/characters/'+masterChar.character.id+'/delete',{version:masterChar.version,confirmDelete:true},p)).status,404);
  assert.equal((await req('/api/characters/'+masterChar.character.id+'/delete',{version:masterChar.version,confirmDelete:true},gm)).status,200);
- assert.equal((await req('/api/characters',creation('Master replacement'),gm)).status,201);
+ // Persist the expanded class, subclass, resource and effect state through HTTP and restart.
+ const barbarianCreated=await req('/api/characters',creation('Master barbarian','barbarian'),gm);assert.equal(barbarianCreated.status,201);let barbarian=barbarianCreated.json;
+ const barbPath='/api/characters/'+barbarian.character.id;
+ async function barbAction(kind,payload={}){const response=await req(barbPath+'/action',{kind,version:barbarian.version,payload},gm);assert.equal(response.status,200,JSON.stringify(response.json));barbarian=response.json;}
+ await barbAction('level');
+ await barbAction('level',{subclass:'zealot',classSkill:['animalHandling','athletics','intimidation','nature','perception','survival'].find(k=>!barbarian.character.skills.includes(k))});
+ await barbAction('rage');await barbAction('resource',{key:'warriorGods',count:1});
+ await barbAction('itemAdd',{key:'giant-hill',qty:1});await barbAction('itemUse',{id:barbarian.character.items.at(-1).id});
+ assert.equal(barbarian.character.subclass,'zealot');assert.equal(barbarian.character.used.rage,1);assert.equal(barbarian.character.used.warriorGods,1);assert.equal(barbarian.character.effects[0].effect.strength,21);
+ const savedBarbarian=structuredClone(barbarian.character);
  const loginRace=await Promise.all([req('/api/account',{login:'contested',name:'GM'},gm),req('/api/account',{login:'contested',name:'Player'},p)]);assert.deepEqual(loginRace.map(x=>x.status).sort(),[200,409]);
  await req('/api/account',{login:alias,name:'Renamed Player'},p);
  const races=await Promise.all([req(path,{kind:'heal',version:c.version,payload:{amount:1}},p),req(path,{kind:'heal',version:c.version,payload:{amount:1}},p)]);assert.deepEqual(races.map(x=>x.status).sort(),[200,409]);
@@ -121,6 +130,7 @@ for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'
  await stop();
  if(storage==='postgres'){dir=await mkdtemp(join(tmpdir(),'aerda-new-instance-'));dirs.push(dir);}
  await start();assert.equal((await req('/api/gm/dashboard',undefined,gm)).json.memberships.find(m=>m.character_id===c.character.id).group_id,otherGroup.id);assert.equal((await req('/api/session',undefined,gm)).json.user.id,gm.json.user.id);
+ assert.deepEqual((await req(barbPath,undefined,gm)).json.character,savedBarbarian);
  const relog=await req('/api/login',{id:alias,password});assert.equal(relog.status,200);const persisted=(await req('/api/characters/'+c.character.id,undefined,relog)).json;assert.equal(persisted.character.notes[0].body,'PRIVATE_DIARY_QA');
  await req('/api/gm/access',{id:p.json.user.id,active:false},gm);assert.equal((await req('/api/characters',undefined,relog)).status,401);assert.equal((await req('/api/login',{id:p.json.user.id,password})).status,401);
  }finally{if(proc&&proc.exitCode===null)await stop();for(const d of dirs)await rm(d,{recursive:true,force:true});if(admin){try{await admin.exec(`DROP SCHEMA ${namespace} CASCADE`);}finally{await admin.close();}}}
