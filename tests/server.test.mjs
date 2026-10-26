@@ -117,6 +117,7 @@ for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'
  await monkAction('monkAction',{type:'darkness'});
  assert.deepEqual(monkRow.character.classLevels,{monk:3,fighter:1});assert.equal(monkRow.character.used.focus,1);assert.equal(monkRow.character.concentration,'darkness');
  const savedMonk=structuredClone(monkRow.character);
+ assert.deepEqual((await req('/api/gm/dashboard',undefined,gm)).json.characters.find(c=>c.id===monkRow.character.id).classLevels,{monk:3,fighter:1});
 
  const loginRace=await Promise.all([req('/api/account',{login:'contested',name:'GM'},gm),req('/api/account',{login:'contested',name:'Player'},p)]);assert.deepEqual(loginRace.map(x=>x.status).sort(),[200,409]);
  await req('/api/account',{login:alias,name:'Renamed Player'},p);

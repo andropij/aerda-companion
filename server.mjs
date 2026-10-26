@@ -202,7 +202,7 @@ async function api(req,path,method,b) {
     if (path==='/api/gm/dashboard' && method==='GET') return reply({
       ...await groupData(db,u.id),
       players:await db.all('SELECT id,name,role,active FROM users'),
-      characters:(await db.all('SELECT id,owner,state,allowed FROM characters')).map(r=>{const c=JSON.parse(r.state);return{id:r.id,owner:r.owner,name:c.name,class:c.class,level:c.level,allowed:r.allowed};}),
+      characters:(await db.all('SELECT id,owner,state,allowed FROM characters')).map(r=>{const c=JSON.parse(r.state);return{id:r.id,owner:r.owner,name:c.name,class:c.class,classLevels:c.classLevels,level:c.level,allowed:r.allowed};}),
       feedback:await db.all('SELECT f.*,u.name FROM feedback f LEFT JOIN users u ON u.id=f.user_id ORDER BY time DESC LIMIT 100'),settings:await config()
     });
     const groupAction=path.match(/^\/api\/gm\/groups\/(create|rename|delete|move)$/);
