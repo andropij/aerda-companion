@@ -103,3 +103,16 @@ select[data-choice-native][hidden],.choice-checks[hidden],.check-grid[hidden]{di
 
 /* Four class choices retain equal card widths. */
 .welcome .class-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,620px)}
+/* Monk and class-specific advancement: all cards retain a usable mobile width. */
+.multiclass-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 24px}
+.class-level-option{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px;min-height:94px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.class-level-option strong{font-size:16px;color:var(--gold)}.class-level-option span{font-size:12px}.class-level-option small{line-height:1.6;color:var(--muted)}
+.class-level-option.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#303b29}.class-level-option:disabled{opacity:.65}
+.class-level-option:not(:disabled):hover{border-color:var(--gold);background:#3b422b}.class-level-option.selected:hover{border-color:#9db8c4;background:#293d3e}
+.level-class-picker{margin:20px 0}.level-class-caption{margin:18px 0 12px;color:var(--gold);font-size:14px;font-weight:600}
+.hit-dice-pools{display:flex;flex-wrap:wrap;gap:10px}.hit-dice-pools .btn{flex:1 1 130px;min-height:48px}
+.monk-section{border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}.monk-section>summary{font-size:13px;color:var(--gold);font-weight:600;cursor:pointer;min-height:24px;line-height:1.5}
+.monk-section .field,.monk-section .check{min-width:0}.monk-section .btn{max-width:100%;white-space:normal}.monk-section form+form{border-top:1px solid var(--line);padding-top:18px}
+.monk-panel .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.summary-grid .dice-summary{font-size:18px;overflow-wrap:anywhere}.pips{flex-wrap:wrap;gap:5px}.resource>div{min-width:0}.resource .pips{max-width:230px}
+.hero>div:not(.hero-end){min-width:0}.hero .eyebrow{overflow-wrap:anywhere}.hp-bottom{gap:8px;flex-wrap:wrap}.hp-bottom>span{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){.multiclass-grid{grid-template-columns:1fr}.class-level-option{min-height:84px;padding:16px}.monk-section{padding:13px}.monk-panel .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.monk-panel .summary-grid>div:last-child{grid-column:1/-1}.monk-section .button-row .btn{flex-basis:100%}.summary-grid strong{overflow-wrap:anywhere}.class-choices{grid-template-columns:1fr}}

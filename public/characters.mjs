@@ -2,7 +2,7 @@ import * as E from './engine.mjs';
 import {CL,STYLES,SK,IT} from './data.mjs';
 import {RULES} from './progression.mjs';
 import {SPELLS} from './spells.mjs';
-import {ORIGINS,ORIGIN_FEATS,TOOLS,INSTRUMENTS,CRAFTER_TOOLS,START_GOLD,toolChoices,ORIGIN_SPELLS,LANGUAGES,RARE_LANGUAGES} from './origins.mjs';
+import {ORIGINS,ORIGIN_FEATS,TOOLS,INSTRUMENTS,ARTISAN_TOOLS,CRAFTER_TOOLS,START_GOLD,toolChoices,ORIGIN_SPELLS,LANGUAGES,RARE_LANGUAGES} from './origins.mjs';
 import {KEYS,BACKGROUNDS,pointBuy} from './abilities.mjs';
 
 export const characterLimit = role => role === 'gm' ? 5 : 2;
@@ -54,6 +54,7 @@ export function originTraining(input){
  const overlap=bg.skills.filter(k=>cl.skills.includes(k)).length;
  if(chosen.length!==cl.skillCount||chosen.some(k=>!SK[k]||bg.skills.includes(k))||chosen.filter(k=>!cl.skills.includes(k)).length>overlap)throw Error(`Выберите ${cl.skillCount} новых навыка класса. Совпадения с предысторией можно заменить любым навыком.`);
  const skills=[...bg.skills,...chosen],tools=[input.backgroundTool,...(input.class==='rogue'?['tools']:[])];
+ if(input.class==='monk'){if(![...ARTISAN_TOOLS,...INSTRUMENTS].includes(input.classTool)||tools.includes(input.classTool))throw Error('Монах: выбери новый ремесленный или музыкальный инструмент');tools.push(input.classTool);}
  const featChoices=unique(input.featChoices||[],'выборы черты');
  if(bg.feat==='skilled'){
    if(featChoices.length!==3)throw Error('Одарённый: выберите три новых владения');
@@ -78,7 +79,7 @@ export function validateCreationStep(input,step){
  E.num(input.speed,0,120,'Скорость');if(step===1)return;
  const t=originTraining(input);
  if(input.class==='fighter'&&!STYLES[input.style])throw Error('Выберите боевой стиль');
- const mastery=unique(input.masteries||[],'мастерства оружия');if(mastery.length!==(input.class==='fighter'?3:2)||mastery.some(k=>!IT[k]?.mastery||!E.masteryEligible({class:input.class},IT[k])))throw Error('Выберите мастерства оружия по лимиту класса');
+ const mastery=unique(input.masteries||[],'мастерства оружия');if(mastery.length!==(input.class==='fighter'?3:input.class==='monk'?0:2)||mastery.some(k=>!IT[k]?.mastery||!E.masteryEligible({class:input.class},IT[k])))throw Error('Выберите мастерства оружия по лимиту класса');
  if(input.class==='rogue'){const expert=unique(input.expertise||[],'компетентности');if(expert.length!==2||expert.some(k=>!t.skills.includes(k)))throw Error('Плут: выберите два освоенных навыка для компетентности');}
  if(input.class==='ranger'){const spells=unique(input.spells||[],'заклинания');if(spells.length!==2||spells.some(k=>!SPELLS.some(s=>s.id===k&&s.level===1&&s.lists?.includes('ranger')&&k!=='hunters-mark')))throw Error('Рейнджер: выберите два заклинания 1 круга. Метка охотника уже известна.');}
  if(step===2)return;startingEquipment(input);if(step===3)return;pointBuy(input.abilityBuild);

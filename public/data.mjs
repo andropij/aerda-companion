@@ -16,3 +16,6 @@ export const RESOURCE_NAMES={secondWind:'Второе дыхание',actionSurg
 Object.assign(IT,POTIONS,SCROLLS);
 
 Object.assign(RESOURCE_NAMES,{rage:"Ярость",superiority:"Кости превосходства",psi:"Псионические кости",warriorGods:"Воин богов · к12",dreadAmbusher:"Угроза из засады",intimidatingPresence:"Устрашающее присутствие",zealousPresence:"Фанатичное присутствие",rageGods:"Ярость богов",knowEnemy:"Познай своего врага",telekineticMovement:"Телекинетическое передвижение",psiLeap:"Усиленный пси прыжок",bulwark:"Оплот силы",telekinesis:"Телекинез",psychicWhispers:"Психический шёпот",psychicVeil:"Психическая завеса",rendMind:"Раздирание разума",spellThief:"Вор заклинаний",summonFey:"Вызов феи без ячейки",mistyStep:"Туманный шаг без ячейки"});
+
+CL.monk={name:'Монах',die:8,saves:['str','dex'],sub:'Воин открытой ладони',subId:'openHand',stats:[10,16,14,8,16,10],skills:['acrobatics','stealth'],gear:['spear','dagger','rations']};
+Object.assign(RESOURCE_NAMES,{focus:'Очки сосредоточенности',metabolism:'Феноменальный метаболизм',wholeness:'Целостность тела',mercyFlurry:'Шквал исцеления и повреждения',ultimateMercy:'Рука абсолютного милосердия',psi_fighter:'Псионические кости · воин',psi_rogue:'Псионические кости · плут'});

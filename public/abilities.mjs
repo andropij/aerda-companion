@@ -34,6 +34,6 @@ export function pointBuy({base,background,bonuses}) {
   return {spent,remaining:BUDGET-spent,stats:Object.fromEntries(KEYS.map(k=>[k,base[k]+bonuses[k]]))};
 }
 export function defaultBuild(cls) {
-  const [background,values]=({barbarian:['soldier',[15,13,15,8,12,8]],fighter:['soldier',[15,12,15,10,11,8]],ranger:['guide',[12,15,14,8,13,10]],rogue:['criminal',[8,15,13,14,12,10]]})[cls];
+  const [background,values]=({monk:['hermit',[10,15,13,8,15,10]],barbarian:['soldier',[15,13,15,8,12,8]],fighter:['soldier',[15,12,15,10,11,8]],ranger:['guide',[12,15,14,8,13,10]],rogue:['criminal',[8,15,13,14,12,10]]})[cls];
   return {base:Object.fromEntries(KEYS.map((k,i)=>[k,values[i]])),background,bonuses:Object.fromEntries(KEYS.map(k=>[k,BACKGROUNDS[background][1].includes(k)?1:0]))};
 }
