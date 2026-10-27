@@ -5,6 +5,11 @@ let user={id:'DEMO-MASTER',name:'Мастер · демонстрация',role:
 const settings={hpMode:'fixed',formURL:''};
 const undo=new Map();let groups=[],memberships=[];
 let rows=['fighter','ranger','rogue','barbarian','monk'].map((cls,i)=>({character:E.create(cls,['Роланд','Эйрин','Силь','Торвен','Лиана'][i]),owner:i===2?'DEMO-PLAYER':user.id,ownerName:i===2?'Игрок · пример':user.name,privateNotes:i===2,version:1,allowed:20,canUndo:false}));
+// A fictional advanced hero makes the new class controls directly reviewable.
+const monkDemo=rows.find(r=>r.character.class==='monk').character;
+E.levelUp(monkDemo,{classId:'monk'});
+E.levelUp(monkDemo,{classId:'monk',subclass:'shadow'});
+E.levelUp(monkDemo,{classId:'fighter',style:'twoWeaponFighting',multiMasteries:['dagger','quarterstaff','shortsword']});
 const response=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
 window.fetch=async(path,options={})=>{
   if(!String(path).startsWith('/api/'))throw Error('В демонстрации сетевые запросы отключены.');

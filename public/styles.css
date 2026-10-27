@@ -116,3 +116,6 @@ select[data-choice-native][hidden],.choice-checks[hidden],.check-grid[hidden]{di
 .monk-panel .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.summary-grid .dice-summary{font-size:18px;overflow-wrap:anywhere}.pips{flex-wrap:wrap;gap:5px}.resource>div{min-width:0}.resource .pips{max-width:230px}
 .hero>div:not(.hero-end){min-width:0}.hero .eyebrow{overflow-wrap:anywhere}.hp-bottom{gap:8px;flex-wrap:wrap}.hp-bottom>span{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:600px){.multiclass-grid{grid-template-columns:1fr}.class-level-option{min-height:84px;padding:16px}.monk-section{padding:13px}.monk-panel .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.monk-panel .summary-grid>div:last-child{grid-column:1/-1}.monk-section .button-row .btn{flex-basis:100%}.summary-grid strong{overflow-wrap:anywhere}.class-choices{grid-template-columns:1fr}}
+
+/* Keep class source links compact, with touch targets, on narrow screens. */
+.class-rule-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}.class-rule-links .compact-source{display:inline-flex;min-height:44px;padding:8px 0;margin:0;border:0;font-size:12px}
