@@ -119,3 +119,5 @@ select[data-choice-native][hidden],.choice-checks[hidden],.check-grid[hidden]{di
 
 /* Keep class source links compact, with touch targets, on narrow screens. */
 .class-rule-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}.class-rule-links .compact-source{display:inline-flex;min-height:44px;padding:8px 0;margin:0;border:0;font-size:12px}
+
+.modal-head{align-items:flex-start}.modal-head h2{min-width:0;overflow-wrap:anywhere}.modal-head>.btn{flex-shrink:0}.result-message{line-height:1.65;margin:0 0 18px;color:var(--muted)}
