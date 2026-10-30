@@ -111,5 +111,5 @@ export const rageDamage=l=>l>=16?4:l>=9?3:2;
 export const psiDie=l=>l>=17?12:l>=11?10:l>=5?8:6;
 export const superiorityDie=l=>l>=18?12:l>=10?10:8;
 export const maneuverLimit=l=>l>=15?9:l>=10?7:l>=7?5:3;
-export const masteryLimit=c=>c.class==='monk'?0:c.class==='fighter'?(c.level>=16?6:c.level>=10?5:c.level>=4?4:3):c.class==='barbarian'?(c.level>=10?4:c.level>=4?3:2):2;
+export const masteryLimit=c=>c.class==='fighter'?(c.level>=16?6:c.level>=10?5:c.level>=4?4:3):c.class==='barbarian'?(c.level>=10?4:c.level>=4?3:2):['ranger','rogue','paladin'].includes(c.class)?2:0;
 export const DAMAGE_TYPES={bludgeoning:'Дробящий',piercing:'Колющий',slashing:'Рубящий',acid:'Кислота',cold:'Холод',fire:'Огонь',force:'Силовой',lightning:'Электричество',necrotic:'Некротический',poison:'Яд',psychic:'Психический',radiant:'Излучение',thunder:'Звук'};

@@ -1,14 +1,14 @@
 import * as E from './engine.mjs';
-import {classLevel,hasSubclass} from './multiclass.mjs';
+import {classLevel,hasSubclass,styles} from './multiclass.mjs';
 import {martialDie,monkSpeed} from './monk-data.mjs';
 export {martialDie,monkSpeed};
 export const monkWeapon=w=>w.unarmed||!w.ranged&&(w.category==='simple'||w.category==='martial'&&w.light);
-export const unarmored=c=>!c.items.some(i=>i.equipped&&['armor','shield'].includes(i.type));
+export const unarmored=c=>!!c.casterState?.wildForm||!c.items.some(i=>i.equipped&&['armor','shield'].includes(i.type));
 export const martialActive=c=>classLevel(c,'monk')>0&&unarmored(c)&&!c.items.some(i=>i.equipped&&i.type==='weapon'&&!monkWeapon(i));
 export const elementalFlight=c=>classLevel(c,'monk')>=11&&hasSubclass(c,'elements')&&!!c.elementalAttunement;
 export const monkResistances=c=>[...(c.superiorDefense?['acid','cold','fire','lightning','thunder','necrotic','radiant','psychic','poison','bludgeoning','piercing','slashing']:[]),...(c.elementalAttunement&&classLevel(c,'monk')>=17&&c.elementResistance?[c.elementResistance]:[])];
 export const unarmedWeapon=c=>({id:'unarmed',base:'unarmed',name:'Безоружный удар',unarmed:true,type:'weapon',category:'simple',ability:'str',dice:martialActive(c)?'1d'+martialDie(classLevel(c,'monk')):'1',damage:'дробящий',equipped:true});
-export function weaponDice(c,w,base=w.dice){if(!martialActive(c)||!monkWeapon(w))return base;const match=/^1d(\d+)$/.exec(base);return base==='1'||match&&Number(match[1])<martialDie(classLevel(c,'monk'))?'1d'+martialDie(classLevel(c,'monk')):base;}
+export function weaponDice(c,w,base=w.dice){if(w.unarmed){const sizes=[Number(/^1d(\d+)$/.exec(base)?.[1]||0),...(hasSubclass(c,'dance')&&unarmored(c)?[classLevel(c,'bard')>=15?12:classLevel(c,'bard')>=10?10:classLevel(c,'bard')>=5?8:6]:[]),...(styles(c).includes('unarmedFighting')?[c.items.some(i=>i.equipped&&['weapon','shield'].includes(i.type))?6:8]:[])];const size=Math.max(...sizes);if(size)base='1d'+size;}if(!martialActive(c)||!monkWeapon(w))return base;const match=/^1d(\d+)$/.exec(base);return base==='1'||match&&Number(match[1])<martialDie(classLevel(c,'monk'))?'1d'+martialDie(classLevel(c,'monk')):base;}
 export function monkResources(c){const l=classLevel(c,'monk'),r={};if(l>=2){r.focus=l;r.metabolism=1;}if(hasSubclass(c,'openHand')&&l>=6)r.wholeness=Math.max(1,E.mod(c.stats.wis));if(hasSubclass(c,'mercy')&&l>=11)r.mercyFlurry=Math.max(1,E.mod(c.stats.wis));if(hasSubclass(c,'mercy')&&l>=17)r.ultimateMercy=1;return r;}
 export function normalizeMonk(c){if(c.conditions.some(x=>['incapacitated','paralyzed','petrified','stunned','unconscious'].includes(x))){c.superiorDefense=false;c.elementalAttunement=false;c.shadowCloak=false;}}
 export function resetMonkTurn(c){for(const k of ['stunningUsed','handHarmUsed','elementDamageUsed','shadowAdvantage','elementStep','mercyFlurryActive'])c[k]=false;c.flurryRemaining=0;c.flurryHealing=0;c.redirectReady=false;}

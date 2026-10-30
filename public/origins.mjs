@@ -39,7 +39,7 @@ export const ORIGINS={
  wayfarer:bg(['insight','stealth'],'tools','lucky','906-wayfarer')
 };
 export const toolChoices=background=>({artisan:ARTISAN_TOOLS,instrument:INSTRUMENTS,game:GAMES})[ORIGINS[background]?.tool]||[ORIGINS[background]?.tool].filter(Boolean);
-export const START_GOLD={monk:50,barbarian:75,fighter:155,ranger:150,rogue:100};
+export const START_GOLD={bard:90,cleric:110,druid:50,paladin:150,sorcerer:50,warlock:100,wizard:55,monk:50,barbarian:75,fighter:155,ranger:150,rogue:100};
 export const LANGUAGES=['Великаний','Гномий','Гоблинский','Дварфийский','Драконий','Орочий','Полуросликов','Эльфийский','Общий язык жестов'];
 export const RARE_LANGUAGES=['Бездны','Небесный','Глубинная речь','Друидический','Инфернальный','Первичный','Сильван','Подземный'];
 // Species remains a player-entered identity: ancestry traits are recorded separately.

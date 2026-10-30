@@ -1,5 +1,7 @@
 // Isolated UI fixture: no authentication, campaign data or server API calls.
 import * as E from './engine.mjs';
+import {sampleCaster} from './caster-samples.mjs';
+import {isCaster} from './caster-learning.mjs';
 import {createCharacter,characterLimit} from './characters.mjs';
 let user={id:'DEMO-MASTER',name:'Мастер · демонстрация',role:'gm',login:'demo_master'};
 const settings={hpMode:'fixed',formURL:''};
@@ -10,6 +12,7 @@ const monkDemo=rows.find(r=>r.character.class==='monk').character;
 E.levelUp(monkDemo,{classId:'monk'});
 E.levelUp(monkDemo,{classId:'monk',subclass:'shadow'});
 E.levelUp(monkDemo,{classId:'fighter',style:'twoWeaponFighting',multiMasteries:['dagger','quarterstaff','shortsword']});
+const params=new URLSearchParams(location.search);if(isCaster(params.get('class'))){const c=sampleCaster(params.get('class'),Number(params.get('level')||5),params.get('subclass'));rows[0].character=c;}
 const response=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
 window.fetch=async(path,options={})=>{
   if(!String(path).startsWith('/api/'))throw Error('В демонстрации сетевые запросы отключены.');

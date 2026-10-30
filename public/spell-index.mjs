@@ -1,4 +1,4 @@
-// PHB 2024 spell metadata; effects are resolved from the linked individual entry.
+// PHB 2024 spell metadata, circles 0–9. Mechanical effects use the linked entries.
 export const SPELL_INDEX=[
  {
   "id": "hunters-mark",
@@ -13,6 +13,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10195-hunters-mark"
  },
@@ -31,8 +33,47 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10196-command"
+ },
+ {
+  "id": "commune",
+  "name": "Общение",
+  "english": "Commune",
+  "level": 5,
+  "school": "Прорицание",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": true,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10197-commune"
+ },
+ {
+  "id": "commune-with-nature",
+  "name": "Общение с природой",
+  "english": "Commune with Nature",
+  "level": 5,
+  "school": "Прорицание",
+  "lists": [
+   "druid",
+   "ranger"
+  ],
+  "concentration": false,
+  "ritual": true,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10198-commune-with-nature"
  },
  {
   "id": "compelled-duel",
@@ -47,6 +88,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10199-compelled-duel"
  },
@@ -66,8 +109,48 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10200-comprehend-languages"
+ },
+ {
+  "id": "compulsion",
+  "name": "Принуждение",
+  "english": "Compulsion",
+  "level": 4,
+  "school": "Очарование",
+  "lists": [
+   "bard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10201-compulsion"
+ },
+ {
+  "id": "cone-of-cold",
+  "name": "Конус холода",
+  "english": "Cone of Cold",
+  "level": 5,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "druid",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10202-cone-of-cold"
  },
  {
   "id": "confusion",
@@ -85,6 +168,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10203-confusion"
  },
@@ -102,6 +187,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10204-conjure-animals"
  },
@@ -118,8 +205,65 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10205-conjure-barrage"
+ },
+ {
+  "id": "conjure-celestial",
+  "name": "Призыв небожителя",
+  "english": "Conjure Celestial",
+  "level": 7,
+  "school": "Призыв",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10206-conjure-celestial"
+ },
+ {
+  "id": "conjure-elemental",
+  "name": "Призыв элементаля",
+  "english": "Conjure Elemental",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10207-conjure-elemental"
+ },
+ {
+  "id": "conjure-fey",
+  "name": "Призыв феи",
+  "english": "Conjure Fey",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10208-conjure-fey"
  },
  {
   "id": "conjure-minor-elementals",
@@ -135,8 +279,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10209-conjure-minor-elementals"
+ },
+ {
+  "id": "conjure-volley",
+  "name": "Призыв залпа",
+  "english": "Conjure Volley",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "ranger"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10210-conjure-volley"
  },
  {
   "id": "conjure-woodland-beings",
@@ -152,8 +316,88 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10211-conjure-woodland-beings"
+ },
+ {
+  "id": "greater-restoration",
+  "name": "Высшее восстановление",
+  "english": "Greater Restoration",
+  "level": 5,
+  "school": "Ограждение",
+  "lists": [
+   "bard",
+   "druid",
+   "cleric",
+   "paladin",
+   "ranger"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10212-greater-restoration"
+ },
+ {
+  "id": "contact-other-plane",
+  "name": "Связь с иным планом",
+  "english": "Contact Other Plane",
+  "level": 5,
+  "school": "Прорицание",
+  "lists": [
+   "wizard",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": true,
+  "castingTime": "Минуты · см. описание",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10213-contact-other-plane"
+ },
+ {
+  "id": "contagion",
+  "name": "Заражение",
+  "english": "Contagion",
+  "level": 5,
+  "school": "Некромантия",
+  "lists": [
+   "druid",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10214-contagion"
+ },
+ {
+  "id": "contingency",
+  "name": "Предосторожность",
+  "english": "Contingency",
+  "level": 6,
+  "school": "Ограждение",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10215-contingency"
  },
  {
   "id": "continual-flame",
@@ -170,6 +414,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10216-continual-flame"
  },
@@ -188,8 +434,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10217-control-water"
+ },
+ {
+  "id": "control-weather",
+  "name": "Власть над погодой",
+  "english": "Control Weather",
+  "level": 8,
+  "school": "Преобразование",
+  "lists": [
+   "wizard",
+   "druid",
+   "cleric"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10218-control-weather"
  },
  {
   "id": "counterspell",
@@ -206,8 +474,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Реакция",
   "components": "С",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10219-counterspell"
+ },
+ {
+  "id": "create-food-and-water",
+  "name": "Сотворение пищи и воды",
+  "english": "Create Food and Water",
+  "level": 3,
+  "school": "Призыв",
+  "lists": [
+   "cleric",
+   "paladin"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10220-create-food-and-water"
  },
  {
   "id": "divine-smite",
@@ -222,6 +511,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10221-divine-smite"
  },
@@ -239,6 +530,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10222-heroism"
  },
@@ -257,8 +550,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10224-ice-storm"
+ },
+ {
+  "id": "tree-stride",
+  "name": "Древесный путь",
+  "english": "Tree Stride",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "druid",
+   "ranger"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10225-tree-stride"
  },
  {
   "id": "protection-from-evil-and-good",
@@ -277,6 +591,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10226-protection-from-evil-and-good"
  },
@@ -297,8 +613,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10227-protection-from-energy"
+ },
+ {
+  "id": "legend-lore",
+  "name": "Знание легенд",
+  "english": "Legend Lore",
+  "level": 5,
+  "school": "Прорицание",
+  "lists": [
+   "bard",
+   "wizard",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10228-legend-lore"
  },
  {
   "id": "banishment",
@@ -317,6 +655,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10230-banishment"
  },
@@ -336,6 +676,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10231-stoneskin"
  },
@@ -352,8 +694,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10232-moonbeam"
+ },
+ {
+  "id": "beacon-of-hope",
+  "name": "Маяк надежды",
+  "english": "Beacon of Hope",
+  "level": 3,
+  "school": "Ограждение",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10233-beacon-of-hope"
  },
  {
   "id": "magic-weapon",
@@ -371,6 +733,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10234-magic-weapon"
  },
@@ -388,8 +752,32 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10235-guidance"
+ },
+ {
+  "id": "scrying",
+  "name": "Наблюдение",
+  "english": "Scrying",
+  "level": 5,
+  "school": "Прорицание",
+  "lists": [
+   "bard",
+   "wizard",
+   "druid",
+   "cleric",
+   "warlock"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10236-scrying"
  },
  {
   "id": "guiding-bolt",
@@ -404,8 +792,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10237-guiding-bolt"
+ },
+ {
+  "id": "flame-strike",
+  "name": "Небесный огонь",
+  "english": "Flame Strike",
+  "level": 5,
+  "school": "Воплощение",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10238-flame-strike"
  },
  {
   "id": "find-steed",
@@ -420,6 +828,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10239-find-steed"
  },
@@ -438,6 +848,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10240-zone-of-truth"
  },
@@ -454,6 +866,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10241-ensnaring-strike"
  },
@@ -474,6 +888,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10242-aid"
  },
@@ -492,6 +908,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10243-bane"
  },
@@ -511,6 +929,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10244-dimension-door"
  },
@@ -534,6 +954,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10245-dispel-magic"
  },
@@ -553,6 +975,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10246-speak-with-animals"
  },
@@ -571,6 +995,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10247-plant-growth"
  },
@@ -587,6 +1013,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10248-sacred-flame"
  },
@@ -606,8 +1034,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10249-freedom-of-movement"
+ },
+ {
+  "id": "guardian-of-faith",
+  "name": "Страж веры",
+  "english": "Guardian of Faith",
+  "level": 4,
+  "school": "Призыв",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10250-guardian-of-faith"
  },
  {
   "id": "misty-step",
@@ -624,6 +1072,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10251-misty-step"
  },
@@ -645,8 +1095,31 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10252-enhance-ability"
+ },
+ {
+  "id": "hold-monster",
+  "name": "Удержание монстра",
+  "english": "Hold Monster",
+  "level": 5,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10253-hold-monster"
  },
  {
   "id": "hold-person",
@@ -666,6 +1139,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10254-hold-person"
  },
@@ -683,6 +1158,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10255-haste"
  },
@@ -700,8 +1177,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10256-shield-of-faith"
+ },
+ {
+  "id": "yolandes-regal-presence",
+  "name": "Царственное величие Йоланды",
+  "english": "Yolande’s Regal Presence",
+  "level": 5,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10257-yolandes-regal-presence"
  },
  {
   "id": "alarm",
@@ -717,6 +1215,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10263-alarm"
  },
@@ -735,6 +1235,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10264-animal-friendship"
  },
@@ -753,6 +1255,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10265-animal-messenger"
  },
@@ -770,6 +1274,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10266-barkskin"
  },
@@ -787,6 +1293,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "С",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10267-beast-sense"
  },
@@ -803,6 +1311,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10269-cordon-of-arrows"
  },
@@ -823,6 +1333,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10270-cure-wounds"
  },
@@ -842,6 +1354,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10271-darkvision"
  },
@@ -862,6 +1376,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10272-daylight"
  },
@@ -885,6 +1401,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10274-detect-magic"
  },
@@ -904,6 +1422,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10275-detect-poison-and-disease"
  },
@@ -922,6 +1442,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10279-dominate-beast"
  },
@@ -940,6 +1462,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10280-elemental-weapon"
  },
@@ -957,6 +1481,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10281-entangle"
  },
@@ -975,6 +1501,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10282-find-traps"
  },
@@ -994,6 +1522,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10283-fog-cloud"
  },
@@ -1011,6 +1541,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10284-goodberry"
  },
@@ -1028,6 +1560,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10285-grasping-vine"
  },
@@ -1047,6 +1581,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10286-gust-of-wind"
  },
@@ -1063,6 +1599,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10287-hail-of-thorns"
  },
@@ -1082,6 +1620,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10288-jump"
  },
@@ -1102,6 +1642,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10289-lesser-restoration"
  },
@@ -1118,6 +1660,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10290-lightning-arrow"
  },
@@ -1136,6 +1680,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10291-locate-animals-or-plants"
  },
@@ -1157,6 +1703,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10292-locate-creature"
  },
@@ -1178,6 +1726,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10293-locate-object"
  },
@@ -1197,6 +1747,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10294-longstrider"
  },
@@ -1215,6 +1767,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10295-meld-into-stone"
  },
@@ -1233,6 +1787,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10296-nondetection"
  },
@@ -1250,6 +1806,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10297-pass-without-trace"
  },
@@ -1269,6 +1827,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10298-protection-from-poison"
  },
@@ -1288,6 +1848,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10299-revivify"
  },
@@ -1306,6 +1868,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10300-silence"
  },
@@ -1324,6 +1888,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10301-speak-with-plants"
  },
@@ -1341,8 +1907,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10302-spike-growth"
+ },
+ {
+  "id": "steel-wind-strike",
+  "name": "Удар стального ветра",
+  "english": "Steel Wind Strike",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "ranger"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "СМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10303-steel-wind-strike"
  },
  {
   "id": "summon-beast",
@@ -1358,6 +1945,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10304-summon-beast"
  },
@@ -1376,6 +1965,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10305-summon-elemental"
  },
@@ -1395,8 +1986,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10307-summon-fey"
+ },
+ {
+  "id": "swift-quiver",
+  "name": "Быстрый колчан",
+  "english": "Swift Quiver",
+  "level": 5,
+  "school": "Преобразование",
+  "lists": [
+   "ranger"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Бонусное действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10308-swift-quiver"
  },
  {
   "id": "water-breathing",
@@ -1414,6 +2025,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10310-water-breathing"
  },
@@ -1433,6 +2046,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10311-water-walk"
  },
@@ -1450,6 +2065,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10312-wind-wall"
  },
@@ -1467,6 +2084,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10419-acid-splash"
  },
@@ -1484,8 +2103,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10420-alter-self"
+ },
+ {
+  "id": "animal-shapes",
+  "name": "Превращение в животных",
+  "english": "Animal Shapes",
+  "level": 8,
+  "school": "Преобразование",
+  "lists": [
+   "druid"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10421-animal-shapes"
  },
  {
   "id": "animate-dead",
@@ -1501,8 +2140,87 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10422-animate-dead"
+ },
+ {
+  "id": "animate-objects",
+  "name": "Оживление вещей",
+  "english": "Animate Objects",
+  "level": 5,
+  "school": "Преобразование",
+  "lists": [
+   "bard",
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10423-animate-objects"
+ },
+ {
+  "id": "antilife-shell",
+  "name": "Преграда жизни",
+  "english": "Antilife Shell",
+  "level": 5,
+  "school": "Ограждение",
+  "lists": [
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10424-antilife-shell"
+ },
+ {
+  "id": "antimagic-field",
+  "name": "Поле антимагии",
+  "english": "Antimagic Field",
+  "level": 8,
+  "school": "Ограждение",
+  "lists": [
+   "wizard",
+   "cleric"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10425-antimagic-field"
+ },
+ {
+  "id": "antipathy-sympathy",
+  "name": "Антипатия/симпатия",
+  "english": "Antipathy/Sympathy",
+  "level": 8,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "druid"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10426-antipathy-sympathy"
  },
  {
   "id": "arcane-eye",
@@ -1517,8 +2235,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10427-arcane-eye"
+ },
+ {
+  "id": "arcane-gate",
+  "name": "Магические врата",
+  "english": "Arcane Gate",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10428-arcane-gate"
  },
  {
   "id": "arcane-lock",
@@ -1533,6 +2273,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10429-arcane-lock"
  },
@@ -1550,6 +2292,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10430-arcane-vigor"
  },
@@ -1566,6 +2310,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10431-armor-of-agathys"
  },
@@ -1582,8 +2328,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10432-arms-of-hadar"
+ },
+ {
+  "id": "astral-projection",
+  "name": "Проекция в астрал",
+  "english": "Astral Projection",
+  "level": 9,
+  "school": "Некромантия",
+  "lists": [
+   "wizard",
+   "cleric",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10433-astral-projection"
  },
  {
   "id": "augury",
@@ -1600,8 +2368,126 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10434-augury"
+ },
+ {
+  "id": "aura-of-life",
+  "name": "Аура жизни",
+  "english": "Aura of Life",
+  "level": 4,
+  "school": "Ограждение",
+  "lists": [
+   "cleric",
+   "paladin"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10435-aura-of-life"
+ },
+ {
+  "id": "aura-of-purity",
+  "name": "Аура очищения",
+  "english": "Aura of Purity",
+  "level": 4,
+  "school": "Ограждение",
+  "lists": [
+   "cleric",
+   "paladin"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10436-aura-of-purity"
+ },
+ {
+  "id": "aura-of-vitality",
+  "name": "Аура живучести",
+  "english": "Aura of Vitality",
+  "level": 3,
+  "school": "Ограждение",
+  "lists": [
+   "druid",
+   "cleric",
+   "paladin"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10437-aura-of-vitality"
+ },
+ {
+  "id": "awaken",
+  "name": "Пробуждение разума",
+  "english": "Awaken",
+  "level": 5,
+  "school": "Преобразование",
+  "lists": [
+   "bard",
+   "druid"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10438-awaken"
+ },
+ {
+  "id": "banishing-smite",
+  "name": "Изгоняющая кара",
+  "english": "Banishing Smite",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "paladin"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Бонусное действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10439-banishing-smite"
+ },
+ {
+  "id": "befuddlement",
+  "name": "Помутнение разума",
+  "english": "Befuddlement",
+  "level": 8,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "druid",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10440-befuddlement"
  },
  {
   "id": "bestow-curse",
@@ -1618,8 +2504,47 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10441-bestow-curse"
+ },
+ {
+  "id": "bigbys-hand",
+  "name": "Длань Бигби",
+  "english": "Bigby’s Hand",
+  "level": 5,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10442-bigbys-hand"
+ },
+ {
+  "id": "blade-barrier",
+  "name": "Стена клинков",
+  "english": "Blade Barrier",
+  "level": 6,
+  "school": "Воплощение",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10443-blade-barrier"
  },
  {
   "id": "blade-ward",
@@ -1637,6 +2562,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10444-blade-ward"
  },
@@ -1654,6 +2581,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10445-bless"
  },
@@ -1673,8 +2602,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10446-blight"
+ },
+ {
+  "id": "blinding-smite",
+  "name": "Ослепляющая кара",
+  "english": "Blinding Smite",
+  "level": 3,
+  "school": "Воплощение",
+  "lists": [
+   "paladin"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Бонусное действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10447-blinding-smite"
  },
  {
   "id": "blindness-deafness",
@@ -1692,6 +2641,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10448-blindness-deafness"
  },
@@ -1709,6 +2660,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10449-blink"
  },
@@ -1726,6 +2679,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10450-blur"
  },
@@ -1743,8 +2698,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10451-burning-hands"
+ },
+ {
+  "id": "call-lightning",
+  "name": "Призыв молнии",
+  "english": "Call Lightning",
+  "level": 3,
+  "school": "Призыв",
+  "lists": [
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10452-call-lightning"
  },
  {
   "id": "calm-emotions",
@@ -1760,8 +2735,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10453-calm-emotions"
+ },
+ {
+  "id": "chain-lightning",
+  "name": "Цепная молния",
+  "english": "Chain Lightning",
+  "level": 6,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10454-chain-lightning"
  },
  {
   "id": "charm-monster",
@@ -1780,6 +2776,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10455-charm-monster"
  },
@@ -1800,6 +2798,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10456-charm-person"
  },
@@ -1818,6 +2818,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10457-chill-touch"
  },
@@ -1835,8 +2837,50 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10458-chromatic-orb"
+ },
+ {
+  "id": "circle-of-death",
+  "name": "Круг смерти",
+  "english": "Circle of Death",
+  "level": 6,
+  "school": "Некромантия",
+  "lists": [
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10459-circle-of-death"
+ },
+ {
+  "id": "circle-of-power",
+  "name": "Круг силы",
+  "english": "Circle of Power",
+  "level": 5,
+  "school": "Ограждение",
+  "lists": [
+   "wizard",
+   "cleric",
+   "paladin"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10460-circle-of-power"
  },
  {
   "id": "clairvoyance",
@@ -1854,8 +2898,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10461-clairvoyance"
+ },
+ {
+  "id": "clone",
+  "name": "Клон",
+  "english": "Clone",
+  "level": 8,
+  "school": "Некромантия",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10462-clone"
  },
  {
   "id": "cloud-of-daggers",
@@ -1873,8 +2937,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10463-cloud-of-daggers"
+ },
+ {
+  "id": "cloudkill",
+  "name": "Облако смерти",
+  "english": "Cloudkill",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10464-cloudkill"
  },
  {
   "id": "color-spray",
@@ -1891,8 +2976,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10465-color-spray"
+ },
+ {
+  "id": "create-undead",
+  "name": "Сотворение нежити",
+  "english": "Create Undead",
+  "level": 6,
+  "school": "Некромантия",
+  "lists": [
+   "wizard",
+   "cleric",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10467-create-undead"
  },
  {
   "id": "create-or-destroy-water",
@@ -1908,8 +3015,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10468-create-or-destroy-water"
+ },
+ {
+  "id": "creation",
+  "name": "Сотворение",
+  "english": "Creation",
+  "level": 5,
+  "school": "Иллюзия",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10469-creation"
  },
  {
   "id": "crown-of-madness",
@@ -1927,8 +3055,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10470-crown-of-madness"
+ },
+ {
+  "id": "crusaders-mantle",
+  "name": "Ореол крестоносца",
+  "english": "Crusader’s Mantle",
+  "level": 3,
+  "school": "Воплощение",
+  "lists": [
+   "paladin"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10471-crusaders-mantle"
  },
  {
   "id": "dancing-lights",
@@ -1945,6 +3093,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10472-dancing-lights"
  },
@@ -1963,8 +3113,86 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10473-darkness"
+ },
+ {
+  "id": "death-ward",
+  "name": "Защита от смерти",
+  "english": "Death Ward",
+  "level": 4,
+  "school": "Ограждение",
+  "lists": [
+   "cleric",
+   "paladin"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10474-death-ward"
+ },
+ {
+  "id": "delayed-blast-fireball",
+  "name": "Замедленный огненный шар",
+  "english": "Delayed Blast Fireball",
+  "level": 7,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10475-delayed-blast-fireball"
+ },
+ {
+  "id": "demiplane",
+  "name": "Демиплан",
+  "english": "Demiplane",
+  "level": 8,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "С",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10476-demiplane"
+ },
+ {
+  "id": "destructive-wave",
+  "name": "Разрушительная волна",
+  "english": "Destructive Wave",
+  "level": 5,
+  "school": "Воплощение",
+  "lists": [
+   "paladin"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10477-destructive-wave"
  },
  {
   "id": "detect-evil-and-good",
@@ -1980,6 +3208,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10478-detect-evil-and-good"
  },
@@ -1998,6 +3228,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10479-detect-thoughts"
  },
@@ -2016,8 +3248,48 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10480-disguise-self"
+ },
+ {
+  "id": "disintegrate",
+  "name": "Дезинтеграция",
+  "english": "Disintegrate",
+  "level": 6,
+  "school": "Преобразование",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10481-disintegrate"
+ },
+ {
+  "id": "dispel-evil-and-good",
+  "name": "Рассеивание добра и зла",
+  "english": "Dispel Evil and Good",
+  "level": 5,
+  "school": "Ограждение",
+  "lists": [
+   "cleric",
+   "paladin"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10482-dispel-evil-and-good"
  },
  {
   "id": "dissonant-whispers",
@@ -2032,6 +3304,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10483-dissonant-whispers"
  },
@@ -2050,6 +3324,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10484-divination"
  },
@@ -2066,8 +3342,69 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10485-divine-favor"
+ },
+ {
+  "id": "divine-word",
+  "name": "Божественное слово",
+  "english": "Divine Word",
+  "level": 7,
+  "school": "Воплощение",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Бонусное действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10486-divine-word"
+ },
+ {
+  "id": "dominate-monster",
+  "name": "Подчинение монстра",
+  "english": "Dominate Monster",
+  "level": 8,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10487-dominate-monster"
+ },
+ {
+  "id": "dominate-person",
+  "name": "Подчинение личности",
+  "english": "Dominate Person",
+  "level": 5,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10488-dominate-person"
  },
  {
   "id": "dragons-breath",
@@ -2083,8 +3420,48 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10489-dragons-breath"
+ },
+ {
+  "id": "drawmijs-instant-summons",
+  "name": "Мгновенный вызов Дромиджа",
+  "english": "Drawmij’s Instant Summons",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": true,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10490-drawmijs-instant-summons"
+ },
+ {
+  "id": "dream",
+  "name": "Грёзы",
+  "english": "Dream",
+  "level": 5,
+  "school": "Иллюзия",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10491-dream"
  },
  {
   "id": "druidcraft",
@@ -2099,8 +3476,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10492-druidcraft"
+ },
+ {
+  "id": "earthquake",
+  "name": "Землетрясение",
+  "english": "Earthquake",
+  "level": 8,
+  "school": "Преобразование",
+  "lists": [
+   "druid",
+   "cleric",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10493-earthquake"
  },
  {
   "id": "eldritch-blast",
@@ -2115,6 +3514,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10494-eldritch-blast"
  },
@@ -2133,6 +3534,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10495-elementalism"
  },
@@ -2152,6 +3555,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10496-enlarge-reduce"
  },
@@ -2169,8 +3574,32 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10497-enthrall"
+ },
+ {
+  "id": "etherealness",
+  "name": "Эфирность",
+  "english": "Etherealness",
+  "level": 7,
+  "school": "Призыв",
+  "lists": [
+   "bard",
+   "wizard",
+   "cleric",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10498-etherealness"
  },
  {
   "id": "evards-black-tentacles",
@@ -2185,6 +3614,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10499-evards-black-tentacles"
  },
@@ -2203,8 +3634,31 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10500-expeditious-retreat"
+ },
+ {
+  "id": "eyebite",
+  "name": "Разящее око",
+  "english": "Eyebite",
+  "level": 6,
+  "school": "Некромантия",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10501-eyebite"
  },
  {
   "id": "fabricate",
@@ -2219,6 +3673,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Минуты · см. описание",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10502-fabricate"
  },
@@ -2236,6 +3692,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10503-faerie-fire"
  },
@@ -2253,6 +3711,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10504-false-life"
  },
@@ -2272,6 +3732,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10505-fear"
  },
@@ -2290,6 +3752,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Реакция",
   "components": "ВМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10506-feather-fall"
  },
@@ -2309,6 +3773,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10507-feign-death"
  },
@@ -2325,8 +3791,50 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Часы · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10508-find-familiar"
+ },
+ {
+  "id": "find-the-path",
+  "name": "Поиск пути",
+  "english": "Find the Path",
+  "level": 6,
+  "school": "Прорицание",
+  "lists": [
+   "bard",
+   "druid",
+   "cleric"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10509-find-the-path"
+ },
+ {
+  "id": "finger-of-death",
+  "name": "Перст смерти",
+  "english": "Finger of Death",
+  "level": 7,
+  "school": "Некромантия",
+  "lists": [
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10510-finger-of-death"
  },
  {
   "id": "fire-bolt",
@@ -2342,6 +3850,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10511-fire-bolt"
  },
@@ -2360,8 +3870,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10512-fire-shield"
+ },
+ {
+  "id": "fire-storm",
+  "name": "Огненная буря",
+  "english": "Fire Storm",
+  "level": 7,
+  "school": "Воплощение",
+  "lists": [
+   "druid",
+   "cleric",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10513-fire-storm"
  },
  {
   "id": "fireball",
@@ -2377,6 +3909,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10514-fireball"
  },
@@ -2394,6 +3928,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10515-flame-blade"
  },
@@ -2402,7 +3938,7 @@ export const SPELL_INDEX=[
   "name": "Пылающий шар",
   "english": "Flaming Sphere",
   "level": 2,
-  "school": "Призыв",
+  "school": "Воплощение",
   "lists": [
    "wizard",
    "druid",
@@ -2412,8 +3948,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10516-flaming-sphere"
+ },
+ {
+  "id": "flesh-to-stone",
+  "name": "Окаменение",
+  "english": "Flesh to Stone",
+  "level": 6,
+  "school": "Преобразование",
+  "lists": [
+   "wizard",
+   "druid",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10517-flesh-to-stone"
  },
  {
   "id": "fly",
@@ -2430,8 +3988,88 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10518-fly"
+ },
+ {
+  "id": "forbiddance",
+  "name": "Запрет",
+  "english": "Forbiddance",
+  "level": 6,
+  "school": "Ограждение",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": true,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10519-forbiddance"
+ },
+ {
+  "id": "forcecage",
+  "name": "Узилище",
+  "english": "Forcecage",
+  "level": 7,
+  "school": "Воплощение",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10520-forcecage"
+ },
+ {
+  "id": "foresight",
+  "name": "Предвидение",
+  "english": "Foresight",
+  "level": 9,
+  "school": "Прорицание",
+  "lists": [
+   "bard",
+   "wizard",
+   "druid",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10521-foresight"
+ },
+ {
+  "id": "fount-of-moonlight",
+  "name": "Источник лунного света",
+  "english": "Fount of Moonlight",
+  "level": 4,
+  "school": "Воплощение",
+  "lists": [
+   "bard",
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10522-fount-of-moonlight"
  },
  {
   "id": "friends",
@@ -2449,6 +4087,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "СМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10523-friends"
  },
@@ -2467,8 +4107,53 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10524-gaseous-form"
+ },
+ {
+  "id": "gate",
+  "name": "Врата",
+  "english": "Gate",
+  "level": 9,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "cleric",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10525-gate"
+ },
+ {
+  "id": "geas",
+  "name": "Гейс",
+  "english": "Geas",
+  "level": 5,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "druid",
+   "cleric",
+   "paladin"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10526-geas"
  },
  {
   "id": "gentle-repose",
@@ -2485,8 +4170,66 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10527-gentle-repose"
+ },
+ {
+  "id": "giant-insect",
+  "name": "Гигантское насекомое",
+  "english": "Giant Insect",
+  "level": 4,
+  "school": "Призыв",
+  "lists": [
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10528-giant-insect"
+ },
+ {
+  "id": "glibness",
+  "name": "Находчивость",
+  "english": "Glibness",
+  "level": 8,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10529-glibness"
+ },
+ {
+  "id": "globe-of-invulnerability",
+  "name": "Сфера неуязвимости",
+  "english": "Globe of Invulnerability",
+  "level": 6,
+  "school": "Ограждение",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10530-globe-of-invulnerability"
  },
  {
   "id": "glyph-of-warding",
@@ -2503,6 +4246,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Часы · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10531-glyph-of-warding"
  },
@@ -2520,6 +4265,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10532-grease"
  },
@@ -2538,8 +4285,47 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10533-greater-invisibility"
+ },
+ {
+  "id": "guards-and-wards",
+  "name": "Стражи и обереги",
+  "english": "Guards and Wards",
+  "level": 6,
+  "school": "Ограждение",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10534-guards-and-wards"
+ },
+ {
+  "id": "hallow",
+  "name": "Святилище",
+  "english": "Hallow",
+  "level": 5,
+  "school": "Ограждение",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10535-hallow"
  },
  {
   "id": "hallucinatory-terrain",
@@ -2557,8 +4343,47 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10536-hallucinatory-terrain"
+ },
+ {
+  "id": "harm",
+  "name": "Поражение",
+  "english": "Harm",
+  "level": 6,
+  "school": "Некромантия",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10537-harm"
+ },
+ {
+  "id": "heal",
+  "name": "Исцеление",
+  "english": "Heal",
+  "level": 6,
+  "school": "Ограждение",
+  "lists": [
+   "druid",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10538-heal"
  },
  {
   "id": "healing-word",
@@ -2575,6 +4400,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10539-healing-word"
  },
@@ -2592,6 +4419,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10540-heat-metal"
  },
@@ -2608,8 +4437,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Реакция",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10541-hellish-rebuke"
+ },
+ {
+  "id": "heroes-feast",
+  "name": "Пир героев",
+  "english": "Heroes’ Feast",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "bard",
+   "druid",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10542-heroes-feast"
  },
  {
   "id": "hex",
@@ -2624,8 +4475,46 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10543-hex"
+ },
+ {
+  "id": "holy-aura",
+  "name": "Аура святости",
+  "english": "Holy Aura",
+  "level": 8,
+  "school": "Ограждение",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10544-holy-aura"
+ },
+ {
+  "id": "hunger-of-hadar",
+  "name": "Голод Хадара",
+  "english": "Hunger of Hadar",
+  "level": 3,
+  "school": "Призыв",
+  "lists": [
+   "warlock"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10545-hunger-of-hadar"
  },
  {
   "id": "hypnotic-pattern",
@@ -2643,6 +4532,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "СМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10547-hypnotic-pattern"
  },
@@ -2661,6 +4552,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "СМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10548-ice-knife"
  },
@@ -2678,6 +4571,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10549-identify"
  },
@@ -2696,8 +4591,49 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Минуты · см. описание",
   "components": "СМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10550-illusory-script"
+ },
+ {
+  "id": "imprisonment",
+  "name": "Заточение",
+  "english": "Imprisonment",
+  "level": 9,
+  "school": "Ограждение",
+  "lists": [
+   "wizard",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10551-imprisonment"
+ },
+ {
+  "id": "incendiary-cloud",
+  "name": "Воспламеняющаяся туча",
+  "english": "Incendiary Cloud",
+  "level": 8,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "druid",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10552-incendiary-cloud"
  },
  {
   "id": "inflict-wounds",
@@ -2712,8 +4648,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10553-inflict-wounds"
+ },
+ {
+  "id": "insect-plague",
+  "name": "Нашествие насекомых",
+  "english": "Insect Plague",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "druid",
+   "cleric",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10554-insect-plague"
  },
  {
   "id": "invisibility",
@@ -2731,8 +4689,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10555-invisibility"
+ },
+ {
+  "id": "jallarzis-storm-of-radiance",
+  "name": "Сияющий шторм Джалларзи",
+  "english": "Jallarzi’s Storm of Radiance",
+  "level": 5,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "warlock"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10556-jallarzis-storm-of-radiance"
  },
  {
   "id": "knock",
@@ -2749,6 +4728,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10557-knock"
  },
@@ -2765,6 +4746,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10558-leomunds-secret-chest"
  },
@@ -2782,6 +4765,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10559-leomunds-tiny-hut"
  },
@@ -2799,6 +4784,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10560-levitate"
  },
@@ -2818,6 +4805,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10561-light"
  },
@@ -2835,6 +4824,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10562-lightning-bolt"
  },
@@ -2852,6 +4843,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10563-mage-armor"
  },
@@ -2871,6 +4864,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10564-mage-hand"
  },
@@ -2890,8 +4885,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10565-magic-circle"
+ },
+ {
+  "id": "magic-jar",
+  "name": "Волшебный сосуд",
+  "english": "Magic Jar",
+  "level": 6,
+  "school": "Некромантия",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10566-magic-jar"
  },
  {
   "id": "magic-missile",
@@ -2907,6 +4922,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10567-magic-missile"
  },
@@ -2924,6 +4941,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10568-magic-mouth"
  },
@@ -2943,8 +4962,105 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10569-major-image"
+ },
+ {
+  "id": "mass-cure-wounds",
+  "name": "Множественное лечение ран",
+  "english": "Mass Cure Wounds",
+  "level": 5,
+  "school": "Ограждение",
+  "lists": [
+   "bard",
+   "druid",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10570-mass-cure-wounds"
+ },
+ {
+  "id": "mass-heal",
+  "name": "Множественное исцеление",
+  "english": "Mass Heal",
+  "level": 9,
+  "school": "Ограждение",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10571-mass-heal"
+ },
+ {
+  "id": "mass-healing-word",
+  "name": "Множественное лечащее слово",
+  "english": "Mass Healing Word",
+  "level": 3,
+  "school": "Ограждение",
+  "lists": [
+   "bard",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Бонусное действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10572-mass-healing-word"
+ },
+ {
+  "id": "mass-suggestion",
+  "name": "Множественное внушение",
+  "english": "Mass Suggestion",
+  "level": 6,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10573-mass-suggestion"
+ },
+ {
+  "id": "maze",
+  "name": "Лабиринт",
+  "english": "Maze",
+  "level": 8,
+  "school": "Призыв",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10574-maze"
  },
  {
   "id": "melfs-acid-arrow",
@@ -2959,6 +5075,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10575-melfs-acid-arrow"
  },
@@ -2979,6 +5097,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10576-mending"
  },
@@ -2998,8 +5118,48 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "СМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10577-message"
+ },
+ {
+  "id": "meteor-swarm",
+  "name": "Метеоритный дождь",
+  "english": "Meteor Swarm",
+  "level": 9,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10578-meteor-swarm"
+ },
+ {
+  "id": "mind-blank",
+  "name": "Сокрытие разума",
+  "english": "Mind Blank",
+  "level": 8,
+  "school": "Ограждение",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10579-mind-blank"
  },
  {
   "id": "mind-sliver",
@@ -3016,6 +5176,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10580-mind-sliver"
  },
@@ -3034,6 +5196,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "С",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10581-mind-spike"
  },
@@ -3053,8 +5217,30 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "СМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10582-minor-illusion"
+ },
+ {
+  "id": "mirage-arcane",
+  "name": "Таинственный мираж",
+  "english": "Mirage Arcane",
+  "level": 7,
+  "school": "Иллюзия",
+  "lists": [
+   "bard",
+   "wizard",
+   "druid"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10583-mirage-arcane"
  },
  {
   "id": "mirror-image",
@@ -3072,6 +5258,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10584-mirror-image"
  },
@@ -3090,8 +5278,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "С",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10585-mislead"
+ },
+ {
+  "id": "modify-memory",
+  "name": "Изменение памяти",
+  "english": "Modify Memory",
+  "level": 5,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10586-modify-memory"
  },
  {
   "id": "mordenkainens-faithful-hound",
@@ -3106,8 +5315,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10587-mordenkainens-faithful-hound"
+ },
+ {
+  "id": "mordenkainens-magnificent-mansion",
+  "name": "Великолепный особняк Морденкайнена",
+  "english": "Mordenkainen’s Magnificent Mansion",
+  "level": 7,
+  "school": "Призыв",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10588-mordenkainens-magnificent-mansion"
  },
  {
   "id": "mordenkainens-private-sanctum",
@@ -3122,8 +5352,49 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Минуты · см. описание",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10589-mordenkainens-private-sanctum"
+ },
+ {
+  "id": "mordenkainens-sword",
+  "name": "Меч Морденкайнена",
+  "english": "Mordenkainen’s Sword",
+  "level": 7,
+  "school": "Воплощение",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10590-mordenkainens-sword"
+ },
+ {
+  "id": "move-earth",
+  "name": "Движение почвы",
+  "english": "Move Earth",
+  "level": 6,
+  "school": "Преобразование",
+  "lists": [
+   "wizard",
+   "druid",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10591-move-earth"
  },
  {
   "id": "nystuls-magic-aura",
@@ -3138,8 +5409,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10592-nystuls-magic-aura"
+ },
+ {
+  "id": "otilukes-freezing-sphere",
+  "name": "Ледяной шар Отилюка",
+  "english": "Otiluke’s Freezing Sphere",
+  "level": 6,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10593-otilukes-freezing-sphere"
  },
  {
   "id": "otilukes-resilient-sphere",
@@ -3154,8 +5446,47 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10594-otilukes-resilient-sphere"
+ },
+ {
+  "id": "ottos-irresistible-dance",
+  "name": "Неудержимая пляска Отто",
+  "english": "Otto’s Irresistible Dance",
+  "level": 6,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10595-ottos-irresistible-dance"
+ },
+ {
+  "id": "passwall",
+  "name": "Создание прохода",
+  "english": "Passwall",
+  "level": 5,
+  "school": "Преобразование",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10596-passwall"
  },
  {
   "id": "phantasmal-force",
@@ -3172,6 +5503,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10597-phantasmal-force"
  },
@@ -3189,6 +5522,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10598-phantasmal-killer"
  },
@@ -3205,8 +5540,72 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Минуты · см. описание",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10599-phantom-steed"
+ },
+ {
+  "id": "planar-ally",
+  "name": "Планарный союзник",
+  "english": "Planar Ally",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10600-planar-ally"
+ },
+ {
+  "id": "planar-binding",
+  "name": "Планарные узы",
+  "english": "Planar Binding",
+  "level": 5,
+  "school": "Ограждение",
+  "lists": [
+   "bard",
+   "wizard",
+   "druid",
+   "cleric",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10601-planar-binding"
+ },
+ {
+  "id": "plane-shift",
+  "name": "Планарный переход",
+  "english": "Plane Shift",
+  "level": 7,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "druid",
+   "cleric",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10602-plane-shift"
  },
  {
   "id": "poison-spray",
@@ -3224,6 +5623,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10603-poison-spray"
  },
@@ -3243,8 +5644,90 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10604-polymorph"
+ },
+ {
+  "id": "power-word-fortify",
+  "name": "Слово силы: укрепление",
+  "english": "Power Word Fortify",
+  "level": 7,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10605-power-word-fortify"
+ },
+ {
+  "id": "power-word-heal",
+  "name": "Слово силы: исцеление",
+  "english": "Power Word Heal",
+  "level": 9,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10606-power-word-heal"
+ },
+ {
+  "id": "power-word-kill",
+  "name": "Слово силы: смерть",
+  "english": "Power Word Kill",
+  "level": 9,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10607-power-word-kill"
+ },
+ {
+  "id": "power-word-stun",
+  "name": "Слово силы: ошеломление",
+  "english": "Power Word Stun",
+  "level": 8,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10608-power-word-stun"
  },
  {
   "id": "prayer-of-healing",
@@ -3260,6 +5743,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Минуты · см. описание",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10609-prayer-of-healing"
  },
@@ -3279,8 +5764,49 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10610-prestidigitation"
+ },
+ {
+  "id": "prismatic-spray",
+  "name": "Радужные брызги",
+  "english": "Prismatic Spray",
+  "level": 7,
+  "school": "Воплощение",
+  "lists": [
+   "bard",
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10611-prismatic-spray"
+ },
+ {
+  "id": "prismatic-wall",
+  "name": "Радужная стена",
+  "english": "Prismatic Wall",
+  "level": 9,
+  "school": "Ограждение",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10612-prismatic-wall"
  },
  {
   "id": "produce-flame",
@@ -3295,8 +5821,48 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10613-produce-flame"
+ },
+ {
+  "id": "programmed-illusion",
+  "name": "Заданная иллюзия",
+  "english": "Programmed Illusion",
+  "level": 6,
+  "school": "Иллюзия",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10614-programmed-illusion"
+ },
+ {
+  "id": "project-image",
+  "name": "Проекция",
+  "english": "Project Image",
+  "level": 7,
+  "school": "Иллюзия",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10615-project-image"
  },
  {
   "id": "purify-food-and-drink",
@@ -3313,8 +5879,49 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10616-purify-food-and-drink"
+ },
+ {
+  "id": "raise-dead",
+  "name": "Возвращение к жизни",
+  "english": "Raise Dead",
+  "level": 5,
+  "school": "Некромантия",
+  "lists": [
+   "bard",
+   "cleric",
+   "paladin"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10617-raise-dead"
+ },
+ {
+  "id": "rarys-telepathic-bond",
+  "name": "Ментальная связь Рэри",
+  "english": "Rary’s Telepathic Bond",
+  "level": 5,
+  "school": "Прорицание",
+  "lists": [
+   "bard",
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": true,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10618-rarys-telepathic-bond"
  },
  {
   "id": "ray-of-enfeeblement",
@@ -3330,6 +5937,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10619-ray-of-enfeeblement"
  },
@@ -3347,6 +5956,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10620-ray-of-frost"
  },
@@ -3364,8 +5975,48 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10621-ray-of-sickness"
+ },
+ {
+  "id": "regenerate",
+  "name": "Регенерация",
+  "english": "Regenerate",
+  "level": 7,
+  "school": "Преобразование",
+  "lists": [
+   "bard",
+   "druid",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10622-regenerate"
+ },
+ {
+  "id": "reincarnate",
+  "name": "Реинкарнация",
+  "english": "Reincarnate",
+  "level": 5,
+  "school": "Некромантия",
+  "lists": [
+   "druid"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10623-reincarnate"
  },
  {
   "id": "remove-curse",
@@ -3383,6 +6034,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10624-remove-curse"
  },
@@ -3400,8 +6053,49 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10625-resistance"
+ },
+ {
+  "id": "resurrection",
+  "name": "Воскрешение",
+  "english": "Resurrection",
+  "level": 7,
+  "school": "Некромантия",
+  "lists": [
+   "bard",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10626-resurrection"
+ },
+ {
+  "id": "reverse-gravity",
+  "name": "Изменение тяготения",
+  "english": "Reverse Gravity",
+  "level": 7,
+  "school": "Преобразование",
+  "lists": [
+   "wizard",
+   "druid",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10627-reverse-gravity"
  },
  {
   "id": "rope-trick",
@@ -3416,6 +6110,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10628-rope-trick"
  },
@@ -3432,6 +6128,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10629-sanctuary"
  },
@@ -3449,6 +6147,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10630-scorching-ray"
  },
@@ -3465,6 +6165,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10631-searing-smite"
  },
@@ -3483,6 +6185,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10632-see-invisibility"
  },
@@ -3501,6 +6205,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10633-seeming"
  },
@@ -3519,8 +6225,47 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10634-sending"
+ },
+ {
+  "id": "sequester",
+  "name": "Изоляция",
+  "english": "Sequester",
+  "level": 7,
+  "school": "Преобразование",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10635-sequester"
+ },
+ {
+  "id": "shapechange",
+  "name": "Преображение",
+  "english": "Shapechange",
+  "level": 9,
+  "school": "Преобразование",
+  "lists": [
+   "wizard",
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10636-shapechange"
  },
  {
   "id": "shatter",
@@ -3537,6 +6282,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10637-shatter"
  },
@@ -3554,6 +6301,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Реакция",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10638-shield"
  },
@@ -3570,6 +6319,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10639-shillelagh"
  },
@@ -3586,6 +6337,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10640-shining-smite"
  },
@@ -3603,6 +6356,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10641-shocking-grasp"
  },
@@ -3621,8 +6376,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10642-silent-image"
+ },
+ {
+  "id": "simulacrum",
+  "name": "Симулякр",
+  "english": "Simulacrum",
+  "level": 7,
+  "school": "Иллюзия",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10643-simulacrum"
  },
  {
   "id": "sleep",
@@ -3639,6 +6414,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10644-sleep"
  },
@@ -3657,6 +6434,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10645-sleet-storm"
  },
@@ -3675,6 +6454,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10646-slow"
  },
@@ -3691,6 +6472,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10647-sorcerous-burst"
  },
@@ -3708,6 +6491,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10648-spare-the-dying"
  },
@@ -3726,6 +6511,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10649-speak-with-dead"
  },
@@ -3744,8 +6531,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10650-spider-climb"
+ },
+ {
+  "id": "spirit-guardians",
+  "name": "Духовные стражи",
+  "english": "Spirit Guardians",
+  "level": 3,
+  "school": "Призыв",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10651-spirit-guardians"
  },
  {
   "id": "spiritual-weapon",
@@ -3760,8 +6567,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10652-spiritual-weapon"
+ },
+ {
+  "id": "staggering-smite",
+  "name": "Оглушающая кара",
+  "english": "Staggering Smite",
+  "level": 4,
+  "school": "Очарование",
+  "lists": [
+   "paladin"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Бонусное действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10653-staggering-smite"
  },
  {
   "id": "starry-wisp",
@@ -3777,6 +6604,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10654-starry-wisp"
  },
@@ -3795,6 +6624,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10655-stinking-cloud"
  },
@@ -3813,8 +6644,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10656-stone-shape"
+ },
+ {
+  "id": "storm-of-vengeance",
+  "name": "Гроза гнева",
+  "english": "Storm of Vengeance",
+  "level": 9,
+  "school": "Призыв",
+  "lists": [
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10657-storm-of-vengeance"
  },
  {
   "id": "suggestion",
@@ -3832,6 +6683,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10658-suggestion"
  },
@@ -3849,8 +6702,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10659-summon-aberration"
+ },
+ {
+  "id": "summon-celestial",
+  "name": "Вызов небожителя",
+  "english": "Summon Celestial",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "cleric",
+   "paladin"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10660-summon-celestial"
  },
  {
   "id": "summon-construct",
@@ -3865,8 +6739,47 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10661-summon-construct"
+ },
+ {
+  "id": "summon-dragon",
+  "name": "Вызов дракона",
+  "english": "Summon Dragon",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10662-summon-dragon"
+ },
+ {
+  "id": "summon-fiend",
+  "name": "Вызов исчадия",
+  "english": "Summon Fiend",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "warlock"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10663-summon-fiend"
  },
  {
   "id": "summon-undead",
@@ -3882,8 +6795,113 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10664-summon-undead"
+ },
+ {
+  "id": "sunbeam",
+  "name": "Солнечный луч",
+  "english": "Sunbeam",
+  "level": 6,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "druid",
+   "cleric",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10665-sunbeam"
+ },
+ {
+  "id": "sunburst",
+  "name": "Солнечный ожог",
+  "english": "Sunburst",
+  "level": 8,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "druid",
+   "cleric",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10666-sunburst"
+ },
+ {
+  "id": "symbol",
+  "name": "Знак",
+  "english": "Symbol",
+  "level": 7,
+  "school": "Ограждение",
+  "lists": [
+   "bard",
+   "wizard",
+   "druid",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10667-symbol"
+ },
+ {
+  "id": "synaptic-static",
+  "name": "Синаптический разряд",
+  "english": "Synaptic Static",
+  "level": 5,
+  "school": "Очарование",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10668-synaptic-static"
+ },
+ {
+  "id": "tashas-bubbling-cauldron",
+  "name": "Бурлящий котёл Таши",
+  "english": "Tasha’s Bubbling Cauldron",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "warlock"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10669-tashas-bubbling-cauldron"
  },
  {
   "id": "tashas-hideous-laughter",
@@ -3900,6 +6918,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10670-tashas-hideous-laughter"
  },
@@ -3917,8 +6937,69 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10671-telekinesis"
+ },
+ {
+  "id": "telepathy",
+  "name": "Телепатия",
+  "english": "Telepathy",
+  "level": 8,
+  "school": "Прорицание",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10672-telepathy"
+ },
+ {
+  "id": "teleport",
+  "name": "Телепортация",
+  "english": "Teleport",
+  "level": 7,
+  "school": "Призыв",
+  "lists": [
+   "bard",
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10673-teleport"
+ },
+ {
+  "id": "teleportation-circle",
+  "name": "Круг телепортации",
+  "english": "Teleportation Circle",
+  "level": 5,
+  "school": "Призыв",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10674-teleportation-circle"
  },
  {
   "id": "tensers-floating-disk",
@@ -3933,6 +7014,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10675-tensers-floating-disk"
  },
@@ -3949,6 +7032,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10676-thaumaturgy"
  },
@@ -3965,6 +7050,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10677-thorn-whip"
  },
@@ -3985,6 +7072,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "С",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10678-thunderclap"
  },
@@ -4001,6 +7090,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10679-thunderous-smite"
  },
@@ -4020,8 +7111,29 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10680-thunderwave"
+ },
+ {
+  "id": "time-stop",
+  "name": "Остановка времени",
+  "english": "Time Stop",
+  "level": 9,
+  "school": "Преобразование",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10681-time-stop"
  },
  {
   "id": "toll-the-dead",
@@ -4038,6 +7150,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10682-toll-the-dead"
  },
@@ -4058,8 +7172,89 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10683-tongues"
+ },
+ {
+  "id": "transport-via-plants",
+  "name": "Путешествие через растения",
+  "english": "Transport via Plants",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "druid"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10684-transport-via-plants"
+ },
+ {
+  "id": "true-polymorph",
+  "name": "Истинное превращение",
+  "english": "True Polymorph",
+  "level": 9,
+  "school": "Преобразование",
+  "lists": [
+   "bard",
+   "wizard",
+   "warlock"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10685-true-polymorph"
+ },
+ {
+  "id": "true-resurrection",
+  "name": "Истинное воскрешение",
+  "english": "True Resurrection",
+  "level": 9,
+  "school": "Некромантия",
+  "lists": [
+   "druid",
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Часы · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10686-true-resurrection"
+ },
+ {
+  "id": "true-seeing",
+  "name": "Истинный взор",
+  "english": "True Seeing",
+  "level": 6,
+  "school": "Прорицание",
+  "lists": [
+   "bard",
+   "wizard",
+   "cleric",
+   "warlock",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": true,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10687-true-seeing"
  },
  {
   "id": "true-strike",
@@ -4077,8 +7272,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "СМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10688-true-strike"
+ },
+ {
+  "id": "tsunami",
+  "name": "Цунами",
+  "english": "Tsunami",
+  "level": 8,
+  "school": "Призыв",
+  "lists": [
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10689-tsunami"
  },
  {
   "id": "unseen-servant",
@@ -4095,6 +7310,8 @@ export const SPELL_INDEX=[
   "ritual": true,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10690-unseen-servant"
  },
@@ -4113,6 +7330,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10691-vampiric-touch"
  },
@@ -4129,6 +7348,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10692-vicious-mockery"
  },
@@ -4146,6 +7367,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10693-vitriolic-sphere"
  },
@@ -4164,8 +7387,84 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10694-wall-of-fire"
+ },
+ {
+  "id": "wall-of-force",
+  "name": "Силовая стена",
+  "english": "Wall of Force",
+  "level": 5,
+  "school": "Воплощение",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10695-wall-of-force"
+ },
+ {
+  "id": "wall-of-ice",
+  "name": "Ледяная стена",
+  "english": "Wall of Ice",
+  "level": 6,
+  "school": "Воплощение",
+  "lists": [
+   "wizard"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10696-wall-of-ice"
+ },
+ {
+  "id": "wall-of-stone",
+  "name": "Каменная стена",
+  "english": "Wall of Stone",
+  "level": 5,
+  "school": "Воплощение",
+  "lists": [
+   "wizard",
+   "druid",
+   "sorcerer"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10697-wall-of-stone"
+ },
+ {
+  "id": "wall-of-thorns",
+  "name": "Терновая стена",
+  "english": "Wall of Thorns",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "druid"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10698-wall-of-thorns"
  },
  {
   "id": "warding-bond",
@@ -4181,6 +7480,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": true,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10699-warding-bond"
  },
@@ -4198,8 +7499,66 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10700-web"
+ },
+ {
+  "id": "weird",
+  "name": "Жуть",
+  "english": "Weird",
+  "level": 9,
+  "school": "Иллюзия",
+  "lists": [
+   "wizard",
+   "warlock"
+  ],
+  "concentration": true,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "ВС",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10701-weird"
+ },
+ {
+  "id": "wind-walk",
+  "name": "Хождение по ветру",
+  "english": "Wind Walk",
+  "level": 6,
+  "school": "Преобразование",
+  "lists": [
+   "druid"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Минуты · см. описание",
+  "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10702-wind-walk"
+ },
+ {
+  "id": "wish",
+  "name": "Желание",
+  "english": "Wish",
+  "level": 9,
+  "school": "Призыв",
+  "lists": [
+   "wizard",
+   "sorcerer"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10703-wish"
  },
  {
   "id": "witch-bolt",
@@ -4216,6 +7575,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВСМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10704-witch-bolt"
  },
@@ -4232,8 +7593,28 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Действие",
   "components": "ВМ",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10705-word-of-radiance"
+ },
+ {
+  "id": "word-of-recall",
+  "name": "Слово возврата",
+  "english": "Word of Recall",
+  "level": 6,
+  "school": "Призыв",
+  "lists": [
+   "cleric"
+  ],
+  "concentration": false,
+  "ritual": false,
+  "castingTime": "Действие",
+  "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
+  "source": "PHB 2024",
+  "sourceUrl": "https://next.dnd.su/spells/10706-word-of-recall"
  },
  {
   "id": "wrathful-smite",
@@ -4248,6 +7629,8 @@ export const SPELL_INDEX=[
   "ritual": false,
   "castingTime": "Бонусное действие",
   "components": "В",
+  "costlyMaterial": false,
+  "materialConsumed": false,
   "source": "PHB 2024",
   "sourceUrl": "https://next.dnd.su/spells/10707-wrathful-smite"
  }

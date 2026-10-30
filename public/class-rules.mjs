@@ -1,4 +1,7 @@
 import * as MC from './multiclass.mjs';
+import * as Caster from './caster-rules.mjs';
+import * as Learning from './caster-learning.mjs';
+import {CASTER_DEFINITIONS} from './caster-data.mjs';
 import * as Monk from './monk-rules.mjs';
 import {CL,IT,SK} from './data.mjs';
 import {RULES} from './progression.mjs';
@@ -11,20 +14,21 @@ export const subclassId=(c,cls=c.class)=>MC.subclassFor(c,cls);
 export const isSubclass=MC.hasSubclass;
 export const subclassName=c=>MC.classIds(c).map(cls=>RULES.subclasses[subclassId(c,cls)]?.name).filter(Boolean).join(' · ')||'Подкласс на 3-м уровне класса';
 export const isArcane=c=>MC.classIds(c).some(cls=>MC.isArcaneClass(c,cls));
-export const alwaysFor=(c,cls)=>(cls==='ranger'&&MC.classLevel(c,cls)?['hunters-mark']:[]).concat((SUBCLASS_SPELLS[subclassId(c,cls)]||[]).filter(([l])=>MC.classLevel(c,cls)>=l).map(([,id])=>id),cls==='monk'?(isSubclass(c,'shadow')?['minor-illusion']:isSubclass(c,'elements')?['elementalism']:[]):[]);
+const legacyAlwaysFor=(c,cls)=>(cls==='ranger'&&MC.classLevel(c,cls)?['hunters-mark']:[]).concat((SUBCLASS_SPELLS[subclassId(c,cls)]||[]).filter(([l])=>MC.classLevel(c,cls)>=l).map(([,id])=>id),cls==='monk'?(isSubclass(c,'shadow')?['minor-illusion']:isSubclass(c,'elements')?['elementalism']:[]):[]);
+export const alwaysFor=(c,cls)=>[...new Set([...legacyAlwaysFor(c,cls),...Learning.alwaysSpells(c,cls)])];
 export const alwaysPrepared=c=>[...new Set(MC.classIds(c).flatMap(cls=>alwaysFor(c,cls)))];
 export const spellsFor=(c,cls)=>[...new Set([...(MC.classValue(c,cls,'spells')||[]),...(MC.classValue(c,cls,'cantrips')||[]),...alwaysFor(c,cls)])];
 export const knownSpells=c=>[...new Set(MC.classIds(c).flatMap(cls=>spellsFor(c,cls)))];
-export const spellList=(c,cls=MC.spellClasses(c)[0])=>cls==='ranger'?'ranger':MC.isArcaneClass(c,cls)?'wizard':'';
-export const spellAbility=(c,cls=MC.spellClasses(c)[0])=>MC.isArcaneClass(c,cls)?'int':'wis';
+export const spellList=(c,cls=MC.spellClasses(c)[0])=>Learning.isCaster(cls)?cls:cls==='ranger'?'ranger':MC.isArcaneClass(c,cls)?'wizard':'';
+export const spellAbility=(c,cls=MC.spellClasses(c)[0])=>CASTER_DEFINITIONS[cls]?.ability||(MC.isArcaneClass(c,cls)?'int':'wis');
 export const hasMagic=c=>MC.spellClasses(c).length>0||alwaysPrepared(c).length>0;
-export const cantripsLimit=c=>MC.isArcaneClass(c,c.class)?(subclassId(c)==='arcaneTrickster'?3:2)+(MC.classLevel(c,c.class)>=10?1:0):0;
+export const cantripsLimit=c=>Learning.isCaster(c.class)?Learning.cantripCount(c):MC.isArcaneClass(c,c.class)?(subclassId(c)==='arcaneTrickster'?3:2)+(MC.classLevel(c,c.class)>=10?1:0):0;
 export const activeEffects=c=>c.effects||[];
 export const effectFlag=(c,key)=>activeEffects(c).some(e=>e.effect?.[key]);
 export const raging=c=>MC.classLevel(c,'barbarian')>0&&!!c.raging&&!c.items.some(i=>i.equipped&&i.type==='armor'&&i.category==='heavy')&&!c.conditions.some(x=>(MC.classLevel(c,'barbarian')>=15?['unconscious']:['unconscious','incapacitated','paralyzed','petrified','stunned']).includes(x));
-export const effectiveStats=c=>({...c.stats,str:Math.max(c.stats.str,...activeEffects(c).map(e=>e.effect?.strength||0))});
-export const untrainedShield=c=>c.items.some(i=>i.equipped&&i.type==='shield'&&!MC.armorTraining(c).includes('shield'));
-export const resistances=c=>[...new Set([
+export const effectiveStats=c=>{const form=c.casterState?.wildForm,stats=form?{...c.stats,str:form.str,dex:form.dex,con:form.con}:{...c.stats};stats.str=Math.max(stats.str,...activeEffects(c).map(e=>e.effect?.strength||0));return stats;};
+export const untrainedShield=c=>!c.casterState?.wildForm&&c.items.some(i=>i.equipped&&i.type==='shield'&&!MC.armorTraining(c).includes('shield'));
+export const resistances=c=>[...new Set([...Caster.extraResistances(c),
  ...activeEffects(c).flatMap(e=>e.effect?.resist||[]),
  ...Monk.monkResistances(c),
  ...(raging(c)?isSubclass(c,'wildHeart')&&c.wildAnimal==='bear'?Object.keys(DAMAGE_TYPES).filter(k=>!['force','necrotic','psychic','radiant'].includes(k)):['bludgeoning','piercing','slashing']:[]),
@@ -104,19 +108,16 @@ export function scrollEligibility(c,item){const s=SPELL_BY_ID[item.spell];if(!s)
  const candidates=MC.classIds(c).filter(cls=>s.lists.includes(spellList(c,cls))||alwaysFor(c,cls).includes(s.id));
  if(!thief&&!candidates.length)return {allowed:false,reason:'Свиток не входит в список заклинаний твоих классов или подклассов.'};
  const cls=candidates.sort((a,b)=>E.mod(c.stats[spellAbility(c,b)])-E.mod(c.stats[spellAbility(c,a)]))[0];
- const max=Math.max(0,...E.derive(c).slots.map((n,i)=>n?i+1:0));
+ const max=Math.max(0,...E.derive(c).slots.map((n,i)=>n?i+1:0),MC.pactSlots(c).level,...Object.keys(Learning.casting(c,'warlock').arcanum||{}).map(Number));
  return {allowed:true,check:thief?s.level>=2:s.level>max&&!alwaysFor(c,cls).includes(s.id),thief,ability:thief?'int':spellAbility(c,cls),dc:10+s.level};
 }
 export function prepareAction(c,v){const cls=v.classId||'ranger',sp=SPELL_BY_ID[v.id];if(cls!=='ranger'||!MC.classLevel(c,cls)||!sp?.lists.includes('ranger'))throw Error('Изменение недоступно: заклинания подкласса выбираются при повышении уровня своего класса');if(alwaysFor(c,cls).includes(sp.id))throw Error('Это заклинание всегда подготовлено');let spells=MC.classValue(c,cls,'spells')||[],budget=MC.classValue(c,cls,'swapBudget')??1;
  if(spells.includes(sp.id)){if(budget<1)throw Error('После долгого отдыха можно заменить одно заклинание');MC.setClassValue(c,cls,'swapBudget',budget-1);spells=spells.filter(x=>x!==sp.id);}else{if(!MC.classSlots(c,cls)[sp.level-1])throw Error('Круг недоступен для уровня рейнджера');if(spells.filter(x=>!alwaysFor(c,cls).includes(x)).length>=MC.classPrepared(c,cls))throw Error('Лимит подготовки исчерпан');spells=[...spells,sp.id];}MC.setClassValue(c,cls,'spells',spells);for(const scene of ['combat','social'])c.favorites[scene]=c.favorites[scene].filter(x=>x!==sp.id||knownSpells(c).includes(x));const o=output('Подготовка заклинаний обновлена');E.log(c,o.message,null);return o;}
-export function castAction(c,v){canCast(c);const sp=SPELL_BY_ID[v.id],d=E.derive(c),owners=MC.classIds(c).filter(cls=>spellsFor(c,cls).includes(v.id)),cls=v.classId||owners[0];if(!sp||!owners.includes(cls))throw Error('Заклинание не подготовлено выбранным классом');
+export function castAction(c,v){v={...v,ritual:v.ritual||v.method==='ritual'};canCast(c);const sp=SPELL_BY_ID[v.id],owners=MC.classIds(c).filter(cls=>spellsFor(c,cls).includes(v.id)||cls==='wizard'&&v.ritual&&Learning.casting(c,cls).book?.includes(v.id)&&sp?.ritual),cls=v.classId||owners[0];if(!sp||!owners.includes(cls))throw Error('Заклинание не подготовлено выбранным классом');
  if(subclassId(c,cls)==='wildHeart'&&alwaysFor(c,cls).includes(sp.id)&&!v.ritual)throw Error('Магия дикого сердца доступна только ритуалом');
- if(v.free){const key=v.free,match={summonFey:'summon-fey',mistyStep:'misty-step',telekinesis:'telekinesis'};if(match[key]!==sp.id)throw Error('Нет бесплатного применения');E.spend(c,key);}
- else if(v.ritual){if(!sp.ritual)throw Error('Заклинание не ритуальное');}
- else if(sp.level>0){const l=E.num(v.level,sp.level,5);if(!d.slots[l-1]||(c.slotsUsed[l-1]||0)>=d.slots[l-1])throw Error('Ячейки исчерпаны');c.slotsUsed[l-1]=(c.slotsUsed[l-1]||0)+1;}
- if(v.noConcentration&&!(isSubclass(c,'feyWanderer')&&MC.classLevel(c,'ranger')>=11&&sp.id==='summon-fey'))throw Error('Нельзя убрать концентрацию этого заклинания');
- if(sp.concentration&&!v.noConcentration)c.concentration=sp.id;stopFragileInvisibility(c);return output(`Сотворено: ${sp.name} · ${CL[cls].name}${v.ritual?' · ритуал':v.free?' · без ячейки':sp.level?' · ячейка '+v.level:' · заговор'}${v.noConcentration?' · без концентрации, 1 минута':''}`);
+ const result=Caster.payCasting(c,v,sp,cls);stopFragileInvisibility(c);return output(`Сотворено: ${sp.name} · ${CL[cls].name}${v.ritual?' · ритуал':result.spent?' · ячейка '+result.circle:sp.level?' · без ячейки':' · заговор'}${v.noConcentration?' · без концентрации, 1 минута':''}`);
 }
+
 function useMagicItem(c,v,rng){const i=c.items.find(x=>x.id===v.id&&x.qty>0);if(!i||!['potion','scroll'].includes(i.category))return null;canAct(c);let result=null,detail='',poisoned=!!(c.effects||[]).find(e=>e.base===i.base)?.effect?.poisoned;
  if(i.category==='scroll'){
   canCast(c);const rule=scrollEligibility(c,i);if(!rule.allowed)throw Error(rule.reason);const sp=SPELL_BY_ID[i.spell];

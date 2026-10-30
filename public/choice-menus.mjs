@@ -8,7 +8,7 @@ const groupButtons = new WeakMap();
 const listSearches = new WeakMap();
 
 function enhanceLongLists(root) {
-  const rowSelector='.skill,.condition,.inventory-row,.journal-note,.activity,.feature,.fav';
+  const rowSelector='.skill,.resource,.condition,.inventory-row,.journal-note,.activity,.feature,.fav';
   const parents=new Set([...root.querySelectorAll(rowSelector)].map(row=>row.parentElement));
   for(const parent of parents){
     const rows=[...parent.children].filter(row=>row.matches(rowSelector));
