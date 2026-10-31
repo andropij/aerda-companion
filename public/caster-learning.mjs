@@ -102,7 +102,9 @@ export function validateLearning(c,v={},level=c.level+1){
  if(spells.some(k=>{const s=SPELL_BY_ID[k];return !s||!s.level||s.level>p.circle||!spellEligible(next,cls,s)||always.includes(k)||cls==='wizard'&&!o.book.includes(k);}))throw Error('Проверь круг, список класса и всегда подготовленные заклинания');
  if(cantrips.some(k=>!SPELL_BY_ID[k]||SPELL_BY_ID[k].level!==0||!spellEligible(next,cls,SPELL_BY_ID[k])||always.includes(k)))throw Error('Выбери доступные заговоры, не повторяя полученные от подкласса');
  if(prepMode(cls)==='level'&&(c.spells||[]).filter(k=>!spells.includes(k)&&!always.includes(k)&&!previousAlways.includes(k)).length>1)throw Error('За уровень можно заменить только одно подготовленное заклинание');
- if((c.cantrips||[]).filter(k=>!cantrips.includes(k)&&!always.includes(k)).length>1)throw Error('За уровень можно заменить только один заговор');
+ const removedCantrips=(c.cantrips||[]).filter(k=>!cantrips.includes(k)&&!always.includes(k)).length;
+ if(cls==='wizard'&&removedCantrips)throw Error('Заговор волшебника заменяется после долгого отдыха в меню класса');
+ if(removedCantrips>1)throw Error('За уровень можно заменить только один заговор');
  next.spells=spells;next.cantrips=cantrips;
  if(cls==='warlock'){
   exact(o.invocations||[],p.invocations,'Воззвания');

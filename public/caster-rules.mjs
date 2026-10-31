@@ -106,7 +106,7 @@ export function payCasting(c,v,sp,cls){const method=v.method||(v.ritual?'ritual'
  if(spent&&sub(c,'abjurer')&&sp.school==='Ограждение'){const max=wardMax(c);if(!s.wardCreated){s.wardCreated=true;s.wardHp=max;}else s.wardHp=Math.min(max,(s.wardHp||0)+2*circle);}
  if(spent&&cls==='wizard'&&sub(c,'diviner')&&l(c,'wizard')>=6&&sp.school==='Прорицание'&&sp.level>=2)s.divinationRecovery=Math.min(5,circle-1);
  if(spent&&cls==='sorcerer'&&sub(c,'wildMagic')&&(c.used.tidesChaos||0)){c.used.tidesChaos=0;s.pendingSurge=true;}
- if(spent)s.prepBudget={...(s.prepBudget||{}),[cls]:false};s.lastCast={id:sp.id,classId:cls,circle,spent};return {circle,method,spent};
+ if(spent)s.prepBudget={...(s.prepBudget||{}),[cls]:false};if(cls==='wizard')s.cantripSwap=false;s.lastCast={id:sp.id,classId:cls,circle,spent};return {circle,method,spent};
 }
 export const wardMax=c=>Math.max(0,2*l(c,'wizard')+mod(c,'int'));
 export function absorbWard(c,taken){const s=c.casterState;if(!s?.wardCreated)return {taken,ward:0};const ward=Math.min(taken,s.wardHp||0);s.wardHp-=ward;return {taken:taken-ward,ward};}
@@ -143,6 +143,12 @@ export function prepareCaster(c,v){const cls=v.classId,o=casting(c,cls),sp=SPELL
 export function applyCaster(c,kind,v,rng){if(!kind.startsWith('caster'))return null;const s=state(c),d=E.derive(c),r=casterResources(c);
  if(kind==='casterEnd'){const allowed=['innateSorcery','mageArmor','starryForm','seaAura','wildForm','dragonWings','revelations','tranceOrder','paladinCapstone','sacredWeapon','duplicity','mantleMajesty','unbreakableMajesty','pactWeapon','vowTarget'];if(!allowed.includes(v.key))throw Error('Неизвестный эффект');delete s[v.key];return out('Эффект окончен');}
  if(kind==='casterPrepare')return prepareCaster(c,v);
+ if(kind==='casterCantripSwap'){
+  const cls='wizard',known=MC.classValue(c,cls,'cantrips')||[],sp=SPELL_BY_ID[v.id];
+  if(v.classId!==cls||!l(c,cls)||!s.cantripSwap)throw Error('Волшебник может заменить один заговор после долгого отдыха, до сотворения заклинаний');
+  if(!known.includes(v.replace)||!sp||sp.level!==0||!sp.lists.includes(cls)||known.includes(sp.id)||alwaysSpells(c,cls).includes(sp.id))throw Error('Выбери известный заговор волшебника и другой заговор из его списка');
+  MC.setClassValue(c,cls,'cantrips',known.map(id=>id===v.replace?sp.id:id));s.cantripSwap=false;return out('Заговор волшебника заменён');
+ }
  if(kind==='casterPortent'){
   if(!sub(c,'diviner')||!Array.isArray(s.portents))throw Error('Знамения появятся после долгого отдыха');const i=E.num(v.index,0,s.portents.length-1);if(s.portents[i]===null||s.turnUsed?.portent)throw Error('Это Знамение уже потрачено или Знамение применялось в этот ход');const n=s.portents[i];s.portents[i]=null;s.turnUsed??={};s.turnUsed.portent=true;return out('Знамение: замени к20 до броска, модификатор добавляется отдельно',{total:n});
  }

@@ -12,6 +12,7 @@ import {spellsFor} from '../public/class-rules.mjs';
 import {createCharacter} from '../public/characters.mjs';
 import {creation} from './creation-fixture.mjs';
 import {advanceChoice,advance,hero} from './caster-fixture.mjs';
+import {collectLevelChoices} from '../public/class-ui.mjs';
 
 test('all seven PHB casters create from explicit player choices; invalid spell choices are rejected',()=>{
  for(const cls of CASTER_IDS){const v=creation('Новый '+CL[cls].name,cls),c=createCharacter(v);assert.equal(c.class,cls);assert.equal(c.level,1);assert.equal(c.spells.length,MC.classPrepared(c,cls));assert.equal(c.cantrips.length,L.cantripCount(c));assert.equal(c.items.length,0);assert.equal(c.masteries.length,cls==='paladin'?2:0);assert.throws(()=>createCharacter({...v,spellChoices:[]}),/заклинания/);assert.throws(()=>createCharacter({...v,spellChoices:['wish',...v.spellChoices.slice(1)]}),/круг|список|подготовл/);}
@@ -33,3 +34,23 @@ test('Moon Wild Shape preserves HP and identity, substitutes physical stats/AC a
 test('Divine Smite consumes its own free casting or a chosen slot; unavailable pools cannot be bypassed',()=>{const c=hero('paladin',5);E.apply(c,'cast',{id:'divine-smite',classId:'paladin',method:'feature:freeDivineSmite'});assert.equal(c.used.freeDivineSmite,1);assert.ok(c.slotsUsed.every(n=>!n));const old=JSON.stringify(c);assert.throws(()=>E.apply(c,'cast',{id:'divine-smite',classId:'paladin',method:'feature:freeDivineSmite'}));assert.equal(JSON.stringify(c),old);E.apply(c,'cast',{id:'divine-smite',classId:'paladin',method:'slot:2'});assert.equal(c.slotsUsed[1],1);});
 test('divine intervention, lay on hands and refill spending reject invalid requests without mutation',()=>{const c=hero('cleric',10);E.apply(c,'casterIntervention',{id:'revivify'});assert.equal(c.used.divineIntervention,1);assert.ok(c.slotsUsed.every(n=>!n));const p=hero('paladin',5);p.hp=1;p.conditions=['poisoned'];E.apply(p,'casterLayHands',{amount:7,conditions:['poisoned'],self:true});assert.equal(p.hp,8);assert.equal(p.used.layHands,12);assert.deepEqual(p.conditions,[]);const s=hero('sorcerer',14,'draconic');E.apply(s,'casterUse',{key:'dragonWings'});E.apply(s,'casterUse',{key:'dragonWings',refill:true});assert.equal(s.used.sorceryPoints,3);assert.equal(s.used.dragonWings,1);});
 test('always-prepared spells and duplicate/locked class choices cannot inflate selection limits',()=>{const c=hero('cleric',2);let v=advanceChoice(c,'cleric','life');v.spellChoices[0]='bless';const before=JSON.stringify(c);assert.throws(()=>E.levelUp(c,v),/подготовл/);assert.equal(JSON.stringify(c),before);v=advanceChoice(c,'cleric','life');v.casting.order='thaumaturge';assert.throws(()=>E.levelUp(c,v),/Орден/);assert.equal(JSON.stringify(c),before);});
+
+test('wizard changes one native cantrip after long rest; multiclass and failed requests preserve other choices',()=>{
+ const c=hero('cleric',1);advance(c,'wizard',1);const cleric=[...c.cantrips],known=[...MC.classValue(c,'wizard','cantrips')],id=SPELLS.find(s=>!s.level&&s.lists.includes('wizard')&&!known.includes(s.id)).id;
+ const swap={classId:'wizard',replace:known[0],id};assert.throws(()=>E.apply(c,'casterCantripSwap',swap),/долгого отдыха/);
+ E.rest(c,'long');const before=JSON.stringify(c);assert.throws(()=>E.apply(c,'casterCantripSwap',{...swap,id:'wish'}),/другой заговор/);assert.equal(JSON.stringify(c),before);
+ assert.throws(()=>E.apply(c,'casterCantripSwap',{...swap,classId:'cleric'}),/Волшебник/);assert.equal(JSON.stringify(c),before);
+ E.apply(c,'casterCantripSwap',swap);assert.deepEqual(c.cantrips,cleric);assert.equal(MC.classValue(c,'wizard','cantrips').length,known.length);assert.ok(MC.classValue(c,'wizard','cantrips').includes(id));assert.throws(()=>E.apply(c,'casterCantripSwap',{...swap,replace:id,id:known[0]}),/один заговор/);
+ E.rest(c,'short');assert.throws(()=>E.apply(c,'casterCantripSwap',{...swap,replace:id,id:known[0]}),/долгого отдыха/);
+ E.rest(c,'long');E.apply(c,'cast',{classId:'wizard',id});assert.throws(()=>E.apply(c,'casterCantripSwap',{...swap,replace:id,id:known[0]}),/до сотворения/);
+ const w=hero('wizard'),v=advanceChoice(w);v.cantripChoices[0]=id;assert.throws(()=>E.levelUp(w,v),/после долгого отдыха/);
+});
+
+test('level form retains every book and school selection through rerenders and saves a valid wizard level',()=>{
+ const c=hero('wizard',2),v=advanceChoice(c,'wizard','abjurer'),fd=new FormData();
+ fd.set('subclass','abjurer');fd.set('style','dueling');
+ for(const key of ['spellChoices','cantripChoices','bookAdditions','savantAdditions']){fd.set('present_'+key,'1');for(const id of v[key]||[])fd.append(key,id);}
+ const collected=collectLevelChoices(fd,{...v,style:'defense'});
+ assert.equal(collected.style,'dueling');for(const key of ['bookAdditions','savantAdditions'])assert.deepEqual(collected[key],v[key]);
+ const again=collectLevelChoices(fd,collected);E.levelUp(c,again);assert.equal(c.level,3);assert.ok([...v.bookAdditions,...v.savantAdditions].every(id=>c.casting.book.includes(id)));
+});
