@@ -8,7 +8,7 @@ const groupButtons = new WeakMap();
 const listSearches = new WeakMap();
 
 function enhanceLongLists(root) {
-  const rowSelector='.skill,.condition,.inventory-row,.journal-note,.activity,.feature,.fav';
+  const rowSelector='.skill,.resource,.condition,.inventory-row,.journal-note,.activity,.feature,.fav';
   const parents=new Set([...root.querySelectorAll(rowSelector)].map(row=>row.parentElement));
   for(const parent of parents){
     const rows=[...parent.children].filter(row=>row.matches(rowSelector));
@@ -38,9 +38,16 @@ function labelFor(control) {
 }
 function optionData(source, multiple) {
   if (source.matches('input')) return [...document.getElementById(source.dataset.choiceList).options].map(option => ({value:option.value,label:option.label || option.value,reason:'',disabled:false,selected:option.value===source.value,native:option}));
-  return multiple
-    ? [...source.querySelectorAll('input[type="checkbox"]')].map(input => ({value:input.value, label:input.dataset.label || input.closest('label').textContent.trim(), reason:input.dataset.reason || '', disabled:input.disabled, selected:input.checked, native:input}))
-    : [...source.options].map(option => ({value:option.value, label:option.textContent, reason:option.dataset.reason || '', disabled:option.disabled, selected:option.selected, native:option}));
+  if (multiple) {
+    const inputs=[...source.querySelectorAll('input[type="checkbox"]')];
+    const limit=source.dataset.choiceLimit===undefined?Infinity:Number(source.dataset.choiceLimit);
+    const atLimit=inputs.filter(input=>input.checked).length>=limit;
+    return inputs.map(input=>{
+      const limited=atLimit&&!input.checked;
+      return {value:input.value,label:input.dataset.label || input.closest('label').textContent.trim(),reason:input.dataset.reason || (limited?`Выбрано ${limit} из ${limit}. Сначала сними другой выбор.`:''),disabled:input.disabled || limited,selected:input.checked,native:input};
+    });
+  }
+  return [...source.options].map(option => ({value:option.value, label:option.textContent, reason:option.dataset.reason || '', disabled:option.disabled, selected:option.selected, native:option}));
 }
 function makeTrigger(label) {
   const trigger = document.createElement('button');

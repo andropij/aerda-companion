@@ -202,7 +202,7 @@ async function api(req,path,method,b) {
     if (path==='/api/gm/dashboard' && method==='GET') return reply({
       ...await groupData(db,u.id),
       players:await db.all('SELECT id,name,role,active FROM users'),
-      characters:(await db.all('SELECT id,owner,state,allowed FROM characters')).map(r=>{const c=JSON.parse(r.state);return{id:r.id,owner:r.owner,name:c.name,class:c.class,level:c.level,allowed:r.allowed};}),
+      characters:(await db.all('SELECT id,owner,state,allowed FROM characters')).map(r=>{const c=JSON.parse(r.state);return{id:r.id,owner:r.owner,name:c.name,class:c.class,classLevels:c.classLevels,level:c.level,allowed:r.allowed};}),
       feedback:await db.all('SELECT f.*,u.name FROM feedback f LEFT JOIN users u ON u.id=f.user_id ORDER BY time DESC LIMIT 100'),settings:await config()
     });
     const groupAction=path.match(/^\/api\/gm\/groups\/(create|rename|delete|move)$/);
@@ -257,7 +257,7 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self' https://forms.yandex.ru https://forms.yandex.com https://cloud.yandex.ru; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
   try {
     const path=new URL(req.url,'http://localhost').pathname,method=req.method;
-    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.3.0'})); return; }
+    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.4.0'})); return; }
     if (path.startsWith('/api/')) {
       if (!['GET','POST'].includes(method)) fail(405,'Метод не поддерживается');
       if (method!=='GET' && req.headers.origin) {
