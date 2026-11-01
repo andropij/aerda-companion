@@ -257,7 +257,7 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self' https://forms.yandex.ru https://forms.yandex.com https://cloud.yandex.ru; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
   try {
     const path=new URL(req.url,'http://localhost').pathname,method=req.method;
-    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.3.0'})); return; }
+    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.4.0'})); return; }
     if (path.startsWith('/api/')) {
       if (!['GET','POST'].includes(method)) fail(405,'Метод не поддерживается');
       if (method!=='GET' && req.headers.origin) {
