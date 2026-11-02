@@ -7,3 +7,5 @@
 
 [hidden]{display:none!important}.btn svg{flex-shrink:0}.header .title{flex:1}.header .title h1{min-width:0}.initiative-list+.stack{margin-bottom:8px}
 @media(max-width:650px){.header>.row{flex-wrap:nowrap}.header .back{display:none}.header h1{max-width:none}.mobile-tabs .btn{white-space:normal}.map-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto}.map-toolbar>.row:has(.primary){grid-column:1/-1;justify-content:flex-end}.map-toolbar>.row{flex-shrink:0}.map-footer>.hint{flex:1}.map-footer>.row{flex-shrink:0;gap:5px}.token{font-size:16px}}
+
+@media(max-width:650px){.right-panel>.panel-title{position:sticky;top:-22px;padding:10px 0;background:var(--panel);z-index:7}}
