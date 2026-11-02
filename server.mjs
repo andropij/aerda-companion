@@ -7,6 +7,7 @@ import {openDatabase, schema} from './db.mjs';
 import {groupData,changeGroup} from './groups.mjs';
 import * as E from './public/engine.mjs';
 import {characterLimit,createCharacter} from './public/characters.mjs';
+import {createTabletop} from './tabletop.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1]; };
@@ -59,6 +60,7 @@ try {
   process.exit(1);
 }
 async function get(k,d) { const r = await db.get('SELECT value FROM settings WHERE key=?',k); return r ? JSON.parse(r.value) : d; }
+const tabletop=createTabletop(db);
 async function set(k,v) { await db.run('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',k,JSON.stringify(v)); }
 async function config() { return {hpMode:await get('hpMode','fixed'),formURL:await get('formURL','')}; }
 const reply = (data,status = 200,headers = {}) => ({data,status,headers});
@@ -133,6 +135,7 @@ async function api(req,path,method,b) {
   }
   if (!u) fail(401,'Войдите в приложение');
   if (method!=='GET' && req.headers['x-csrf-token']!==u.csrf) fail(403,'Сессия устарела. Обновите страницу.');
+  if(path.startsWith('/api/tabletop/'))return reply(await tabletop.api(u,path,method,b));
   if (path==='/api/logout' && method==='POST') {
     await db.run('DELETE FROM sessions WHERE hash=?',u.hash);
     return reply({ok:true},200,{'Set-Cookie':`aerda_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure?'; Secure':''}`});
@@ -257,23 +260,37 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self' https://forms.yandex.ru https://forms.yandex.com https://cloud.yandex.ru; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
   try {
     const path=new URL(req.url,'http://localhost').pathname,method=req.method;
-    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.4.0'})); return; }
+    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.5.0-beta.1'})); return; }
     if (path.startsWith('/api/')) {
       if (!['GET','POST'].includes(method)) fail(405,'Метод не поддерживается');
       if (method!=='GET' && req.headers.origin) {
         const expected=publicURL||`${secure?'https':'http'}://${req.headers.host}`;
         if (req.headers.origin!==expected) fail(403,'Запрос с другого сайта запрещён');
       }
+      const stream=path.match(/^\/api\/tabletop\/rooms\/([a-f0-9-]{36})\/events$/);
+      if(stream&&method==='GET'){await tabletop.stream(req,res,session,stream[1]);return;}
+      const asset=path.match(/^\/api\/tabletop\/assets\/([a-f0-9-]{36})$/);
+      const upload=path.match(/^\/api\/tabletop\/rooms\/([a-f0-9-]{36})\/upload$/);
+      if((asset&&method==='GET')||(upload&&method==='POST')){
+        const u=await session(req);if(!u)fail(401,'Войдите в приложение');
+        if(asset){const bytes=await tabletop.asset(u,asset[1]);res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'private, max-age=60','Content-Length':bytes.length});res.end(bytes);return;}
+        if(req.headers['x-csrf-token']!==u.csrf)fail(403,'Сессия устарела. Обновите страницу.');
+        if(req.headers['content-type']!=='image/jpeg')fail(415,'Нужен JPEG');
+        rate('map:'+u.id,30);let length=0;const chunks=[];
+        for await(const chunk of req){length+=chunk.length;if(length>3*1024*1024)fail(413,'Карта больше 3 МБ');chunks.push(chunk);}
+        send(res,reply(await tabletop.upload(u,upload[1],Buffer.concat(chunks)),201));return;
+      }
       const b=method==='GET'?{}:await body(req);
       if (['/api/login','/api/setup','/api/join'].includes(path) && method==='POST') {
         rate(req.socket.remoteAddress,60); rate(`${req.socket.remoteAddress}:${E.text(b.id||path,60)}`);
       }
       const result=await db.transaction(()=>api(req,path,method,b),{write:method!=='GET'});
+      if(method==='POST')tabletop.broadcast();
       send(res,result); return;
     }
     if (!['GET','HEAD'].includes(method)) fail(405,'Метод не поддерживается');
     const decoded=decodeURIComponent(path==='/'?'/index.html':path);
-    if(['/demo.html','/demo.mjs','/review.html','/review.mjs'].includes(decoded)&&process.env.AERDA_PREVIEW!=='1')fail(404,'Не найдено');
+    if(['/demo.html','/demo.mjs','/review.html','/review.mjs','/tabletop-demo.html','/tabletop-demo.mjs','/tabletop-review.html','/tabletop-review.mjs'].includes(decoded)&&process.env.AERDA_PREVIEW!=='1')fail(404,'Не найдено');
     const file=resolve(ROOT,'public','.'+decoded);
     if (!file.startsWith(resolve(ROOT,'public')+'/') || !existsSync(file) || !statSync(file).isFile()) fail(404,'Не найдено');
     res.setHeader('Content-Type',MIME[extname(file)]||'application/octet-stream');res.setHeader('Cache-Control','no-cache');
@@ -287,4 +304,4 @@ const server=http.createServer(async(req,res)=>{
 });
 server.requestTimeout=15000;server.headersTimeout=10000;
 server.listen(PORT,process.env.HOST||'0.0.0.0',()=>console.log(`Аэрда запущена на порту ${server.address().port}; хранилище: ${db.kind}`));
-process.on('SIGTERM',()=>server.close(()=>{db.close().then(()=>process.exit(0),()=>process.exit(1));}));
+process.on('SIGTERM',()=>{tabletop.close();server.close(()=>{db.close().then(()=>process.exit(0),()=>process.exit(1));});});

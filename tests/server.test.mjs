@@ -11,6 +11,7 @@ import {once} from 'node:events';
 import {randomBytes} from 'node:crypto';
 import {defaultBuild} from '../public/abilities.mjs';
 import {creation} from './creation-fixture.mjs';
+import {tabletopHTTP} from './tabletop-http.mjs';
 for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'] : [])]) test(`HTTP ${storage}: login, invitations, ownership, hidden lore, CSRF, concurrency, backup, persistence`, {timeout:120000}, async()=>{
  let dir=await mkdtemp(join(tmpdir(),'aerda-test-')); const dirs=[dir],token=randomBytes(24).toString('hex'),password=randomBytes(16).toString('hex');
  const env={...process.env,DATABASE_URL:'',DATABASE_URL_UNPOOLED:'',RENDER:'',AERDA_REQUIRE_POSTGRES:'0',AERDA_SECURE_COOKIE:'0',AERDA_PUBLIC_URL:'',AERDA_PREVIEW:'0',AERDA_SETUP_TOKEN:token};
@@ -122,6 +123,7 @@ for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'
  const loginRace=await Promise.all([req('/api/account',{login:'contested',name:'GM'},gm),req('/api/account',{login:'contested',name:'Player'},p)]);assert.deepEqual(loginRace.map(x=>x.status).sort(),[200,409]);
  await req('/api/account',{login:alias,name:'Renamed Player'},p);
  const races=await Promise.all([req(path,{kind:'heal',version:c.version,payload:{amount:1}},p),req(path,{kind:'heal',version:c.version,payload:{amount:1}},p)]);assert.deepEqual(races.map(x=>x.status).sort(),[200,409]);
+ const tabletopId=await tabletopHTTP(req,gm,p,c.character.id,otherGroup.id,base);
  const snap=join(dir,storage==='postgres'?'backup.json':'backup.sqlite');
  const backed=spawnSync(process.execPath,['scripts/backup.mjs',snap],{cwd:new URL('..',import.meta.url),env:{...env,AERDA_DATA_DIR:dir},timeout:45000});assert.equal(backed.status,0,'backup failed');
  let full;
@@ -131,7 +133,7 @@ for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'
  }else full=JSON.parse(await readFile(snap,'utf8'));
  const target=await openDatabase({filename:join(dir,'restored.sqlite')});
  try{
-   await restore(target,full);assert.equal((await target.get('SELECT group_id FROM character_group_members WHERE character_id=?',c.character.id)).group_id,otherGroup.id);assert.equal((await target.get('SELECT count(*) n FROM users')).n,2);
+   await restore(target,full);assert.ok(await target.get('SELECT id FROM tabletop_rooms WHERE id=?',tabletopId));assert.equal((await target.get('SELECT group_id FROM character_group_members WHERE character_id=?',c.character.id)).group_id,otherGroup.id);assert.equal((await target.get('SELECT count(*) n FROM users')).n,2);
    assert.ok(full.tables.settings.some(x=>x.key==='login:'+alias));assert.ok(!full.tables.characters.some(x=>x.id===extra.character.id));
    assert.equal((await target.get('SELECT password FROM users WHERE id=?',p.json.user.id)).password,full.tables.users.find(u=>u.id===p.json.user.id).password);
    assert.equal((await target.get('SELECT state FROM characters WHERE id=?',c.character.id)).state,full.tables.characters.find(x=>x.id===c.character.id).state);
@@ -140,6 +142,7 @@ for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'
  await stop();
  if(storage==='postgres'){dir=await mkdtemp(join(tmpdir(),'aerda-new-instance-'));dirs.push(dir);}
  await start();assert.equal((await req('/api/gm/dashboard',undefined,gm)).json.memberships.find(m=>m.character_id===c.character.id).group_id,otherGroup.id);assert.equal((await req('/api/session',undefined,gm)).json.user.id,gm.json.user.id);
+ assert.equal((await req('/api/tabletop/rooms/'+tabletopId,undefined,p)).json.state.scenes[0].combat.round,2);
  assert.deepEqual((await req(barbPath,undefined,gm)).json.character,savedBarbarian);
  assert.deepEqual((await req(monkPath,undefined,p)).json.character,savedMonk);
  const relog=await req('/api/login',{id:alias,password});assert.equal(relog.status,200);const persisted=(await req('/api/characters/'+c.character.id,undefined,relog)).json;assert.equal(persisted.character.notes[0].body,'PRIVATE_DIARY_QA');

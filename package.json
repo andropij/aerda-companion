@@ -1,6 +1,6 @@
 {
   "name": "aerda-companion",
-  "version": "0.4.0",
+  "version": "0.5.0-beta.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,6 +15,7 @@
     "restore": "node scripts/restore.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1161.0",
     "pg": "8.23.1"
   }
 }

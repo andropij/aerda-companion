@@ -2,6 +2,7 @@ import {AsyncLocalStorage} from 'node:async_hooks';
 import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import pg from 'pg';
+import {tabletopSchema} from './tabletop.mjs';
 
 // Serialize writes for this small campaign, including across server instances.
 // Every transaction uses one connection; responses are sent only after COMMIT.
@@ -96,4 +97,5 @@ CREATE TABLE IF NOT EXISTS feedback(id TEXT PRIMARY KEY,user_id TEXT,kind TEXT,b
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT);
 CREATE INDEX IF NOT EXISTS sessions_user_idx ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS characters_owner_idx ON characters(owner);
+${tabletopSchema}
 `;
