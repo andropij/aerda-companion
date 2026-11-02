@@ -70,7 +70,7 @@ export function createTabletop(db){
    const roster=await rosterFor(r),state=JSON.parse(r.state),p={...(b.payload||{})};
    if(b.action==='roll')p.actor=u.name;
    if(p.assetId&&!await db.get('SELECT id FROM tabletop_assets WHERE id=? AND room_id=?',p.assetId,r.id))bad(400,'Карта не принадлежит этой комнате');
-   transition(state,b.action,p,{gm,userId:u.id,roster,id:randomUUID,rollDice:formula=>E.dice(formula,false,d=>randomInt(1,d+1)),rollInitiative:(t,c)=>c?E.rollTest(c.source,'initiative',null,'normal',d=>randomInt(1,d+1)).total:randomInt(1,21)+t.bonus});
+   transition(state,b.action,p,{gm,userId:u.id,roster,id:randomUUID,rollDice:formula=>E.dice(formula,false,d=>randomInt(1,d+1)),rollInitiative:(t,c)=>c?E.rollTest(c.source,'initiative',null,t.initiativeMode||'normal',d=>randomInt(1,d+1)).total:E.d20(t.bonus,t.initiativeMode||'normal',0,d=>randomInt(1,d+1)).total});
    r.state=JSON.stringify(state);
   }
   await db.run('UPDATE tabletop_rooms SET name=?,group_id=?,state=?,version=version+1 WHERE id=?',r.name,r.group_id,r.state,r.id);r.version++;

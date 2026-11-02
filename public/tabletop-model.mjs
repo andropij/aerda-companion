@@ -70,6 +70,8 @@ export function transition(state,action,p,{gm,userId,roster,id=()=>crypto.random
   if(characterId&&s.tokens.some(t=>t.characterId===characterId&&t!==current))bad(409,'Персонаж уже на сцене');
   const size=int(p.size??1,1,4),maxHp=c?.maxHp??int(p.maxHp,1,9999);
   const token={id:current?.id||id(),characterId,name:c?.name||str(p.name,60),size,x:int(p.x,0,s.cols-size),y:int(p.y,0,s.rows-size),visible:bool(p.visible),hp:c?.hp??int(p.hp,0,maxHp),maxHp,ac:c?.ac??int(p.ac,0,40),initiative:p.initiative===null?null:int(p.initiative,-30,100),bonus:int(p.bonus??0,-20,30)};
+  token.initiativeMode=p.initiativeMode||'normal';if(!['normal','advantage','disadvantage'].includes(token.initiativeMode))bad(400,'Режим инициативы не найден');
+  token.initiativeGroup=!characterId&&p.initiativeGroup?str(p.initiativeGroup,60):'';
   if(s.combat.round&&token.initiative===null)token.initiative=rollInitiative(token,c);
   if(current)Object.assign(current,token);else {s.tokens.push(token);if(s.combat.round)s.combat.order.push(token.id);}return;
  }
@@ -81,7 +83,12 @@ export function transition(state,action,p,{gm,userId,roster,id=()=>crypto.random
  }
  if(action==='deleteToken'){if(!s.tokens.some(t=>t.id===p.id))bad(404,'Фигурка не найдена');s.tokens=s.tokens.filter(t=>t.id!==p.id);cleanOrder(s);return;}
  if(action==='rollInitiative'){
-  for(const t of s.tokens)t.initiative=rollInitiative(t,roster.find(c=>c.id===t.characterId));return;
+  const groups=new Map();
+  for(const t of s.tokens){
+   const key=!t.characterId&&t.initiativeGroup,previous=key&&groups.get(key);
+   if(previous){if(previous.bonus!==t.bonus||previous.mode!==(t.initiativeMode||'normal'))bad(400,'Одинаковым противникам задайте одинаковые бонус и режим инициативы');t.initiative=previous.value;}
+   else {t.initiative=rollInitiative(t,roster.find(c=>c.id===t.characterId));if(key)groups.set(key,{value:t.initiative,bonus:t.bonus,mode:t.initiativeMode||'normal'});}
+  }return;
  }
  if(action==='startCombat'){
   if(!s.tokens.length||s.tokens.some(t=>t.initiative===null))bad(400,'Сначала задайте или бросьте инициативу всем участникам');

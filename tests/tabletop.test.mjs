@@ -42,6 +42,12 @@ test('JPEG uploads reject non-images, truncation, tiny and oversized dimensions'
  const jpeg=(width,height)=>Buffer.from([255,216,255,192,0,17,8,height>>8,height&255,width>>8,width&255,3,1,17,0,2,17,0,3,17,0,255,218,0,2,1,2,255,217]);
  assert.deepEqual(jpegInfo(jpeg(1024,768)),{width:1024,height:768});assert.throws(()=>jpegInfo(jpeg(64,64)),/256/);assert.throws(()=>jpegInfo(jpeg(5000,5000)),/4096/);assert.throws(()=>jpegInfo(Buffer.alloc(4*1024*1024)),/3 МБ/);
 });
+test('identical NPCs share initiative, surprise mode is explicit and late entrants join the order',()=>{
+ const {state,ctx,act}=fixture();let rolls=0;ctx.rollInitiative=()=>++rolls;
+ for(const name of ['Bandit A','Bandit B'])act('token',{name,hp:10,maxHp:10,ac:12,x:8,y:8,visible:true,size:1,initiative:null,initiativeGroup:'bandits',initiativeMode:'disadvantage'});
+ act('rollInitiative');const s=state.scenes[0];assert.equal(rolls,3);assert.equal(s.tokens[2].initiative,s.tokens[3].initiative);assert.equal(s.tokens[2].initiativeMode,'disadvantage');
+ act('startCombat');const oldTurn=s.combat.turnId;act('token',{name:'Late arrival',hp:10,maxHp:10,ac:12,x:9,y:9,visible:true,size:1,initiative:null});assert.equal(s.combat.order.at(-1),s.tokens.at(-1).id);assert.equal(s.combat.turnId,oldTurn);assert.equal(s.tokens.at(-1).initiative,4);
+});
 test('room ACL excludes unrelated GMs, enforces membership and strips private diary from all views',async()=>{
  const db=await openDatabase({filename:':memory:'});
  try{await db.exec(schema);for(const [id,role] of [['gm','gm'],['other','gm'],['player','player']])await db.run('INSERT INTO users(id,name,role,password) VALUES(?,?,?,?)',id,id,role,'unused');
