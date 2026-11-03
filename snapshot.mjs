@@ -10,6 +10,7 @@ export const tables = {
   character_group_members: ['gm_id','character_id','group_id'],
   tabletop_rooms: ['id','gm_id','group_id','name','state','version'],
   tabletop_assets: ['id','room_id','object_key','bytes','width','height'],
+  tabletop_library: ['id','owner_id','kind','name','folder','object_key','bytes','metadata','status'],
   notes: ['id','title','category','source','path','body','shared'],
   grants: ['note_id','user_id'],
   feedback: ['id','user_id','kind','body','time'],
@@ -25,6 +26,7 @@ export async function snapshot(db) {
 }
 
 export async function restore(db, data) {
+  if(data?.format==='aerda-database-1'&&data.tables&&!('tabletop_library' in data.tables))data={...data,tables:{...data.tables,tabletop_library:[]}};
   if(data?.format==='aerda-database-1'&&data.tables&&!('tabletop_rooms' in data.tables)&&!('tabletop_assets' in data.tables))data={...data,tables:{...data.tables,tabletop_rooms:[],tabletop_assets:[]}};
   // Pre-group backups remain restorable into an empty database.
   if(data?.format==='aerda-database-1'&&data.tables&&!('character_groups' in data.tables)&&!('character_group_members' in data.tables))data={...data,tables:{...data.tables,character_groups:[],character_group_members:[]}};

@@ -1,9 +1,11 @@
 import {randomUUID,randomInt} from 'node:crypto';
 import {initialTable,visibleTable,transition,reconcile,bad} from './public/tabletop-model.mjs';
 import * as E from './public/engine.mjs';
+import {createLibrary,librarySchema} from './tabletop-library.mjs';
 import {S3Client,PutObjectCommand,GetObjectCommand} from '@aws-sdk/client-s3';
 
 export const tabletopSchema=`
+${librarySchema}
 CREATE TABLE IF NOT EXISTS tabletop_rooms(id TEXT PRIMARY KEY,gm_id TEXT NOT NULL REFERENCES users(id),group_id TEXT REFERENCES character_groups(id) ON DELETE SET NULL,name TEXT NOT NULL,state TEXT NOT NULL,version INTEGER NOT NULL DEFAULT 1);
 CREATE INDEX IF NOT EXISTS tabletop_gm_idx ON tabletop_rooms(gm_id);
 CREATE TABLE IF NOT EXISTS tabletop_assets(id TEXT PRIMARY KEY,room_id TEXT NOT NULL REFERENCES tabletop_rooms(id) ON DELETE CASCADE,object_key TEXT NOT NULL,bytes INTEGER NOT NULL,width INTEGER NOT NULL,height INTEGER NOT NULL);
@@ -32,6 +34,7 @@ export function createTabletop(db){
  const configured=!!(bucket&&process.env.AWS_ENDPOINT_URL_S3&&process.env.AWS_ACCESS_KEY_ID&&process.env.AWS_SECRET_ACCESS_KEY);
  const s3=configured?new S3Client({region:process.env.AWS_REGION||'us-east-1',endpoint:process.env.AWS_ENDPOINT_URL_S3,forcePathStyle:true,credentials:{accessKeyId:process.env.AWS_ACCESS_KEY_ID,secretAccessKey:process.env.AWS_SECRET_ACCESS_KEY},requestChecksumCalculation:'WHEN_REQUIRED',responseChecksumValidation:'WHEN_REQUIRED',maxAttempts:2}):null;
  const listeners=new Set();
+ const library=createLibrary(db,{s3,bucket,roomFor,rosterFor});
  async function roomFor(u,id){
   const r=await db.get('SELECT * FROM tabletop_rooms WHERE id=?',id);if(!r)bad(404,'Комната не найдена');
   if(r.gm_id!==u.id&&!await db.get('SELECT c.id FROM characters c JOIN character_group_members m ON m.character_id=c.id WHERE c.owner=? AND m.group_id=? AND m.gm_id=? LIMIT 1',u.id,r.group_id,r.gm_id))bad(404,'Комната недоступна');
@@ -42,10 +45,13 @@ export function createTabletop(db){
   return rows.map(row=>{const c=E.normalize(JSON.parse(row.state)),d=E.derive(c);return {id:row.id,owner:row.owner,name:c.name,hp:c.hp,maxHp:d.maxHp,ac:d.ac,speed:d.speed,conditions:c.conditions,source:c};});
  }
  async function present(r,u){
-  const roster=await rosterFor(r),gm=r.gm_id===u.id;
-  return {id:r.id,name:r.name,groupId:r.group_id,version:r.version,isGM:gm,uploads:configured,state:visibleTable(JSON.parse(r.state),roster,gm,u.id),roster:gm?roster.map(({source,...c})=>c):roster.filter(c=>c.owner===u.id).map(({source,...c})=>c),assets:gm?await db.all('SELECT id,bytes,width,height FROM tabletop_assets WHERE room_id=?',r.id):[]};
+  const roster=await rosterFor(r),gm=r.gm_id===u.id,state=visibleTable(JSON.parse(r.state),roster,gm,u.id);
+  return {id:r.id,name:r.name,groupId:r.group_id,version:r.version,isGM:gm,uploads:configured,state,media:await library.visibleMedia(state),roster:gm?roster.map(({source,...c})=>c):roster.filter(c=>c.owner===u.id).map(({source,...c})=>c),assets:gm?await db.all('SELECT id,bytes,width,height FROM tabletop_assets WHERE room_id=?',r.id):[]};
  }
  async function api(u,path,method,b){
+  if(path==='/api/tabletop/library'&&method==='GET')return library.list(u);
+  const edit=path.match(/^\/api\/tabletop\/library\/([a-f0-9-]{36})$/);
+  if(edit&&method==='POST')return library.edit(u,edit[1],b);
   if(path==='/api/tabletop/rooms'){
    if(method==='GET'){
     const rooms=await db.all('SELECT DISTINCT r.id,r.name,r.gm_id,r.group_id FROM tabletop_rooms r LEFT JOIN character_group_members m ON m.group_id=r.group_id AND m.gm_id=r.gm_id LEFT JOIN characters c ON c.id=m.character_id WHERE r.gm_id=? OR c.owner=? ORDER BY r.name',u.id,u.id);
@@ -69,7 +75,8 @@ export function createTabletop(db){
   }else{
    const roster=await rosterFor(r),state=JSON.parse(r.state),p={...(b.payload||{})};
    if(b.action==='roll')p.actor=u.name;
-   if(p.assetId&&!await db.get('SELECT id FROM tabletop_assets WHERE id=? AND room_id=?',p.assetId,r.id))bad(400,'Карта не принадлежит этой комнате');
+   if(p.assetId&&!await db.get('SELECT id FROM tabletop_assets WHERE id=? AND room_id=?',p.assetId,r.id))await library.own({id:r.gm_id},p.assetId,'map');
+   if(p.imageId)await library.own({id:r.gm_id},p.imageId,'token');
    transition(state,b.action,p,{gm,userId:u.id,roster,id:randomUUID,rollDice:formula=>E.dice(formula,false,d=>randomInt(1,d+1)),rollInitiative:(t,c)=>c?E.rollTest(c.source,'initiative',null,t.initiativeMode||'normal',d=>randomInt(1,d+1)).total:E.d20(t.bonus,t.initiativeMode||'normal',0,d=>randomInt(1,d+1)).total});
    r.state=JSON.stringify(state);
   }
@@ -85,7 +92,7 @@ export function createTabletop(db){
   await db.transaction(async()=>{
    const r=await roomFor(u,roomId);if(r.gm_id!==u.id)bad(403,'Карты загружает мастер комнаты');
    if(Number((await db.get('SELECT count(*) n FROM tabletop_assets WHERE room_id=?',roomId)).n)>=30)bad(400,'Лимит комнаты: 30 загруженных карт');
-   if(Number((await db.get('SELECT coalesce(sum(bytes),0) n FROM tabletop_assets')).n)+bytes.length>400*1024*1024)bad(400,'Лимит карт приложения: 400 МБ');
+   if(Number((await db.get('SELECT coalesce(sum(bytes),0) n FROM tabletop_assets')).n)+Number((await db.get('SELECT coalesce(sum(bytes),0) n FROM tabletop_library')).n)+bytes.length>400*1024*1024)bad(400,'Лимит карт приложения: 400 МБ');
    await db.run('INSERT INTO tabletop_assets(id,room_id,object_key,bytes,width,height) VALUES(?,?,?,?,?,?)',id,roomId,key,bytes.length,dimensions.width,dimensions.height);
   });
   try{await s3.send(new PutObjectCommand({Bucket:bucket,Key:key,Body:bytes,ContentType:'image/jpeg'}),{abortSignal:AbortSignal.timeout(20000)});}
@@ -115,5 +122,5 @@ export function createTabletop(db){
    try{await db.transaction(async()=>{const current=await readSession(req);if(!current)bad(401,'Сессия закрыта');await roomFor(current,roomId);},{write:false});if(!res.write(': heartbeat\n\n'))res.end();}catch{res.end();}finally{checking=false;}
   },25000);timer.unref();
  }
- return {api,upload,asset,stream,broadcast,close(){for(const l of listeners)l.close();s3?.destroy();},reconcile};
+ return {api,upload,asset,stream,broadcast,library,close(){for(const l of listeners)l.close();s3?.destroy();},reconcile};
 }

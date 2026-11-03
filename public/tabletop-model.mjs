@@ -3,10 +3,11 @@ export const bad=(status,message)=>{throw Object.assign(Error(message),{status})
 const str=(v,max=80)=>{if(typeof v!=='string'||!v.trim()||v.trim().length>max)bad(400,`Текст: от 1 до ${max} символов`);return v.trim();};
 const int=(v,min,max)=>{if(!Number.isInteger(v)||v<min||v>max)bad(400,`Число: от ${min} до ${max}`);return v;};
 const bool=v=>{if(typeof v!=='boolean')bad(400,'Укажите видимость');return v;};
-export const initialTable=()=>({world:{assetId:null,locations:[]},scenes:[],activeSceneId:null,rolls:[]});
+export const initialTable=()=>({world:{assetId:null,locations:[],party:{name:'Отряд',x:3000,y:5500,imageId:null}},scenes:[],activeSceneId:null,rolls:[]});
 export const newScene=(id,name)=>({id,name,assetId:null,cols:24,rows:16,tokens:[],combat:{round:0,turnId:null,order:[]}});
 const sceneFor=(state,id)=>state.scenes.find(s=>s.id===id)||bad(404,'Сцена не найдена');
 export function reconcile(state,roster){
+ state.world.party??={name:'Отряд',x:3000,y:5500,imageId:null};
  const ids=new Set(roster.map(c=>c.id));
  for(const s of state.scenes){s.tokens=s.tokens.filter(t=>!t.characterId||ids.has(t.characterId));cleanOrder(s);}
  return state;
@@ -35,6 +36,8 @@ export function transition(state,action,p,{gm,userId,roster,id=()=>crypto.random
  if(!['moveToken','roll'].includes(action)&&!gm)bad(403,'Этим управляет мастер');
  reconcile(state,roster);
  const requireAsset=v=>{if(v!==null&&(typeof v!=='string'||!/^[a-f0-9-]{36}$/.test(v)))bad(400,'Карта не найдена');return v;};
+ if(action==='moveParty'){state.world.party.x=int(p.x,0,10000);state.world.party.y=int(p.y,0,10000);return;}
+ if(action==='partySettings'){state.world.party.name=str(p.name,60);state.world.party.imageId=requireAsset(p.imageId??null);return;}
  if(action==='worldMap'){state.world.assetId=requireAsset(p.assetId);return;}
  if(action==='location'){
   const current=state.world.locations.find(l=>l.id===p.id);
@@ -70,6 +73,7 @@ export function transition(state,action,p,{gm,userId,roster,id=()=>crypto.random
   if(characterId&&s.tokens.some(t=>t.characterId===characterId&&t!==current))bad(409,'Персонаж уже на сцене');
   const size=int(p.size??1,1,4),maxHp=c?.maxHp??int(p.maxHp,1,9999);
   const token={id:current?.id||id(),characterId,name:c?.name||str(p.name,60),size,x:int(p.x,0,s.cols-size),y:int(p.y,0,s.rows-size),visible:bool(p.visible),hp:c?.hp??int(p.hp,0,maxHp),maxHp,ac:c?.ac??int(p.ac,0,40),initiative:p.initiative===null?null:int(p.initiative,-30,100),bonus:int(p.bonus??0,-20,30)};
+  token.imageId=requireAsset(p.imageId===undefined?(current?.imageId||null):p.imageId);
   token.initiativeMode=p.initiativeMode||'normal';if(!['normal','advantage','disadvantage'].includes(token.initiativeMode))bad(400,'Режим инициативы не найден');
   token.initiativeGroup=!characterId&&p.initiativeGroup?str(p.initiativeGroup,60):'';
   if(s.combat.round&&token.initiative===null)token.initiative=rollInitiative(token,c);

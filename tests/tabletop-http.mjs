@@ -5,6 +5,11 @@ export async function tabletopHTTP(req,gm,p,characterId,groupId,base){
  assert.equal((await req('/api/tabletop/rooms',{name:'Denied'},gm,{'x-csrf-token':'bad'})).status,403);
  const created=await req('/api/tabletop/rooms',{name:'QA shared table',groupId},gm);assert.equal(created.status,200,JSON.stringify(created.json));let room=created.json;
  const path='/api/tabletop/rooms/'+room.id;
+ assert.equal((await req('/api/tabletop/library',undefined,p)).status,403);
+ assert.equal((await req('/api/tabletop/library',undefined,gm)).status,200);
+ assert.equal((await req(path+'/action',{version:room.version,action:'moveParty',payload:{x:2500,y:7400}},p)).status,403);
+ const moved=await req(path+'/action',{version:room.version,action:'moveParty',payload:{x:2500,y:7400}},gm);assert.equal(moved.status,200);room=moved.json;
+ assert.deepEqual((await req(path,undefined,p)).json.state.world.party,{name:'Отряд',x:2500,y:7400,imageId:null});
  assert.equal((await req(path,undefined,p)).status,200);
  assert.equal((await req(path,undefined,p)).json.isGM,false);
  const act=async(action,payload={})=>{const r=await req(path+'/action',{version:room.version,action,payload},gm);assert.equal(r.status,200,JSON.stringify(r.json));room=r.json;return r;};

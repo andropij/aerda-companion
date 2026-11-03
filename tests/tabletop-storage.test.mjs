@@ -22,3 +22,21 @@ test('private map storage: JPEG upload, exact download, hidden asset ACL and cle
   tt?.close();client.destroy();await db.close();
  }
 });
+
+test('master library S3: streamed map, exact private tile ranges and transparent token', {skip:process.env.AERDA_VERIFY_MAP_STORAGE!=='1',timeout:90000},async()=>{
+ assert.ok(process.env.AWS_ENDPOINT_URL_S3?.includes('br-lively-poetry-b8i9ht0q.'));
+ const {Readable}=await import('node:stream'),{default:sharp}=await import('sharp');
+ const db=await openDatabase({filename:':memory:'});let tt;const client=new S3Client({region:process.env.AWS_REGION,endpoint:process.env.AWS_ENDPOINT_URL_S3,forcePathStyle:true,credentials:{accessKeyId:process.env.AWS_ACCESS_KEY_ID,secretAccessKey:process.env.AWS_SECRET_ACCESS_KEY},maxAttempts:1});
+ try{
+  await db.exec(schema);await db.run('INSERT INTO users(id,name,role,password) VALUES(?,?,?,?)','gm','QA','gm','unused');tt=createTabletop(db);const u={id:'gm',role:'gm'};
+  const png=await sharp({create:{width:1300,height:700,channels:4,background:{r:120,g:180,b:140,alpha:.6}}}).png().toBuffer();
+  const request=()=>Object.assign(Readable.from([png]),{headers:{'content-type':'image/png','content-length':String(png.length)}});
+  const map=await tt.library.upload(u,'map','QA tiles','QA',request());assert.equal(map.width,1300);
+  const tile=await tt.library.read(u,map.id,null,'1/1_0');assert.equal((await sharp(tile.bytes).metadata()).width,276);
+  await assert.rejects(tt.library.read({id:'outsider'},map.id,null,'preview'),e=>e.status===404);
+  const token=await tt.library.upload(u,'token','QA token','QA',request());const art=await tt.library.read(u,token.id,null,'preview');assert.equal(art.mime,'image/webp');assert.equal((await sharp(art.bytes).metadata()).hasAlpha,true);
+ }finally{
+  for(const a of await db.all('SELECT object_key,kind FROM tabletop_library'))for(const part of a.kind==='map'?['preview','tiles']:['preview'])await client.send(new DeleteObjectCommand({Bucket:process.env.AERDA_MAP_BUCKET,Key:a.object_key+'/'+part}));
+  tt?.close();client.destroy();await db.close();
+ }
+});

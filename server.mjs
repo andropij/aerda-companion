@@ -260,7 +260,7 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self' https://forms.yandex.ru https://forms.yandex.com https://cloud.yandex.ru; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
   try {
     const path=new URL(req.url,'http://localhost').pathname,method=req.method;
-    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.5.0-beta.1'})); return; }
+    if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.5.0-beta.2'})); return; }
     if (path.startsWith('/api/')) {
       if (!['GET','POST'].includes(method)) fail(405,'Метод не поддерживается');
       if (method!=='GET' && req.headers.origin) {
@@ -269,6 +269,15 @@ const server=http.createServer(async(req,res)=>{
       }
       const stream=path.match(/^\/api\/tabletop\/rooms\/([a-f0-9-]{36})\/events$/);
       if(stream&&method==='GET'){await tabletop.stream(req,res,session,stream[1]);return;}
+      const media=path.match(/^\/api\/tabletop\/media\/([a-f0-9-]{36})\/(preview|[0-9]{1,2}\/[0-9]{1,3}_[0-9]{1,3})$/);
+      if((media&&method==='GET')||(path==='/api/tabletop/library/upload'&&method==='POST')){
+        const u=await session(req);if(!u)fail(401,'Войдите в приложение');
+        const query=new URL(req.url,'http://localhost').searchParams;
+        if(media){const data=await tabletop.library.read(u,media[1],query.get('room'),media[2]);res.writeHead(200,{'Content-Type':data.mime,'Cache-Control':'private, no-cache','Content-Length':data.bytes.length});res.end(data.bytes);return;}
+        if(req.headers['x-csrf-token']!==u.csrf)fail(403,'Сессия устарела. Обновите страницу.');
+        rate('library:'+u.id,20);req.setTimeout(180000);const result=await tabletop.library.upload(u,query.get('kind'),query.get('name'),query.get('folder')||'',req);
+        tabletop.broadcast();send(res,reply(result,201));return;
+      }
       const asset=path.match(/^\/api\/tabletop\/assets\/([a-f0-9-]{36})$/);
       const upload=path.match(/^\/api\/tabletop\/rooms\/([a-f0-9-]{36})\/upload$/);
       if((asset&&method==='GET')||(upload&&method==='POST')){
@@ -302,6 +311,6 @@ const server=http.createServer(async(req,res)=>{
     else res.end();
   }
 });
-server.requestTimeout=15000;server.headersTimeout=10000;
+server.requestTimeout=180000;server.headersTimeout=10000;
 server.listen(PORT,process.env.HOST||'0.0.0.0',()=>console.log(`Аэрда запущена на порту ${server.address().port}; хранилище: ${db.kind}`));
 process.on('SIGTERM',()=>{tabletop.close();server.close(()=>{db.close().then(()=>process.exit(0),()=>process.exit(1));});});
