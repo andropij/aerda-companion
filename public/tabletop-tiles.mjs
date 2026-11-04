@@ -14,7 +14,7 @@ export function mountTiles({viewport,board,layer,media,url}){
     const key=`${level}/${x}_${y}`;wanted.add(key);if(images.has(key))continue;
     const image=document.createElement('img');image.alt='';image.draggable=false;image.decoding='async';
     image.style.cssText=`left:${100*x*size/w}%;top:${100*y*size/h}%;width:${100*Math.min(size,w-x*size)/w}%;height:${100*Math.min(size,h-y*size)/h}%`;
-    image.dataset.tileKey=key;image.src=url(key);image.onerror=()=>image.remove();layer.append(image);images.set(key,image);
+    image.dataset.tileKey=key;image.onerror=()=>{image.remove();images.delete(key);};image.src=url(key);layer.append(image);images.set(key,image);
    }
   for(const [key,image]of images)if(!wanted.has(key)){image.remove();images.delete(key);}
  }

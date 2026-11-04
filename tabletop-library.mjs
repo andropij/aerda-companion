@@ -49,8 +49,13 @@ export function createLibrary(db,{s3,bucket,roomFor,rosterFor}){
    return {...publicMedia({id,kind,metadata:JSON.stringify(prepared.metadata)}),name,folder,bytes:prepared.bytes};
   }catch(e){if(e.status)throw e;bad(503,'Не удалось сохранить изображение. Повтори загрузку.');}
   finally{
-   if(reserved&&!stored){for(const part of ['preview','tiles'])await s3.send(new DeleteObjectCommand({Bucket:bucket,Key:key+'/'+part}),{abortSignal:AbortSignal.timeout(15000)}).catch(()=>{});await db.transaction(()=>db.run('DELETE FROM tabletop_library WHERE id=?',id));}
-   if(prepared?.dir)await rm(prepared.dir,{recursive:true,force:true});if(dir)await rm(dir,{recursive:true,force:true});processing=false;
+   try{
+    if(reserved&&!stored){for(const part of ['preview','tiles'])await s3.send(new DeleteObjectCommand({Bucket:bucket,Key:key+'/'+part}),{abortSignal:AbortSignal.timeout(15000)}).catch(()=>{});await db.transaction(()=>db.run('DELETE FROM tabletop_library WHERE id=?',id));}
+   }finally{
+    try{if(prepared?.dir)await rm(prepared.dir,{recursive:true,force:true});}finally{
+     try{if(dir)await rm(dir,{recursive:true,force:true});}finally{processing=false;}
+    }
+   }
   }
  }
  async function authorize(u,id,roomId){

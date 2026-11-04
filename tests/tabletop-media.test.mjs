@@ -69,6 +69,9 @@ test('library upload streams, stores two bounded objects, serves ranges, and cle
  const tile=await lib.read(u,map.id,null,'1/1_0');assert.equal((await sharp(tile.bytes).metadata()).width,776);
  await assert.rejects(lib.read(u,map.id,null,'14/99_99'),e=>e.status===404);
  fail=true;await assert.rejects(lib.upload(u,'map','Failure','',request()),e=>e.status===503);assert.equal((await db.get('SELECT count(*) n FROM tabletop_library')).n,1);assert.equal(objects.size,2);
+ // A failed cleanup must release the processing lock too.
+ const originalRun=db.run.bind(db);db.run=async(sql,...params)=>{if(sql.startsWith('DELETE FROM tabletop_library'))throw Error('cleanup unavailable');return originalRun(sql,...params);};
+ try{await assert.rejects(lib.upload(u,'map','Cleanup failure','',request()),/cleanup unavailable/);}finally{db.run=originalRun;}
  fail=false;const token=await lib.upload(u,'token','Token','',request());assert.equal(token.kind,'token');
  }finally{await db.close();}
 });

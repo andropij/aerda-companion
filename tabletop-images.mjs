@@ -12,6 +12,11 @@ export const imageOptions={limitInputPixels:160000000,limitInputChannels:4,seque
 export async function prepareMedia(input,kind){
  const dir=await mkdtemp(join(tmpdir(),'aerda-image-'));
  try{
+  let header;
+  if(typeof input==='string'){const file=await open(input,'r');try{header=Buffer.alloc(32);const r=await file.read(header,0,32,0);header=header.subarray(0,r.bytesRead);}finally{await file.close();}}
+  else header=Buffer.from(input).subarray(0,32);
+  const png=header.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),jpeg=header[0]===255&&header[1]===216&&header[2]===255,webp=header.toString('ascii',0,4)==='RIFF'&&header.toString('ascii',8,12)==='WEBP';
+  if(!png&&!jpeg&&!webp)bad(400,'Нужна картинка PNG, JPEG или WebP');
   const m=await sharp(input,imageOptions).metadata();
   if(!['jpeg','png','webp'].includes(m.format)||m.pages>1)bad(400,'Нужна статичная картинка PNG, JPEG или WebP');
   const min=kind==='token'?32:256;
