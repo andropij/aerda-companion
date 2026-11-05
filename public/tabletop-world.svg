@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<defs><pattern id="water" width="50" height="40" patternUnits="userSpaceOnUse"><path d="M5 20q10-6 20 0t20 0" fill="none" stroke="#95a99e" stroke-width="1" opacity=".35"/></pattern><pattern id="forest" width="32" height="38" patternUnits="userSpaceOnUse"><path d="m16 3-11 19h7l-8 12h24l-8-12h7Z" fill="#667b59" opacity=".55"/></pattern><filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#142c26" flood-opacity=".25"/></filter></defs>
+<path fill="#a1b5a7" d="M0 0h1500v1000H0z"/><path fill="url(#water)" d="M0 0h1500v1000H0z"/>
+<path d="m-20 90 140-35 120 60 85-45 150 50 130-50 110 60 130-75 160 50 85-50 180 70 10 110-80 45 20 90-120 65-65 70 60 90-65 65-120 25-90 100-110-5-110 130-70-20-35 60-130-60-45 40-90-30-50-100-100-45-35-100-110-40-20-125 35-100Z" fill="#d4cfad" stroke="#ede1be" stroke-width="7" filter="url(#shadow)"/>
+<path d="m180 180 230-15 130 70-55 220-140 25-150-95Z M650 530l180-75 180 90-95 170-150-35Z" fill="url(#forest)"/>
+<g fill="#b1ae8e" stroke="#8f957a" stroke-width="2"><path d="m595 285 65-150 70 145-65-50Z M690 270l60-135 80 150-80-50Z M775 320l80-165 100 180-100-70Z M490 650l55-100 65 120-60-45Z M430 690l65-120 60 150-65-65Z"/></g>
+<g fill="#e9dfbd"><path d="m631 201 29-66 35 72-30-14-15 20Z M721 200l29-65 35 65-33-8Z M824 220l31-65 40 72-35-13Z"/></g>
+<path d="M780 300q-140 60-110 160t-110 80-60 90 75 110-20 110" fill="none" stroke="#7c9d95" stroke-width="12"/><path d="M780 300q-140 60-110 160t-110 80-60 90 75 110-20 110" fill="none" stroke="#b3c7b9" stroke-width="4"/>
+<path d="M245 575q110-45 190-155t240-30 285-85 M435 420q30 135 180 230t240-30" fill="none" stroke="#9c8c65" stroke-width="4" stroke-dasharray="9 9"/>
+<g stroke="#60746a" fill="none" opacity=".65"><circle cx="1300" cy="780" r="85"/><circle cx="1300" cy="780" r="65"/><path d="m1300 670 15 95 95 15-95 15-15 95-15-95-95-15 95-15Z"/><path d="m1300 670-15 95 15 15Z" fill="#60746a"/></g><text x="1300" y="652" fill="#415e53" text-anchor="middle" font-family="Georgia,serif" font-size="25">С</text>
+<path d="M45 945h310m-310-8v16m155-16v16m155-16v16" stroke="#687962" stroke-width="2"/><text x="45" y="920" fill="#687962" font-family="Georgia,serif" font-size="18">Карта для нового приключения</text></svg>
