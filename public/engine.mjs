@@ -70,6 +70,17 @@ case 'roll':result=rollTest(c,v.type,v.key,v.mode,rng);message=v.type==='initiat
 case 'dice':result=dice(v.formula,!!v.critical,rng);message='Бросок костей';break;
 case 'damage':result=damage(c,v.amount,v.type,!!v.critical,v.damageType);message=`Получено ${result.taken} урона${result.absorbed?` · временные хиты поглотили ${result.absorbed}`:''}${result.concentrationDC?` · концентрация СЛ ${result.concentrationDC}`:''}${result.massive?' · мгновенная смерть':''}`;break;
 case 'heal':result={gained:heal(c,v.amount)};message=`Восстановлено ${result.gained} хитов`;break;
+case 'revive': {
+  if(c.deaths.failure<3)throw Error('Персонаж жив');
+  const amount=v.amount;
+  if(!Number.isInteger(amount)||amount<1||amount>d.maxHp)throw Error(`Укажите целое число хитов от 1 до ${d.maxHp}`);
+  c.hp=amount;
+  c.deaths={success:0,failure:0};
+  c.conditions=c.conditions.filter(id=>id!=='unconscious');
+  c.unconsciousFromZero=false;
+  message=`Мастер воскресил персонажа · ${amount} ХП`;
+  break;
+}
 case 'temp':{const amount=num(v.amount,0,1000);if(amount>c.temp){c.temp=amount;c.tempSource='';}}message=`Временные хиты: ${c.temp} (не складываются)`;break;
 case 'originMagic':if(!c.origin?.magic)throw Error('Нет заклинания предыстории');if((c.used.originMagic||0)>=1)throw Error('Бесплатное применение уже потрачено');if(d.incapacitated||d.untrainedArmor||X.raging(c))throw Error('Сейчас нельзя колдовать');c.used.originMagic=1;message='Бесплатное применение заклинания предыстории отмечено';break;
 case 'originLuck':if(!c.feats.includes('lucky'))throw Error('Нет черты Везучий');if((c.used.lucky||0)>=d.p)throw Error('Очки везения закончились');c.used.lucky=(c.used.lucky||0)+1;message='Очко везения потрачено. Выбери соответствующий режим броска.';break;

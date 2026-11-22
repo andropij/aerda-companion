@@ -172,6 +172,7 @@ async function api(req,path,method,b) {
       if(deleted.changes!==1)fail(409,'Персонаж изменился. Обновите список и повторите удаление.');
       return reply({ok:true,id:row.id});
     }
+    if(b.kind==='revive'&&u.role!=='gm')fail(403,'Воскрешать персонажей может только мастер.');
     if(foreign&&['noteAdd','noteDelete','undoLevel'].includes(b.kind))fail(403,'Личный дневник и отмена действий доступны только владельцу.');
     let c=E.normalize(JSON.parse(row.state)),result,undo=null,uv=null;
     if (b.kind==='undoLevel') {

@@ -79,6 +79,27 @@ for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'
  assert.equal((await req(path,{kind:'edit',version:c.version,payload:{stats:{...c.character.stats,str:30}}},p)).status,400);
  assert.equal((await req('/api/characters',{...creation(),cart:{plate:1}},p)).status,400);
  assert.equal((await req('/api/characters',{...creation(),classSkills:[]},p)).status,400);
+ // Only the GM can revive a dead character, including a character owned by a player.
+ const dead=await req(path,{kind:'damage',version:c.version,payload:{amount:1000}},p);
+ assert.equal(dead.status,200);
+ assert.equal(dead.json.character.hp,0);
+ assert.equal(dead.json.character.deaths.failure,3);
+ const revive=(actor,amount,version=dead.json.version)=>req(path,{kind:'revive',version,payload:{amount}},actor);
+ assert.equal((await revive(p,1)).status,403);
+ assert.equal((await revive(gm,0)).status,400);
+ assert.equal((await revive(gm,1000)).status,400);
+ assert.equal((await revive(gm,1.5)).status,400);
+ const revived=await revive(gm,2);
+ assert.equal(revived.status,200);
+ assert.equal(revived.json.character.hp,2);
+ assert.deepEqual(revived.json.character.deaths,{success:0,failure:0});
+ assert.ok(!revived.json.character.conditions.includes('unconscious'));
+ assert.ok(revived.json.character.conditions.includes('prone'));
+ assert.equal((await revive(gm,2)).status,409);
+ assert.equal((await revive(gm,2,revived.json.version)).status,400);
+ c=(await req('/api/characters/'+c.character.id,undefined,p)).json;
+ assert.equal(c.character.hp,2);
+ assert.equal(c.character.notes[0].body,'PRIVATE_DIARY_QA');
  // Creation is atomic, owner-scoped and bounded even across concurrent tabs.
  assert.equal((await req('/api/characters',{class:'fighter',name:'Incomplete'},p)).status,400);
  const slotRace=await Promise.all([req('/api/characters',creation('Slot A'),p),req('/api/characters',creation('Slot B'),p)]);
