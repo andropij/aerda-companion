@@ -1,3 +1,4 @@
+import {storyAssets} from './public/dungeon-model.mjs';
 import {randomUUID,randomInt} from 'node:crypto';
 import {initialTable,visibleTable,transition,reconcile,bad} from './public/tabletop-model.mjs';
 import * as E from './public/engine.mjs';
@@ -67,17 +68,34 @@ export function createTabletop(db){
   const r=await roomFor(u,match[1]);
   if(method==='GET'&&!match[2])return present(r,u);
   if(method!=='POST'||!match[2])bad(405,'Метод не поддерживается');
-  if(b.version!==r.version)bad(409,'Стол уже изменился. Получены свежие данные; повторите действие.');
+  // Concurrent votes may share a version. The turn nonce guards against stale exits.
+  const vote=match[2]==='action'&&b.action==='storyChoose'&&r.gm_id!==u.id&&Number.isInteger(b.version)&&b.version<r.version;
+  if(b.version!==r.version&&!vote)bad(409,'Стол уже изменился. Получены свежие данные; повторите действие.');
   const gm=r.gm_id===u.id;
   if(match[2]==='settings'){
    if(!gm)bad(403,'Только мастер комнаты');
-   r.name=roomName(b.name);r.group_id=await group(u,b.groupId);
+   r.name=roomName(b.name);
+   const nextGroup=await group(u,b.groupId);
+   if(nextGroup!==r.group_id){
+    const state=JSON.parse(r.state);
+    if(state.dungeon){
+     if(state.dungeon.mode==='battle')state.activeSceneId=null;
+     Object.assign(state.dungeon,{votes:[],history:[],turn:null,mode:'idle',event:false});
+     r.state=JSON.stringify(state);
+    }
+   }
+   r.group_id=nextGroup;
   }else{
    const roster=await rosterFor(r),state=JSON.parse(r.state),p={...(b.payload||{})};
    if(b.action==='roll')p.actor=u.name;
    if(p.assetId&&!await db.get('SELECT id FROM tabletop_assets WHERE id=? AND room_id=?',p.assetId,r.id))await library.own({id:r.gm_id},p.assetId,'map');
    if(p.imageId)await library.own({id:r.gm_id},p.imageId,'token');
    transition(state,b.action,p,{gm,userId:u.id,roster,id:randomUUID,rollDice:formula=>E.dice(formula,false,d=>randomInt(1,d+1)),rollInitiative:(t,c)=>c?E.rollTest(c.source,'initiative',null,t.initiativeMode||'normal',d=>randomInt(1,d+1)).total:E.d20(t.bonus,t.initiativeMode||'normal',0,d=>randomInt(1,d+1)).total});
+   if(b.action==='storyRoom'||b.action==='storySettings'){
+    const d=state.dungeon;
+    const page=b.action==='storySettings'?d:p.id?d.rooms.find(x=>x.id===p.id):d.rooms.at(-1);
+    for(const [mediaId,kind] of [...storyAssets(page),...storyAssets(page.event)])await library.own(u,mediaId,kind);
+   }
    r.state=JSON.stringify(state);
   }
   await db.run('UPDATE tabletop_rooms SET name=?,group_id=?,state=?,version=version+1 WHERE id=?',r.name,r.group_id,r.state,r.id);r.version++;

@@ -163,7 +163,12 @@ for (const storage of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'
  await stop();
  if(storage==='postgres'){dir=await mkdtemp(join(tmpdir(),'aerda-new-instance-'));dirs.push(dir);}
  await start();assert.equal((await req('/api/gm/dashboard',undefined,gm)).json.memberships.find(m=>m.character_id===c.character.id).group_id,otherGroup.id);assert.equal((await req('/api/session',undefined,gm)).json.user.id,gm.json.user.id);
- assert.equal((await req('/api/tabletop/rooms/'+tabletopId,undefined,p)).json.state.scenes[0].combat.round,2);
+ const restoredTable=(await req('/api/tabletop/rooms/'+tabletopId,undefined,p)).json.state;
+ assert.equal(restoredTable.scenes[0].combat.round,2);
+ assert.equal(restoredTable.story.mode,'battle');
+ assert.equal(restoredTable.story.event.description,'Bell');
+ assert.equal(restoredTable.story.history[0].description,'Read this');
+ assert.ok(!JSON.stringify(restoredTable).includes('PRIVATE_NOTES'));
  assert.deepEqual((await req(barbPath,undefined,gm)).json.character,savedBarbarian);
  assert.deepEqual((await req(monkPath,undefined,p)).json.character,savedMonk);
  const relog=await req('/api/login',{id:alias,password});assert.equal(relog.status,200);const persisted=(await req('/api/characters/'+c.character.id,undefined,relog)).json;assert.equal(persisted.character.notes[0].body,'PRIVATE_DIARY_QA');

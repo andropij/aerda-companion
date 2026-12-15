@@ -57,6 +57,19 @@ test('master library is private across owners and rooms; hidden token art stays 
  room=await tt.api(gm,path+'/action','POST',{version:room.version,action:'showScene',payload:{sceneId}});
  assert.ok(!(await tt.api(p,path,'GET',{})).media.some(a=>a.id===uuid(1)));await assert.rejects(tt.library.read(p,uuid(1),room.id,'preview'),e=>e.status===404);
  const token=room.state.scenes[0].tokens[0];room=await tt.api(gm,path+'/action','POST',{version:room.version,action:'token',payload:{...token,sceneId,visible:true}});assert.ok((await tt.api(p,path,'GET',{})).media.some(a=>a.id===uuid(1)));
+ for(const [n,owner] of [[4,'gm'],[5,'other']])await db.run('INSERT INTO tabletop_library(id,owner_id,kind,name,folder,object_key,bytes,metadata) VALUES(?,?,?,?,?,?,?,?)',uuid(n),owner,'audio','Voice','Secret folder','test/'+n,840,JSON.stringify({mime:'audio/mpeg',tiled:false}));
+ const page={name:'Room',description:'Public',exits:[]};
+ const story=(action,payload)=>tt.api(gm,path+'/action','POST',{version:room.version,action,payload});
+ await assert.rejects(story('storyRoom',{...page,voice:uuid(5)}),e=>e.status===400);
+ await assert.rejects(story('storyRoom',{...page,art:uuid(4)}),e=>e.status===400);
+ room=await story('storyRoom',{...page,event:{name:'Bell',voice:uuid(4)}});
+ room=await story('storyStart',{id:room.state.dungeon.rooms[0].id});
+ assert.ok(!JSON.stringify(await tt.api(p,path,'GET',{})).includes(uuid(4)));
+ await assert.rejects(tt.library.read(p,uuid(4),room.id,'preview'),e=>e.status===404);
+ room=await story('storyEvent',{turn:room.state.story.turn});
+ assert.ok((await tt.api(p,path,'GET',{})).media.some(a=>a.id===uuid(4)));
+ room=await story('storyStop',{});
+ await assert.rejects(tt.library.read(p,uuid(4),room.id,'preview'),e=>e.status===404);
  await db.run('DELETE FROM character_group_members WHERE character_id=?',hero.id);await assert.rejects(tt.library.read(p,uuid(1),room.id,'preview'),e=>e.status===404);
  }finally{tt?.close();await db.close();}
 });
@@ -73,5 +86,16 @@ test('library upload streams, stores two bounded objects, serves ranges, and cle
  const originalRun=db.run.bind(db);db.run=async(sql,...params)=>{if(sql.startsWith('DELETE FROM tabletop_library'))throw Error('cleanup unavailable');return originalRun(sql,...params);};
  try{await assert.rejects(lib.upload(u,'map','Cleanup failure','',request()),/cleanup unavailable/);}finally{db.run=originalRun;}
  fail=false;const token=await lib.upload(u,'token','Token','',request());assert.equal(token.kind,'token');
+ const mp3=Buffer.alloc(417*2);for(const offset of [0,417])mp3.set([255,251,144,0],offset);
+ const audio=(data,size=data.length)=>Object.assign(Readable.from([data]),{headers:{'content-type':'audio/mpeg','content-length':String(size)}});
+ await assert.rejects(lib.upload(u,'audio','Oversize','',audio(mp3,12*1024*1024+1)),e=>e.status===413);
+ await assert.rejects(lib.upload(u,'audio','Not music','',audio(png)),e=>e.status===400);
+ await assert.rejects(lib.upload(u,'audio','Incomplete','',audio(mp3.subarray(0,421))),e=>e.status===400);
+ const voice=await lib.upload(u,'audio','Voice','',audio(mp3));assert.equal(voice.mime,'audio/mpeg');
+ assert.deepEqual((await lib.read(u,voice.id,null,'preview')).bytes,mp3);
+ const first=await lib.read(u,voice.id,null,'preview','bytes=0-1');
+ assert.equal(first.contentRange,'bytes 0-1/834');assert.deepEqual(first.bytes,mp3.subarray(0,2));
+ assert.equal((await lib.read(u,voice.id,null,'preview','bytes=-20')).contentRange,'bytes 814-833/834');
+ assert.equal((await lib.read(u,voice.id,null,'preview','bytes=834-')).unsatisfiable,true);
  }finally{await db.close();}
 });
