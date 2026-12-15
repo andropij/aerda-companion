@@ -37,6 +37,32 @@ export async function tabletopHTTP(req,gm,p,characterId,groupId,base){
  assert.equal((await req('/api/gm/groups/move',{characterId,groupId:'',expectedGroupId:groupId},gm)).status,200);assert.equal((await req(path,undefined,p)).status,404);
  assert.equal((await req('/api/gm/groups/move',{characterId,groupId,expectedGroupId:''},gm)).status,200);
  await act('roll',{formula:'2d6+3'});assert.ok(room.state.rolls[0].total>=5&&room.state.rolls[0].total<=15);
+ await act('storyRoom',{name:'PRIVATE_ROOM',description:'PRIVATE_HIDDEN',exits:[]});
+ const target=room.state.dungeon.rooms[0].id;
+ await act('storyRoom',{name:'Entry',description:'Read this',notes:'PRIVATE_NOTES',battle:sceneId,
+  exits:[{label:'Go',to:target}],event:{name:'PRIVATE_EVENT',description:'Bell'}});
+ const entry=room.state.dungeon.rooms[1].id;
+ await act('storyStart',{id:entry});
+ const opened=(await req(path,undefined,p)).json;
+ assert.doesNotMatch(JSON.stringify(opened),/PRIVATE_/);
+ assert.equal(opened.state.story.description,'Read this');assert.deepEqual(opened.state.scenes,[]);
+ const turn=opened.state.story.turn;
+ const vote={version:opened.version,action:'storyChoose',payload:{turn,exit:opened.state.story.exits[0].id}};
+ assert.equal((await req(path+'/action',{version:opened.version,action:'storyEvent',payload:{turn}},p)).status,403);
+ await act('roll',{formula:'1d20'});
+ // The roll changed the version but the doorway still belongs to the same turn.
+ const voted=await req(path+'/action',vote,p);assert.equal(voted.status,200);
+ assert.equal(voted.json.state.story.exits[0].mine,true);
+ room=(await req(path,undefined,gm)).json;assert.equal(room.state.story.exits[0].count,1);
+ await act('storyEvent',{turn});
+ assert.equal((await req(path+'/action',vote,p)).status,409);
+ await act('storyBattle',{turn:room.state.story.turn});
+ assert.equal((await req(path,undefined,p)).json.state.story.event.description,'Bell');
+ await act('storyStart',{id:entry,resume:true});
+ assert.equal((await req(path,undefined,p)).json.state.story.history.length,2);
+ // Leave the party on the same board for the server restart check.
+ await act('storyBattle',{turn:room.state.story.turn});
+ assert.equal((await req('/dungeon-demo.mjs')).status,404);
  assert.equal((await req('/tabletop-demo.html')).status,404);assert.equal((await req('/tabletop-review.html')).status,404);
  return room.id;
 }

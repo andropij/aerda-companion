@@ -1,3 +1,4 @@
+import {dungeonAction,pauseDungeon,storyView} from './dungeon-model.mjs';
 // Shared state transitions. The server supplies the authorized roster and role.
 export const bad=(status,message)=>{throw Object.assign(Error(message),{status});};
 const str=(v,max=80)=>{if(typeof v!=='string'||!v.trim()||v.trim().length>max)bad(400,`Текст: от 1 до ${max} символов`);return v.trim();};
@@ -19,6 +20,8 @@ function cleanOrder(s){
 }
 export function visibleTable(source,roster,gm,userId){
  const state=reconcile(structuredClone(source),roster);
+ state.story=storyView(state.dungeon,roster,userId);
+ if(!gm)delete state.dungeon;
  state.world.locations=state.world.locations.filter(l=>gm||l.visible).map(l=>({...l,sceneId:gm||l.sceneId===state.activeSceneId?l.sceneId:null}));
  state.scenes=state.scenes.filter(s=>gm||s.id===state.activeSceneId).map(s=>{
   s.tokens=s.tokens.filter(t=>gm||t.visible).map(t=>{
@@ -33,8 +36,9 @@ export function visibleTable(source,roster,gm,userId){
 }
 export function transition(state,action,p,{gm,userId,roster,id=()=>crypto.randomUUID(),rollInitiative,rollDice}){
  if(!p||typeof p!=='object'||Array.isArray(p))bad(400,'Некорректное действие');
- if(!['moveToken','roll'].includes(action)&&!gm)bad(403,'Этим управляет мастер');
+ if(!['moveToken','roll','storyChoose'].includes(action)&&!gm)bad(403,'Этим управляет мастер');
  reconcile(state,roster);
+ if(typeof action==='string'&&action.startsWith('story'))return dungeonAction(state,action,p,{gm,userId,roster,id});
  const requireAsset=v=>{if(v!==null&&(typeof v!=='string'||!/^[a-f0-9-]{36}$/.test(v)))bad(400,'Карта не найдена');return v;};
  if(action==='moveParty'){state.world.party.x=int(p.x,0,10000);state.world.party.y=int(p.y,0,10000);return;}
  if(action==='partySettings'){state.world.party.name=str(p.name,60);state.world.party.imageId=requireAsset(p.imageId??null);return;}
@@ -47,9 +51,9 @@ export function transition(state,action,p,{gm,userId,roster,id=()=>crypto.random
   const location={id:current?.id||id(),name:str(p.name),description:typeof p.description==='string'?p.description.trim().slice(0,2000):'',x:int(p.x,0,1000),y:int(p.y,0,1000),visible:bool(p.visible),sceneId:p.sceneId||null};
   if(current)Object.assign(current,location);else state.world.locations.push(location);return;
  }
- if(action==='deleteLocation'){if(!state.world.locations.some(l=>l.id===p.id))bad(404,'Локация не найдена');state.world.locations=state.world.locations.filter(l=>l.id!==p.id);return;}
+ if(action==='deleteLocation'){if(!state.world.locations.some(l=>l.id===p.id))bad(404,'Локация не найдена');if(state.dungeon?.locationId===p.id)state.dungeon.locationId=null;state.world.locations=state.world.locations.filter(l=>l.id!==p.id);return;}
  if(action==='createScene'){if(state.scenes.length>=20)bad(400,'В комнате уже 20 сцен');state.scenes.push(newScene(id(),str(p.name)));return;}
- if(action==='showScene'){if(p.sceneId!==null)sceneFor(state,p.sceneId);state.activeSceneId=p.sceneId;return;}
+ if(action==='showScene'){if(p.sceneId!==null)sceneFor(state,p.sceneId);pauseDungeon(state);state.activeSceneId=p.sceneId;return;}
  if(action==='roll'){
   const result=rollDice(str(p.formula,40));state.rolls.unshift({id:id(),name:str(p.actor,60),formula:result.formula,total:result.total,parts:result.parts,time:Date.now()});state.rolls=state.rolls.slice(0,30);return;
  }
@@ -61,6 +65,10 @@ export function transition(state,action,p,{gm,userId,roster,id=()=>crypto.random
  }
  if(action==='deleteScene'){
   if(p.confirm!==true)bad(400,'Подтвердите удаление сцены');
+  if(state.dungeon){
+   for(const r of state.dungeon.rooms)if(r.battle===s.id)r.battle=null;
+   if(state.dungeon.mode==='battle' && state.activeSceneId===s.id)state.dungeon.mode='explore';
+  }
   state.scenes=state.scenes.filter(x=>x!==s);if(state.activeSceneId===s.id)state.activeSceneId=null;
   for(const l of state.world.locations)if(l.sceneId===s.id)l.sceneId=null;return;
  }
