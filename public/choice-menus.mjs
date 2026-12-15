@@ -76,7 +76,7 @@ export function enhanceChoices(root = document) {
     const shell=document.createElement('span');shell.className='choice-suggestion';
     input.before(shell);shell.append(input);
     const button=makeTrigger('Выбрать: '+labelFor(input));
-    button.innerHTML='<span class="choice-chevron" aria-hidden="true">⌄</span>';
+    button.innerHTML='<span class="choice-chevron" aria-hidden="true"></span>';
     shell.append(button);singleButtons.set(input,button);
     button.addEventListener('click',e=>{e.preventDefault();openMenu(input,button,false);});
   }
@@ -84,7 +84,7 @@ export function enhanceChoices(root = document) {
     let button = singleButtons.get(select);
     if (!button?.isConnected) {
       button = makeTrigger(labelFor(select));
-      button.innerHTML = '<span class="choice-value"></span><span class="choice-chevron" aria-hidden="true">⌄</span>';
+      button.innerHTML = '<span class="choice-value"></span><span class="choice-chevron" aria-hidden="true"></span>';
       select.hidden = true;
       select.dataset.choiceNative = 'true';
       select.after(button);
@@ -119,7 +119,7 @@ export function enhanceChoices(root = document) {
     const selected = inputs.filter(i => i.checked);
     shell.innerHTML = `<div class="choice-chips">${selected.map(i => `<span>${escape(i.dataset.label || i.closest('label').textContent.trim())}</span>`).join('') || '<span class="choice-placeholder">Пока ничего не выбрано</span>'}</div>`;
     const button = makeTrigger('Выбрать: ' + title);
-    button.innerHTML = `<span class="choice-value">${selected.length?'Изменить выбор':'Выбрать варианты'}</span><span class="choice-count">${selected.length}${group.dataset.choiceLimit?'/'+group.dataset.choiceLimit:''}</span><span class="choice-chevron" aria-hidden="true">⌄</span>`;
+    button.innerHTML = `<span class="choice-value">${selected.length?'Изменить выбор':'Выбрать варианты'}</span><span class="choice-count">${selected.length}${group.dataset.choiceLimit?'/'+group.dataset.choiceLimit:''}</span><span class="choice-chevron" aria-hidden="true"></span>`;
     shell.append(button);
     group.hidden = true;
     group.after(shell);
@@ -131,11 +131,50 @@ function closeMenu(restore = true) {
   if (!current) return;
   const previous = current;
   current = null;
+  previous.controller.abort();
   previous.button.setAttribute('aria-expanded', 'false');
+  previous.button.removeAttribute('aria-controls');
+  previous.button.popoverTargetElement = null;
   previous.panel.remove();
   if (restore && previous.button.isConnected) previous.button.focus({preventScroll:true});
 }
+// A top-layer popover needs viewport coordinates even inside a scrolling dialog.
+function anchorMenu({panel, button, source, multiple, controller}) {
+  const viewport = window.visualViewport;
+  const margin = 10, gap = 6;
+  const position = () => {
+    const rect = (button.closest('.choice-suggestion') || button).getBoundingClientRect();
+    const left = (viewport?.offsetLeft ?? 0) + margin;
+    const top = (viewport?.offsetTop ?? 0) + margin;
+    const right = left + (viewport?.width ?? document.documentElement.clientWidth) - 2*margin;
+    const bottom = top + (viewport?.height ?? innerHeight) - 2*margin;
+    const editing = panel.querySelector('input:focus');
+    if (!editing && (rect.bottom < top || rect.top > bottom || !button.getClientRects().length)) return closeMenu(false);
+    const above = rect.top - gap - top, below = bottom - rect.bottom - gap;
+    const width = Math.min(right-left, Math.max(multiple ? 300 : 240, Math.min(rect.width, 420)));
+    const x = source.id === 'switcher' ? rect.right-width : rect.left;
+    panel.style.width = width+'px';
+    const limit = multiple ? 390 : 350;
+    // Leave room for the search, options and confirmation in landscape or above a keyboard.
+    const minHeight = Math.min(bottom-top, 110 + (multiple ? 54 : 0) + (panel.querySelector('input') ? 48 : 0));
+    const flip = below < limit && above > below;
+    const available = Math.min(limit, Math.max(minHeight, flip ? above : below));
+    panel.style.maxHeight = available+'px';
+    panel.style.left = Math.max(left, Math.min(x, right-width))+'px';
+    panel.style.top = flip ? 'auto' : Math.max(top, Math.min(rect.bottom+gap, bottom-available))+'px';
+    panel.style.bottom = flip ? innerHeight-Math.min(bottom, Math.max(top+available, rect.top-gap))+'px' : 'auto';
+  };
+  const {signal} = controller;
+  window.addEventListener('resize', position, {signal});
+  viewport?.addEventListener('resize', position, {signal});
+  viewport?.addEventListener('scroll', position, {signal});
+  document.addEventListener('scroll', event => {
+    if (!panel.contains(event.target)) position();
+  }, {capture:true, signal});
+  position();
+}
 function openMenu(source, button, multiple, previous = {}) {
+  if (current?.button === button) return closeMenu();
   closeMenu(false);
   const panel = document.createElement('div');
   panel.className = 'selection-menu';
@@ -146,21 +185,23 @@ function openMenu(source, button, multiple, previous = {}) {
   panel.setAttribute('aria-label', title);
   const entries = optionData(source, multiple);
   const searchable = entries.filter(e => e.value !== '').length > 10;
-  panel.classList.toggle('searchable',searchable);
-  const ctx = {source, button, multiple, panel, query:previous.query || '', root:source.closest('dialog') || document, title};
+  const ctx = {source, button, multiple, panel, controller:new AbortController(), query:previous.query || '', root:source.closest('dialog') || document, title};
   current = ctx;
-  panel.innerHTML = `<div class="selection-heading"><div><small>${multiple?'Можно выбрать несколько':'Выбор персонажа'}</small><h3>${escape(title)}</h3></div><button type="button" class="btn icon ghost selection-close" aria-label="Закрыть меню">×</button></div>${searchable?`<label class="selection-search"><span class="sr-only">Поиск: ${escape(title)}</span><input type="search" placeholder="Начни вводить название…" autocomplete="off" value="${escape(ctx.query)}"></label>`:''}<div class="selection-status" aria-live="polite"></div><div class="selection-options"></div>${multiple?'<div class="selection-footer"><button type="button" class="btn primary selection-done">Готово</button></div>':''}`;
+  const search = searchable ? `<label class="selection-search"><span class="sr-only">Поиск: ${escape(title)}</span><input type="search" placeholder="${source.id==='switcher'?'Найти персонажа…':'Найти вариант…'}" autocomplete="off" value="${escape(ctx.query)}"></label>` : '';
+  const status = `<span class="selection-status${multiple?'':' sr-only'}" aria-live="polite"></span>`;
+  panel.innerHTML = `${search}<div class="selection-options"></div>${multiple?`<div class="selection-footer">${status}<button type="button" class="btn primary selection-done">Готово</button></div>`:status}`;
   (source.closest('dialog') || document.body).append(panel);
   button.setAttribute('aria-expanded', 'true');
   button.setAttribute('aria-controls', panel.id);
+  button.popoverTargetElement = panel;
   const draw = () => {
     const filtered = entries.filter(e => normalize(e.label+' '+e.reason).includes(normalize(ctx.query)));
     const selected = entries.filter(e => e.selected).length;
-    panel.querySelector('.selection-status').textContent = multiple ? `Выбрано ${selected}${source.dataset.choiceLimit?' из '+source.dataset.choiceLimit:''} · найдено ${filtered.length}` : `Вариантов: ${filtered.length}`;
-    panel.querySelector('.selection-options').innerHTML = filtered.map(e => `<button type="button" class="selection-option ${e.selected?'selected':''}" data-value="${escape(e.value)}" ${multiple?`role="checkbox" aria-checked="${e.selected}"`:`aria-pressed="${e.selected}"`} ${e.disabled?'disabled':''}><span class="selection-mark" aria-hidden="true">${e.selected?'✓':multiple?'+':'→'}</span><span><strong>${escape(e.label)}</strong>${e.disabled?`<small>${escape(e.reason || 'Этот вариант сейчас недоступен')}</small>`:''}</span></button>`).join('') || '<p class="selection-empty">Ничего не найдено. Попробуй другое название.</p>';
+    const count = source.dataset.choiceLimit ? selected+' из '+source.dataset.choiceLimit : selected;
+    panel.querySelector('.selection-status').textContent = multiple ? `Выбрано: ${count}${ctx.query?' · найдено '+filtered.length:''}` : `Вариантов: ${filtered.length}`;
+    panel.querySelector('.selection-options').innerHTML = filtered.map(e => `<button type="button" class="selection-option ${e.selected?'selected':''}" data-value="${escape(e.value)}" ${multiple?`role="checkbox" aria-checked="${e.selected}"`:`aria-pressed="${e.selected}"`} ${e.disabled?'disabled':''}><span class="selection-mark" aria-hidden="true">${e.selected?'✓':multiple?'+':''}</span><span><strong>${escape(e.label)}</strong>${e.disabled?`<small>${escape(e.reason || 'Этот вариант сейчас недоступен')}</small>`:''}</span></button>`).join('') || '<p class="selection-empty">Ничего не найдено. Попробуй другое название.</p>';
   };
   draw();
-  panel.querySelector('.selection-close').onclick = () => closeMenu();
   if (multiple) panel.querySelector('.selection-done').onclick = () => closeMenu();
   panel.querySelector('input')?.addEventListener('input', e => {ctx.query=e.target.value;draw();});
   panel.addEventListener('keydown', e => {
@@ -198,11 +239,15 @@ function openMenu(source, button, multiple, previous = {}) {
       else nextButton.focus({preventScroll:true});
     });
   });
-  panel.addEventListener('toggle', e => {if(e.newState==='closed'&&current===ctx)closeMenu();});
+  panel.addEventListener('toggle', e => {if(e.newState==='closed'&&current===ctx)closeMenu(false);});
   panel.showPopover();
+  anchorMenu(ctx);
+  if (!panel.isConnected) return;
   panel.querySelector('.selection-options').scrollTop=previous.scroll || 0;
   const selectedButton=previous.focusValue!==undefined?[...panel.querySelectorAll('.selection-option')].find(b=>b.dataset.value===previous.focusValue&&!b.disabled):null;
-  (selectedButton || panel.querySelector('input') || panel.querySelector('.selection-option.selected:not(:disabled)') || panel.querySelector('.selection-option:not(:disabled)') || panel.querySelector('.selection-close')).focus({preventScroll:true});
+  const focus = selectedButton || panel.querySelector('input') || panel.querySelector('.selection-option.selected:not(:disabled)') || panel.querySelector('.selection-option:not(:disabled)') || panel.querySelector('.selection-done');
+  focus?.focus({preventScroll:true});
+  if (focus?.matches('.selection-option') && !previous.scroll) focus.scrollIntoView({block:'nearest'});
 }
 export function installChoiceMenus() {
   enhanceChoices();
