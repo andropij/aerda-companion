@@ -1,5 +1,7 @@
 import {blankDungeon,artwork,music,ambience} from './dungeon-model.mjs';
 import {createSound} from './dungeon-audio.mjs';
+import {workshop} from './workshop.mjs';
+import {expeditionUI} from './expedition-ui.mjs';
 
 export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,icon,mediaURL,toast,report,actions,viewMap}){
  const state=()=>getRoom().state;
@@ -8,7 +10,11 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
  const scene=()=>state().story;
  const act=(label,key,attrs='',style='ghost')=>btn(label,'story:'+key,attrs,style);
  const tools=()=>act('Журнал','log')+act(icon('dice')+' Броски','rolls');
- const now=()=>getPage(book().current);
+ const current=()=>book().groups?.find(g=>g.id===book().focus)?.current;
+ const now=()=>getPage(current());
+ const xp=expeditionUI({getRoom,dialog,modal,act,esc,icon,command,report,viewMap});
+ window.addEventListener('resize',()=>{if(root.querySelector('.xp-scroller'))xp.center();});
+ const builder=workshop({getRoom,dialog,modal,act,esc,icon,command,report,viewMap,manage,editor});
  const mixer=createSound({url:mediaURL,toast,refresh:refreshSound});
  let files=[],lastTurn='',lastEvent='',oldStory=null;
  function refreshSound(){
@@ -31,6 +37,7 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
   mixer.sync(next||null,room?.id);
   if(dialog.open&&dialog.querySelector('[data-story-live]')&&oldStory!==next){
    if(!next)dialog.close();
+   else if(dialog.querySelector('[data-story-live="parties"]')){if(oldStory?.turn!==next.turn||JSON.stringify(oldStory?.parties)!==JSON.stringify(next.parties))dialog.close();}
    else if(dialog.querySelector('[data-story-live="log"]'))journal();
    else if(dialog.querySelector('[data-story-live="rolls"]'))rolls();
    else if(oldStory?.turn!==next.turn)dialog.close();
@@ -46,20 +53,17 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
  function navigation(){
   const s=scene(),gm=getRoom().isGM;
   if(!gm&&!s)return '';
-  return `<section class="ds-entry">${gm?act('Исследование','manage','','gold ds-go'):''}${s?act(s.mode==='battle'?'Рассказ и журнал':'К отряду · '+esc(s.room),s.mode==='battle'?'log':'return','','ghost ds-go'):''}</section>`;
+  return `<section class="ds-entry">${gm?act('Исследование','manage','','gold ds-go')+act('Конструктор','work:home','','ghost ds-go'):''}${s?act(s.mode==='battle'?'Рассказ и журнал':'К отряду · '+esc(s.room),s.mode==='battle'?'log':'return','','ghost ds-go'):''}</section>`;
  }
  function battleBar(){
   const s=scene(),gm=getRoom().isGM;
   if(!s)return '';
-  return `<div class="ds-battle">${act('Рассказ','log')}${s.mode==='battle'&&gm?act('Вернуть отряд','resume','','primary'):s.mode==='explore'?act('К отряду','return','','primary'):act('К полю боя','fightView')}${audioBar()}</div>`;
+  return `<div class="ds-battle">${act('Рассказ','log')}${gm?xp.partyButton():''}${s.mode==='battle'&&gm?act('Вернуть отряд','resume','','primary'):s.mode==='explore'?act('К отряду','return','','primary'):act('К полю боя','fightView')}${audioBar()}</div>`;
  }
  function render(){
   const s=scene(),gm=getRoom().isGM,r=gm?now():null;
-  const title=s.open?(s.instant||gm?'Куда дальше?':'Выбери проход'):'Мастер ведёт рассказ';
   const event=r?.event;
-  const hint=s.open?(s.exits.length?(gm?(s.instant?'Первый выбор ведёт всю группу.':'Смотри голоса и выбери путь для отряда.'):s.instant?'Выбор переместит всю группу.':'За какой путь ты голосуешь? Переход подтвердит мастер.'):'Дальнейший путь откроет мастер.'):'Выбор пути пока закрыт.';
-  const passages=s.exits.map((e,i)=>act(`<span class="ds-num">${String(i+1).padStart(2,'0')}</span><span>${esc(e.label)}</span>${s.instant?'':`<small>${e.mine?'✓ ':''}${e.count} гол.</small>`}${icon('arrow')}`,'exit',`data-id="${e.id}" ${!gm&&!s.instant?'aria-pressed="'+e.mine+'"':''}`,`ds-exit write-btn ${e.mine?'ds-voted':''}`)).join('');
-  const panel=gm?`<section class="ds-director"><div class="ds-director-top"><span class="eyebrow">Только мастер</span>${act(icon('settings')+' Редактор','manage')}</div>
+  const panel=gm?`<section class="ds-director"><div class="ds-director-top"><span class="eyebrow">Только мастер</span>${act('Конструктор','work:home')}${act(icon('settings')+' Редактор','manage')}</div>
     ${r.notes?`<details class="ds-notes"><summary>Заметки к рассказу</summary><p>${esc(r.notes)}</p></details>`:''}
     <div class="ds-actions">${event?act(s.event?'Завершить событие':'Событие · '+esc(event.name),'event','','ds-event write-btn'):''}
     ${act(s.open?'Закрыть выбор':'Открыть выбор','lock','','ghost write-btn')}
@@ -67,18 +71,16 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
    </section>`:'';
   return `<main class="ds-stage">
    <nav class="ds-bar" aria-label="Исследование"><div class="ds-title">${act('← Карта','map','','ghost')}<span class="ds-separator"></span><span>${esc(s.name)}</span></div>
-    <div class="ds-utility">${tools()}${audioBar()}</div>
+    <div class="ds-utility">${xp.partyButton()}${tools()}${audioBar()}</div>
    </nav>
-   <div class="ds-spread"><article class="ds-page">
+   <div class="xp-party-title"><span>${esc(xp.focus()?.name)}</span><span>Игроков: ${s.total}</span>${act('К плану','gotoPlan','','ghost xp-shortcut')}${act('К выбору','gotoVote','','ghost xp-shortcut')}</div>
+   <div class="ds-spread"><div class="xp-pages"><article class="ds-page">
     <button class="ds-hero" data-action="story:picture" aria-label="Рассмотреть иллюстрацию"><img src="${source(s.art)}" alt="${esc(s.room)}"><span class="ds-expand" aria-hidden="true">⤢</span></button>
     <div class="ds-prose"><div class="ds-kicker"><span></span>Исследование<span></span></div>
      <h1>${esc(s.room)}</h1>${reading(s)}
     </div>
-   </article>
-   <aside class="ds-side"><section class="ds-choice"><div class="ds-caption"><span class="ds-compass" aria-hidden="true">✧</span><h2>${title}</h2></div>
-    <p class="hint" aria-live="polite">${hint}</p><div class="ds-ways">${passages}</div>
-    ${s.exits.some(e=>e.mine)?'<p class="ds-myvote" role="status">Голос учтён. Можно выбрать другой путь.</p>':''}
-   </section>${panel}</aside></div>
+   </article>${xp.mapHTML(s)}</div>
+   <aside class="ds-side">${xp.vote(s)}${panel}</aside></div>
   </main>`;
  }
  function refresh(){
@@ -86,11 +88,13 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
   if(!s)return;
   if(hero)hero.onerror=()=>{hero.onerror=null;hero.src='/dungeon-font.webp';toast('Иллюстрация недоступна, показан фон по умолчанию.',true);};
   if(lastTurn!==s.turn&&lastEvent!==s.room)window.scrollTo(0,0);
-  lastTurn=s.turn;lastEvent=s.room;refreshSound();
+  lastTurn=s.turn;lastEvent=s.room;refreshSound();xp.center();
  }
  function journal(){
   const s=scene();
   modal('Журнал отряда',`<div data-story-live="log" class="ds-log"><h2>${esc(s.room)}</h2>${reading(s)}
+   <h3>Путь отряда</h3>
+   <div class="xp-trail">${s.history.filter(h=>!h.event).map(h=>'<span>'+esc(h.name)+'</span>').join('<i aria-hidden="true">→</i>')||esc(s.room)}</div>
    <h3>Хроника · последние 30 записей</h3>${s.history.slice().reverse().map(h=>`<details><summary>${esc(h.name)}${h.event?' · '+esc(h.event):''}</summary><p>${esc(h.description)}</p></details>`).join('')||'<p class="hint">Пока нет записей.</p>'}</div>`);
   refreshSound();
  }
@@ -123,7 +127,8 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
    modal('Настройки подземелья',`<form data-dungeon="settings" class="form-stack">
     ${input('name','Название локации',d.name,70,'required')}
     ${select('locationId','Вход с мировой карты',state().world.locations.map(l=>[l.id,l.name]),d.locationId,'Без метки')}
-    ${select('instant','Как отряд идёт дальше',[['no','Голосование · решает мастер'],['yes','Сразу после первого выбора']],d.instant?'yes':'no','')}
+    ${select('control','Управление для всех отрядов',[['gm','Мастер · игроки голосуют'],['players','Игроки · по большинству голосов']],d.control||'gm','')}
+    <label class="xp-check"><input type="checkbox" name="freeSplit" ${d.freeSplit!==false?'checked':''}>Игроки могут отделяться и объединяться сами</label>
     ${trackFields(d,'','')}${help}${footer()}</form>`);return;
   }
   const ev=r.event||{},others=d.rooms.filter(x=>x.id!==id).map(x=>[x.id,x.name]);
@@ -131,7 +136,7 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
    ${input('name','Название',r.name,70,'required')}
    ${area('description','Для игроков · текст рассказа',r.description).replace('<textarea','<textarea required')}
    ${area('notes','Заметки мастера · скрыто от игроков',r.notes,3000)}
-   ${!id&&others.length?`<fieldset class="ds-fields"><legend>Связать с другой комнатой</legend>${select('from','Откуда ведёт проход',others,d.current||others[0][0],'Создать отдельно')}${input('label','Подпись прохода · иначе название комнаты','',80)}<label class="ds-check"><input type="checkbox" name="back" checked>Добавить обратный проход</label></fieldset>`:''}
+   ${!id&&others.length?`<fieldset class="ds-fields"><legend>Связать с другой комнатой</legend>${select('from','Откуда ведёт проход',others,current()||others[0][0],'Создать отдельно')}${input('label','Подпись прохода · иначе название комнаты','',80)}<label class="ds-check"><input type="checkbox" name="back" checked>Добавить обратный проход</label></fieldset>`:''}
    <details class="ds-edit" open><summary>Иллюстрация и звук</summary><div>${artFields(r)}${help}</div></details>
    <details class="ds-edit" ${r.event?'open':''}><summary>Событие в комнате</summary><div>
     <p class="hint">Дай событию название. Мастер сможет запустить его и вернуть исходное состояние. Очисти название, чтобы убрать событие.</p>
@@ -153,14 +158,15 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
  function manage(){
   const d=book();
   modal('Исследование',`<div class="ds-manager stack">
-    <h2>${esc(d.name)}</h2><p class="hint">${d.instant?'Первый выбор ведёт отряд':'Голосование · переход подтверждает мастер'} · ${d.rooms.length} из 40 комнат</p>
+    <h2>${esc(d.name)}</h2><p class="hint">${(scene()?.control||d.control)==='players'?'Решает большинство':'Решает мастер'} · ${d.rooms.length} из 40 комнат</p>
     <div class="row">${act(icon('settings')+' Настройки','settings')}${act('＋ Комната','new','','primary')}</div>
+    ${act('Конструктор игровых ситуаций','work:home','','gold')}
     ${!d.rooms.length?'<p class="intro-note">Создай первую комнату и опиши её. Добавь следующую, выбрав, откуда ведёт проход. Открой стартовую комнату для группы, когда будешь готов.</p>':''}
-    ${d.current?act(d.mode==='explore'?'Вернуться к рассказу':'Продолжить · '+esc(now()?.name),'resume','','primary'):''}
+    ${current()?act(scene()?.mode==='explore'?'Вернуться к рассказу':'Продолжить · '+esc(now()?.name),'resume','','primary'):''}
     ${d.rooms.length>10?'<input type="search" data-filter=".ds-room" aria-label="Поиск комнат" placeholder="Найти комнату…">':''}
     ${d.rooms.map(r=>`<article class="ds-room"><strong>${esc(r.name)}</strong><small>${r.exits.length} прох. ${r.event?' · событие':''} ${r.battle?' · бой':''}</small>
      <div class="row">${act('Изменить','edit',`data-id="${r.id}"`)}${act('Показать группе','start',`data-id="${r.id}"`,'write-btn')}</div></article>`).join('')}
-    ${scene()?act('Вывести группу на карту','stop','','ghost write-btn'):''}
+    ${scene()?act('Вывести все отряды на карту','stop','','ghost write-btn'):''}
   </div>`);
  }
  dialog.addEventListener('input',e=>{
@@ -181,7 +187,7 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
   const read=prefix=>({name:v(prefix+'name'),description:v(prefix+'description'),art:v(prefix+'art'),voice:v(prefix+'voice'),...sound(prefix)});
   try{
    if(form.dataset.dungeon==='settings'){
-    if(await command('storySettings',{name:v('name'),locationId:v('locationId'),instant:v('instant')==='yes',...sound('')}))manage();
+    if(await command('storySettings',{name:v('name'),locationId:v('locationId'),control:v('control'),freeSplit:data.has('freeSplit'),...sound('')}))manage();
    }else{
     const exits=Array.from(form.querySelectorAll('.ds-exit-row'),row=>({label:row.querySelector('input[name=exitLabel]').value,to:row.querySelector('[name=to]').value,when:row.querySelector('[name=when]').value}));
     const event=v('event_name').trim()?{...read('event_'),cue:v('cue')}:null;
@@ -193,6 +199,9 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
  async function click(key,node){
   const id=node.dataset.id,s=scene();
   const send=(a,p={})=>command(a,{turn:s?.turn,...p});
+  if(key==='gotoPlan'||key==='gotoVote'){root.querySelector(key==='gotoPlan'?'.xp-map':'.ds-choice').scrollIntoView({block:'start'});return;}
+  if(key.startsWith('work:'))return builder.click(key.slice(5),node);
+  if(['control','parties','focus','split','join','hero','vision','step'].includes(key))return xp.click(key,node);
   switch(key){
    case 'manage':return manage();
    case 'settings':return editor('settings');
@@ -209,7 +218,7 @@ export function createDungeonUI({root,getRoom,api,dialog,modal,command,btn,esc,i
    case 'removeExit':node.closest('fieldset').remove();return;
    case 'start':case 'resume':
     if(key==='resume'&&s?.mode==='explore'){dialog.close();viewMap('story');return;}
-    if(await send('storyStart',{id:id||book().current,resume:key==='resume'}))dialog.close();return;
+    if(await send('storyStart',{id:id||current(),resume:key==='resume'}))dialog.close();return;
    case 'exit':await send('storyChoose',{exit:id});return;
    case 'event':await send('storyEvent');return;
    case 'lock':await send('storyLock');return;

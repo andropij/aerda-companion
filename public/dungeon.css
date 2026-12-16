@@ -1,3 +1,4 @@
+@import url('./exploration.css');
 /* Narrative spread. Keep the whole text in the document even with long descriptions. */
 #tabletop .ds-stage{max-width:1512px;margin:0 auto;padding:0 clamp(16px,3.8vw,64px) 48px;--vellum:#e6d3ac;--faint:#a5b8ac}
 .ds-spread{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(310px,1fr);align-items:start;gap:clamp(20px,3vw,54px)}

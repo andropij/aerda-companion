@@ -1,9 +1,10 @@
 import {transition} from './tabletop-model.mjs';
+import {template} from './exploration.mjs';
 
 // A disposable example; connected tables start empty.
 export function temple(state,ctx,battle,locationId){
  const send=(a,p)=>transition(state,a,p,ctx);
- send('storySettings',{name:'Затопленный храм',locationId,music:'depths',ambience:'water',instant:true});
+ send('storySettings',{name:'Затопленный храм',locationId,music:'depths',ambience:'water',control:'gm',freeSplit:true});
  const rooms=[
   {name:'Купель',art:'font',description:'Цепь уходит под воду. Над самой чашей висит колокол, и на его бронзовом боку дрожит отражение огня. Свечи вокруг давно погасли.\n\nСлева хлопает дверь. Справа кто-то медленно накрывает на стол.',notes:'Сделай паузу после слова «погасли». Если тянут за цепь — запусти событие. Новый проход ведёт прямо к чашам.',event:{name:'Удар колокола',description:'Вода отступает от стены. На месте глухой кладки из темноты выступают мокрые ступени. Внизу горит золотой свет.',art:'light',music:'sanctum',cue:'bell'}},
   {name:'Кельи',art:'cells',ambience:'wind',description:'В каждой келье подушка аккуратно разрезана надвое. На пороге последней лежит раскрытая книга. Чернила плывут вверх, к потолку.',notes:'Предложи прочесть запись вслух. Последняя фраза написана чужой рукой.',event:{name:'Страница из дневника',description:'«Мы разучились дышать воздухом на третий день. На четвёртый настоятель повелел открыть окна».',cue:'silent',music:'dread'}},
@@ -21,5 +22,15 @@ export function temple(state,ctx,battle,locationId){
   [['Вернуться к чашам',3]]
  ];
  rooms.forEach((r,i)=>send('storyRoom',{...r,id:ids[i],exits:paths[i].map(([label,n,when])=>({label,to:ids[n],when}))}));
+ rooms.forEach((r,i)=>{
+  const plan=template(15,11,['hall','vault','empty','bridge','hall'][i]);
+  plan.radius=5;plan.light=['dusk','night','day','dusk','night'][i];
+  const tiles=[...plan.tiles];
+  for(const n of [4*15+4,4*15+10])tiles[n]='+';
+  if(i===0)for(const n of [5*15+4,5*15+5,5*15+9,5*15+10])tiles[n]='~';
+  plan.tiles=tiles.join('');
+  plan.markers=[5*15+5,5*15+9,3*15+7,7*15+7].slice(0,paths[i].length);
+  send('storyPlan',{id:ids[i],plan});
+ });
  if(new URLSearchParams(location.search).get('scene')==='dungeon')send('storyStart',{id:ids[0]});
 }
