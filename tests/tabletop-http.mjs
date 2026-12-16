@@ -46,9 +46,18 @@ export async function tabletopHTTP(req,gm,p,characterId,groupId,base){
  const opened=(await req(path,undefined,p)).json;
  assert.doesNotMatch(JSON.stringify(opened),/PRIVATE_/);
  assert.equal(opened.state.story.description,'Read this');assert.deepEqual(opened.state.scenes,[]);
+ assert.equal(opened.state.story.total,1,'GM characters do not count as extra players');
+ assert.ok(opened.state.story.map.tiles.includes('?'));
  const turn=opened.state.story.turn;
+ const pawn=opened.state.story.map.tokens.find(t=>t.id===characterId);
+ assert.ok(pawn.own);
+ const step={version:opened.version,action:'storyStep',payload:{hero:pawn.id,turn,from:pawn.at,to:pawn.at+1}};
+ const walked=await req(path+'/action',step,p);
+ assert.equal(walked.status,200);assert.equal(walked.json.state.story.map.tokens.find(t=>t.id===characterId).at,pawn.at+1);
+ assert.equal((await req(path+'/action',step,p)).status,409);
+ room=(await req(path,undefined,gm)).json;
  const vote={version:opened.version,action:'storyChoose',payload:{turn,exit:opened.state.story.exits[0].id}};
- assert.equal((await req(path+'/action',{version:opened.version,action:'storyEvent',payload:{turn}},p)).status,403);
+ assert.equal((await req(path+'/action',{version:room.version,action:'storyEvent',payload:{turn}},p)).status,403);
  await act('roll',{formula:'1d20'});
  // The roll changed the version but the doorway still belongs to the same turn.
  const voted=await req(path+'/action',vote,p);assert.equal(voted.status,200);

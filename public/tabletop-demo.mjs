@@ -3,8 +3,9 @@ import {temple} from './dungeon-demo.mjs';
 import * as E from './engine.mjs';
 import {initialTable,newScene,transition,visibleTable} from './tabletop-model.mjs';
 const roomId='10000000-0000-4000-8000-000000000001',sceneId='20000000-0000-4000-8000-000000000001';
-let user={id:'DEMO-MASTER',name:'Мастер',role:'gm'},version=1;
-const roster=['fighter','ranger','rogue'].map((cls,i)=>{const c=E.create(cls,['Роланд','Эйрин','Силь'][i]),d=E.derive(c);return{id:c.id,owner:i===0?'DEMO-PLAYER':'DEMO-ALLY',name:c.name,hp:c.hp,maxHp:d.maxHp,ac:d.ac,speed:d.speed,conditions:[],source:c};});
+const roles=['Мастер','Роланд','Эйрин','Силь'].map((name,i)=>({name,id:i?'DEMO-PLAYER-'+i:'DEMO-MASTER',role:i?'player':'gm'}));
+let user=roles[0],version=1;
+const roster=['fighter','ranger','rogue'].map((cls,i)=>{const c=E.create(cls,['Роланд','Эйрин','Силь'][i]),d=E.derive(c);return{id:c.id,owner:roles[i+1].id,name:c.name,hp:c.hp,maxHp:d.maxHp,ac:d.ac,speed:d.speed,conditions:[],source:c};});
 const state=initialTable(),scene=newScene(sceneId,'Засада на лесной дороге');state.scenes.push(scene);
 state.world.locations=[{id:E.id(),name:'Тихая гавань',description:'Небольшой порт у южной дороги. Здесь отряд собирается перед следующим походом.',x:290,y:580,visible:true,sceneId:null},{id:E.id(),name:'Лесная дорога',description:'Между соснами замечены свежие следы. Торговцы говорят о разбойниках — стоит быть начеку.',x:470,y:420,visible:true,sceneId},{id:E.id(),name:'Северный перевал',description:'Старая тропа поднимается к горному хребту. С вершины видны дальние долины.',x:570,y:230,visible:true,sceneId:null},{id:E.id(),name:'Забытое святилище',description:'Скрытая заметка мастера: здесь отряд найдёт следующую зацепку.',x:750,y:590,visible:false,sceneId:null}];
 const ctx=()=>({gm:user.role==='gm',userId:user.id,roster,id:E.id,rollDice:f=>E.dice(f),rollInitiative:(t,c)=>c?E.rollTest(c.source,'initiative',null,t.initiativeMode||'normal').total:E.d20(t.bonus,t.initiativeMode||'normal').total});
@@ -43,11 +44,15 @@ window.fetch=async(path,options={})=>{
    const item={id:E.id(),kind,name:params.get('name'),folder:params.get('folder'),width:canvas.width,height:canvas.height,bytes:blob.size,tiled:false,previewUrl:URL.createObjectURL(blob)};library.push(item);return response(item,201);
   }
   if(path.startsWith('/api/tabletop/library/')){const item=library.find(a=>path.endsWith('/'+a.id));if(!item)throw Error('Файл не найден');item.name=b.name;item.folder=b.folder;return response({assets:library});}
-  if(path==='/api/session')return response({user,csrf:'demo',preview:true,demo:true});
-  if(path==='/api/tabletop/demoRole'){user=user.role==='gm'?{id:'DEMO-PLAYER',name:'Роланд · игрок',role:'player'}:{id:'DEMO-MASTER',name:'Мастер',role:'gm'};if(user.role==='player'&&state.dungeon?.mode==='idle'&&!state.activeSceneId&&!state.dungeon.current)state.activeSceneId=sceneId;return response({ok:true});}
+  if(path==='/api/session')return response({user,roles,csrf:'demo',preview:true,demo:true});
+  if(path==='/api/tabletop/demoRole'){
+   user=roles.find(u=>u.id===b.user)||(user.role==='gm'?roles[1]:roles[0]);
+   if(user.role==='player'&&state.dungeon?.groups.every(g=>!g.current)&&!state.activeSceneId)state.activeSceneId=sceneId;
+   return response({ok:true});
+  }
   if(path==='/api/tabletop/rooms')return response({rooms:[{id:roomId,name:'Северный поход',isGM:user.role==='gm'}],groups:[{id:'demo-group',name:'Северный отряд'}]});
   if(path===`/api/tabletop/rooms/${roomId}`)return response(present());
-  if(path===`/api/tabletop/rooms/${roomId}/action`){if(b.version!==version)return response({error:'Стол изменился'},409);transition(state,b.action,{...b.payload,actor:user.name},ctx());version++;return response(present());}
+  if(path===`/api/tabletop/rooms/${roomId}/action`){if(b.version!==version)return response({error:'Стол изменился'},409);const draft=structuredClone(state);transition(draft,b.action,{...b.payload,actor:user.name},ctx());Object.assign(state,draft);version++;return response(present());}
   throw Error('Эта настройка доступна в тестовом приложении после входа. Демонстрация работает только в этой вкладке.');
  }catch(e){return response({error:e.message},e.status||400);}
 };

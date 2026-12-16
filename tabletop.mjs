@@ -1,4 +1,5 @@
 import {storyAssets} from './public/dungeon-model.mjs';
+import {resetParties} from './public/expeditions.mjs';
 import {randomUUID,randomInt} from 'node:crypto';
 import {initialTable,visibleTable,transition,reconcile,bad} from './public/tabletop-model.mjs';
 import * as E from './public/engine.mjs';
@@ -43,7 +44,7 @@ export function createTabletop(db){
  }
  async function rosterFor(r){
   const rows=await db.all('SELECT DISTINCT c.id,c.owner,c.state FROM characters c JOIN users u ON u.id=c.owner LEFT JOIN character_group_members m ON m.character_id=c.id AND m.gm_id=? WHERE u.active=1 AND (c.owner=? OR m.group_id=?)',r.gm_id,r.gm_id,r.group_id);
-  return rows.map(row=>{const c=E.normalize(JSON.parse(row.state)),d=E.derive(c);return {id:row.id,owner:row.owner,name:c.name,hp:c.hp,maxHp:d.maxHp,ac:d.ac,speed:d.speed,conditions:c.conditions,source:c};});
+  return rows.map(row=>{const c=E.normalize(JSON.parse(row.state)),d=E.derive(c);return {id:row.id,owner:row.owner,master:row.owner===r.gm_id,name:c.name,hp:c.hp,maxHp:d.maxHp,ac:d.ac,speed:d.speed,conditions:c.conditions,source:c};});
  }
  async function present(r,u){
   const roster=await rosterFor(r),gm=r.gm_id===u.id,state=visibleTable(JSON.parse(r.state),roster,gm,u.id);
@@ -69,7 +70,7 @@ export function createTabletop(db){
   if(method==='GET'&&!match[2])return present(r,u);
   if(method!=='POST'||!match[2])bad(405,'Метод не поддерживается');
   // Concurrent votes may share a version. The turn nonce guards against stale exits.
-  const vote=match[2]==='action'&&b.action==='storyChoose'&&r.gm_id!==u.id&&Number.isInteger(b.version)&&b.version<r.version;
+  const vote=match[2]==='action'&&['storyChoose','storyStep'].includes(b.action)&&Number.isInteger(b.version)&&b.version>0&&b.version<r.version;
   if(b.version!==r.version&&!vote)bad(409,'Стол уже изменился. Получены свежие данные; повторите действие.');
   const gm=r.gm_id===u.id;
   if(match[2]==='settings'){
@@ -79,8 +80,8 @@ export function createTabletop(db){
    if(nextGroup!==r.group_id){
     const state=JSON.parse(r.state);
     if(state.dungeon){
-     if(state.dungeon.mode==='battle')state.activeSceneId=null;
-     Object.assign(state.dungeon,{votes:[],history:[],turn:null,mode:'idle',event:false});
+     if(state.dungeon.mode==='battle'||state.dungeon.groups?.some(g=>g.mode==='battle'))state.activeSceneId=null;
+     resetParties(state.dungeon);
      r.state=JSON.stringify(state);
     }
    }
@@ -120,7 +121,7 @@ export function createTabletop(db){
  async function asset(u,id){
   const a=await db.transaction(async()=>{
    const a=await db.get('SELECT * FROM tabletop_assets WHERE id=?',id);if(!a)bad(404,'Карта не найдена');
-   const r=await roomFor(u,a.room_id),state=JSON.parse(r.state);
+   const r=await roomFor(u,a.room_id),state=visibleTable(JSON.parse(r.state),await rosterFor(r),r.gm_id===u.id,u.id);
    if(r.gm_id!==u.id&&a.id!==state.world.assetId&&!state.scenes.some(s=>s.id===state.activeSceneId&&s.assetId===a.id))bad(404,'Карта недоступна');return a;
   },{write:false});
   if(!s3)bad(503,'Хранилище карт недоступно');

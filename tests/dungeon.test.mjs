@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initialTable,transition,visibleTable,newScene} from '../public/tabletop-model.mjs';
 
-function table(instant=false){
+function table(control='gm'){
  const state=initialTable();
  const roster=[{id:'a',owner:'p'},{id:'b',owner:'p'},{id:'c',owner:'q'}];
- const act=(action,p={},userId='gm')=>transition(state,action,{turn:state.dungeon?.turn,...p},{gm:userId==='gm',userId,roster});
+ const act=(action,p={},userId='gm')=>transition(state,action,{turn:state.dungeon?.groups?.[0].turn,...p},{gm:userId==='gm',userId,roster});
  const view=(user='p')=>visibleTable(state,roster,false,user);
  state.scenes.push(newScene('boss','secret enemy'));
- act('storySettings',{name:'Храм',instant,music:'sanctum',ambience:'wind'});
+ act('storySettings',{name:'Храм',control,music:'sanctum',ambience:'wind'});
  act('storyRoom',{name:'secret exit',description:'secret text',art:'altar',exits:[]});
  const dest=state.dungeon.rooms[0].id;
  act('storyRoom',{name:'Зал',description:'Тишина',notes:'secret notes',battle:'boss',art:'font',ambience:'water',
@@ -57,11 +57,13 @@ test('one vote per player, even with multiple heroes; GM can suspend decisions a
  assert.equal(view().story.room,'secret exit');
 });
 
-test('an immediate move is shared, cannot be replayed and clears the previous event',()=>{
- const {act,view}=table(true);
+test('a majority moves the party once, rejecting stale responses and clearing the event',()=>{
+ const {act,view}=table('players');
  act('storyEvent');
  const {turn,exits}=view().story,p={turn,exit:exits.at(-1).id};
  act('storyChoose',p,'p');
+ assert.equal(view('q').story.room,'Зал');
+ act('storyChoose',p,'q');
  assert.throws(()=>act('storyChoose',p,'q'),{status:409});
  assert.equal(view('q').story.room,'secret exit');assert.equal(view('q').story.event,null);
  assert.deepEqual(view().story.history.map(h=>h.description),['Тишина','secret event','secret text']);
@@ -89,6 +91,6 @@ test('new passages work both ways; deleting a room removes inbound passages and 
  act('storyChoose',{exit:exit.id},'p');
  assert.throws(()=>act('storyDelete',{id:garden.id}),{status:400});
  act('storyDelete',{id:garden.id,confirm:true});
- assert.equal(room.exits.some(e=>e.to===garden.id),false);assert.equal(state.dungeon.votes.length,0);
+ assert.equal(room.exits.some(e=>e.to===garden.id),false);assert.equal(state.dungeon.groups[0].votes.length,0);
  assert.throws(()=>act('storyRoom',{name:'X',description:'Y',exits:[{to:garden.id,label:'Z'}]}),{status:400});
 });
