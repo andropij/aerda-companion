@@ -254,11 +254,11 @@ async function api(req,path,method,b) {
   }
   fail(404,'Не найдено');
 }
-const MIME={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json'};
+const MIME={'.webp':'image/webp','.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json'};
 const server=http.createServer(async(req,res)=>{
   res.setHeader('X-Robots-Tag','noindex, nofollow'); res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','same-origin'); res.setHeader('X-Frame-Options','SAMEORIGIN');
-  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self' https://forms.yandex.ru https://forms.yandex.com https://cloud.yandex.ru; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
+  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self' https://forms.yandex.ru https://forms.yandex.com https://cloud.yandex.ru; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
   try {
     const path=new URL(req.url,'http://localhost').pathname,method=req.method;
     if (path==='/health') { send(res,reply({ok:true,storage:db.kind,version:'0.5.0-beta.2'})); return; }
@@ -274,7 +274,14 @@ const server=http.createServer(async(req,res)=>{
       if((media&&method==='GET')||(path==='/api/tabletop/library/upload'&&method==='POST')){
         const u=await session(req);if(!u)fail(401,'Войдите в приложение');
         const query=new URL(req.url,'http://localhost').searchParams;
-        if(media){const data=await tabletop.library.read(u,media[1],query.get('room'),media[2]);res.writeHead(200,{'Content-Type':data.mime,'Cache-Control':'private, no-cache','Content-Length':data.bytes.length});res.end(data.bytes);return;}
+        if(media){
+          const data=await tabletop.library.read(u,media[1],query.get('room'),media[2],req.headers.range);
+          if(data.contentRange)res.setHeader('Content-Range',data.contentRange);
+          if(data.unsatisfiable){res.writeHead(416);res.end();return;}
+          if(data.mime==='audio/mpeg')res.setHeader('Accept-Ranges','bytes');
+          res.writeHead(data.contentRange?206:200,{'Content-Type':data.mime,'Cache-Control':'private, no-cache','Content-Length':data.bytes.length});
+          res.end(data.bytes);return;
+        }
         if(req.headers['x-csrf-token']!==u.csrf)fail(403,'Сессия устарела. Обновите страницу.');
         rate('library:'+u.id,20);req.setTimeout(180000);const result=await tabletop.library.upload(u,query.get('kind'),query.get('name'),query.get('folder')||'',req);
         tabletop.broadcast();send(res,reply(result,201));return;
@@ -300,7 +307,7 @@ const server=http.createServer(async(req,res)=>{
     }
     if (!['GET','HEAD'].includes(method)) fail(405,'Метод не поддерживается');
     const decoded=decodeURIComponent(path==='/'?'/index.html':path);
-    if(['/demo.html','/demo.mjs','/review.html','/review.mjs','/tabletop-demo.html','/tabletop-demo.mjs','/tabletop-review.html','/tabletop-review.mjs'].includes(decoded)&&process.env.AERDA_PREVIEW!=='1')fail(404,'Не найдено');
+    if(['/demo.html','/demo.mjs','/review.html','/review.mjs','/tabletop-demo.html','/tabletop-demo.mjs','/dungeon-demo.mjs','/tabletop-review.html','/tabletop-review.mjs'].includes(decoded)&&process.env.AERDA_PREVIEW!=='1')fail(404,'Не найдено');
     const file=resolve(ROOT,'public','.'+decoded);
     if (!file.startsWith(resolve(ROOT,'public')+'/') || !existsSync(file) || !statSync(file).isFile()) fail(404,'Не найдено');
     res.setHeader('Content-Type',MIME[extname(file)]||'application/octet-stream');res.setHeader('Cache-Control','no-cache');

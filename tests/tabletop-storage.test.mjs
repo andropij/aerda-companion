@@ -35,6 +35,12 @@ test('master library S3: streamed map, exact private tile ranges and transparent
   const tile=await tt.library.read(u,map.id,null,'1/1_0');assert.equal((await sharp(tile.bytes).metadata()).width,276);
   await assert.rejects(tt.library.read({id:'outsider'},map.id,null,'preview'),e=>e.status===404);
   const token=await tt.library.upload(u,'token','QA token','QA',request());const art=await tt.library.read(u,token.id,null,'preview');assert.equal(art.mime,'image/webp');assert.equal((await sharp(art.bytes).metadata()).hasAlpha,true);
+  const sample=Buffer.alloc(834);for(const n of [0,417])sample.set([255,251,144,0],n);
+  const sound=await tt.library.upload(u,'audio','QA narration','QA',Object.assign(Readable.from([sample]),{headers:{'content-type':'audio/mpeg','content-length':'834'}}));
+  const part=await tt.library.read(u,sound.id,null,'preview','bytes=417-');
+  assert.equal(part.mime,'audio/mpeg');assert.equal(part.contentRange,'bytes 417-833/834');
+  assert.deepEqual(Buffer.from(part.bytes),sample.subarray(417));
+  await assert.rejects(tt.library.read({id:'outsider'},sound.id,null,'preview','bytes=0-1'),e=>e.status===404);
  }finally{
   for(const a of await db.all('SELECT object_key,kind FROM tabletop_library'))for(const part of a.kind==='map'?['preview','tiles']:['preview'])await client.send(new DeleteObjectCommand({Bucket:process.env.AERDA_MAP_BUCKET,Key:a.object_key+'/'+part}));
   tt?.close();client.destroy();await db.close();
